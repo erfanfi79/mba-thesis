@@ -1,0 +1,108 @@
+{
+  "generated_at": "2026-12-09T14:10:51.275166+00:00",
+  "datasets": [
+    {
+      "ticker": "DAL",
+      "provider": "sec",
+      "run_id": "a87844e7ce8249a6b2d72b10c546ba49",
+      "counts": {
+        "filings": 4,
+        "filing_sections": 6
+      },
+      "directory": "data/processed/companies/DAL/sec/a87844e7ce8249a6b2d72b10c546ba49",
+      "quality": {
+        "start": "2022-02-10",
+        "end": "2022-04-15",
+        "forms": [
+          "10-K",
+          "10-Q",
+          "8-K"
+        ],
+        "metadata_sources": [
+          "data/raw/sec_filings/metadata/9686b6800610bd6b4543eddc010a08b78dba37ee2ea87d6533e5ab3091e3f186/company_tickers.json",
+          "data/raw/sec_filings/DAL/metadata/0c925671122e7a248fd02b52cf79fe0c74e2acad285d3b93dacaba2c23dc126f/CIK0000027904.json"
+        ],
+        "duplicate_accessions": 0,
+        "missing_sections": 0
+      }
+    },
+    {
+      "ticker": "DAL",
+      "provider": "stocktwits",
+      "run_id": "e86f7ea64f6c4635bf8fe6fea33b2018",
+      "counts": {
+        "messages": 9,
+        "message_symbols": 38,
+        "sentiments": 11,
+        "stocktwits_records": 13,
+        "stocktwits_orphans": 41,
+        "stocktwits_sources": 18
+      },
+      "directory": "data/processed/companies/DAL/stocktwits/e86f7ea64f6c4635bf8fe6fea33b2018",
+      "quality": {
+        "scope": "bounded S3 sample",
+        "missing_groups": [],
+        "missing_by_group": {
+          "msg_info": 8,
+          "messages": 8,
+          "symbol_sentiments": 8,
+          "sentiments": 4,
+          "symbols": 5,
+          "feature_wo_messages": 8
+        },
+        "repeat_id_rows_by_group": {
+          "msg_info": 0,
+          "sentiments": 0,
+          "feature_wo_messages": 0,
+          "symbol_sentiments": 0,
+          "messages": 0,
+          "symbols": 0
+        },
+        "unknown_dates_before_filter": 0,
+        "start": null,
+        "end": null,
+        "selected_ticker": "DAL"
+      },
+      "bodies_available": 1,
+      "first_date": "2008-06-19",
+      "last_date": "2021-05-29"
+    },
+    {
+      "ticker": "IBM",
+      "provider": "market",
+      "run_id": "48b8a740275f4b05a0b4fbbbd00bf7a4",
+      "counts": {
+        "daily_prices": 100,
+        "corporate_actions": 0
+      },
+      "directory": "data/processed/companies/IBM/market/48b8a740275f4b05a0b4fbbbd00bf7a4",
+      "quality": {
+        "provider": "alphavantage",
+        "frequency": "daily",
+        "start": "2026-07-20",
+        "end": "2026-12-08",
+        "first_observed": "2026-07-20",
+        "last_observed": "2026-12-08",
+        "calendar_days_without_bar": 42,
+        "currency": null,
+        "timezone": "US/Eastern",
+        "adjustment": "TIME_SERIES_DAILY supplies raw OHLCV; adjusted close, actions and currency unavailable.",
+        "source": "data/raw/market/IBM/alphavantage/0e80a8d9592a3a9287e75e02f1ede8484b12eec5e7b1922d21e3941c158081de/daily.json",
+        "response_window": [
+          "2026-07-20",
+          "2026-12-08"
+        ],
+        "starts_before_response": false,
+        "missing_close": 0
+      }
+    }
+  ],
+  "download_failures": [
+    {
+      "source_name": "yahoo",
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/DAL?period1=1671926400&period2=1672531200&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "download_timestamp": "2026-12-09T13:17:36.988856+00:00",
+      "error": "query1.finance.yahoo.com returned HTTP 429"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+ticker,provider,start,end,first_observed,last_observed,rows,missing_close,source_file
+IBM,alphavantage,2026-07-20,2026-12-08,2026-07-20,2026-12-08,100,0,data/raw/market/IBM/alphavantage/0e80a8d9592a3a9287e75e02f1ede8484b12eec5e7b1922d21e3941c158081de/daily.json

@@ -9,3 +9,4 @@ data/raw/
 data/processed/
 data/cache/
 data/manifests/.lock
+data/manifests/provider_downloads.sqlite*

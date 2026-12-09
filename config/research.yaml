@@ -1,0 +1,5 @@
+ticker: DAL
+start: "2022-02-10"
+end: "2022-04-15"
+sec_forms: [10-K, 10-Q, 8-K]
+market_provider: yahoo
