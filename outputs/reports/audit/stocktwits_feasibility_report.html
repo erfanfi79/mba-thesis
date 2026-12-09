@@ -1,0 +1,1358 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>StockTwits feasibility audit</title>
+<style>body{font:16px/1.5 system-ui;max-width:65rem;margin:3rem auto;padding:0 1rem}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f5f6;padding:1rem}
+summary{cursor:pointer}h2{border-bottom:1px solid #bbb}</style>
+<h1>StockTwits feasibility audit</h1><p>s3://stocktwits-nyu/dataset/v1/data/csv/ · 2026-12-09T12:21:11.580202+00:00</p>
+<p>audit · complete</p><p><strong>749 objects · 122,521,524,017 bytes · 114.11 GiB</strong></p>
+<p>Free disk space at discovery: 58,245,599,232 bytes.</p>
+<p>Counts, dates, missing values and identifier ranges below describe complete records in sampled
+file prefixes. Repeated message IDs can occur across distinct ticker associations.
+Full-shard ID bounds and ticker filtering by filename remain unverified.</p>
+<p>The inventory is available as <a href="stocktwits_s3_inventory.csv">CSV</a> when listing succeeds.
+Missing counts use blank fields. Empty symbol lists are counted separately. Numeric sentiment values
+retain their source encoding. Expand a shard below to see dates, inferred types, example records and checksum.</p>
+<p><a href="stocktwits_feasibility_report.json">JSON report</a> · <a href="stocktwits_sample_quality.csv">Quality CSV</a></p>
+<h2>feature_wo_messages</h2><p>248 CSV shards · 30,831,422,034 bytes · 3,586 sampled records</p><table><caption>Dated sample records by year</caption><tr><td>2008</td><td><meter value='1454' max='1454'></meter></td><td>1,454</td></tr><tr><td>2017</td><td><meter value='1122' max='1454'></meter></td><td>1,122</td></tr><tr><td>2021</td><td><meter value='1010' max='1454'></meter></td><td>1,010</td></tr></table><details><summary>feature_wo_messages_000.csv · 1454 records</summary><pre>{
+  &quot;key&quot;: &quot;dataset/v1/data/csv/feature_wo_messages/feature_wo_messages_000.csv&quot;,
+  &quot;object_bytes&quot;: 124459286,
+  &quot;byte_range&quot;: [
+    0,
+    65535
+  ],
+  &quot;whole_object&quot;: false,
+  &quot;etag&quot;: &quot;\&quot;5fc1095a25537a2fdf1e454acd79b321-15\&quot;&quot;,
+  &quot;sha256&quot;: &quot;9b45b0b60f11943b8d6db76fdaa822e4cde7d803e914d53c03e8f4d2c51d59a0&quot;,
+  &quot;quality&quot;: {
+    &quot;columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;user_id&quot;,
+      &quot;created_at&quot;,
+      &quot;sentiment&quot;,
+      &quot;parent_message_id&quot;,
+      &quot;in_reply_to_message_id&quot;,
+      &quot;symbol_list&quot;
+    ],
+    &quot;expected_columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;user_id&quot;,
+      &quot;created_at&quot;,
+      &quot;sentiment&quot;,
+      &quot;parent_message_id&quot;,
+      &quot;in_reply_to_message_id&quot;,
+      &quot;symbol_list&quot;
+    ],
+    &quot;matches_documented_schema&quot;: true,
+    &quot;inferred_types&quot;: {
+      &quot;message_id&quot;: &quot;identifier string&quot;,
+      &quot;user_id&quot;: &quot;identifier string&quot;,
+      &quot;created_at&quot;: &quot;ISO datetime&quot;,
+      &quot;sentiment&quot;: &quot;unobserved&quot;,
+      &quot;parent_message_id&quot;: &quot;identifier string&quot;,
+      &quot;in_reply_to_message_id&quot;: &quot;unobserved&quot;,
+      &quot;symbol_list&quot;: &quot;text&quot;
+    },
+    &quot;rows&quot;: 1454,
+    &quot;wrong_width_rows&quot;: 0,
+    &quot;missing&quot;: {
+      &quot;message_id&quot;: 0,
+      &quot;user_id&quot;: 0,
+      &quot;created_at&quot;: 0,
+      &quot;sentiment&quot;: 1454,
+      &quot;parent_message_id&quot;: 1450,
+      &quot;in_reply_to_message_id&quot;: 1454,
+      &quot;symbol_list&quot;: 0
+    },
+    &quot;unique_message_ids&quot;: 1454,
+    &quot;duplicate_id_rows&quot;: 0,
+    &quot;duplicate_message_symbol_rows&quot;: null,
+    &quot;min_numeric_id&quot;: &quot;4&quot;,
+    &quot;max_numeric_id&quot;: &quot;10406&quot;,
+    &quot;nonnumeric_ids&quot;: 0,
+    &quot;ids_nondecreasing&quot;: true,
+    &quot;min_date&quot;: &quot;2008-05-27T15:28:28+00:00&quot;,
+    &quot;max_date&quot;: &quot;2008-10-08T15:35:12+00:00&quot;,
+    &quot;invalid_dates&quot;: 0,
+    &quot;rows_by_month&quot;: {
+      &quot;2008-05&quot;: 74,
+      &quot;2008-06&quot;: 741,
+      &quot;2008-07&quot;: 371,
+      &quot;2008-10&quot;: 268
+    },
+    &quot;sentiment_values&quot;: {},
+    &quot;distinct_symbols&quot;: null,
+    &quot;empty_symbol_lists&quot;: 53
+  },
+  &quot;sample_rows_preview&quot;: [
+    {
+      &quot;message_id&quot;: &quot;4&quot;,
+      &quot;created_at&quot;: &quot;2008-05-27T15:28:28Z&quot;,
+      &quot;sentiment&quot;: &quot;&quot;
+    },
+    {
+      &quot;message_id&quot;: &quot;5&quot;,
+      &quot;created_at&quot;: &quot;2008-05-27T16:03:34Z&quot;,
+      &quot;sentiment&quot;: &quot;&quot;
+    }
+  ]
+}</pre></details><details><summary>feature_wo_messages_123.csv · 1010 records</summary><pre>{
+  &quot;key&quot;: &quot;dataset/v1/data/csv/feature_wo_messages/feature_wo_messages_123.csv&quot;,
+  &quot;object_bytes&quot;: 124590565,
+  &quot;byte_range&quot;: [
+    0,
+    65535
+  ],
+  &quot;whole_object&quot;: false,
+  &quot;etag&quot;: &quot;\&quot;a0b2b4eb9d45c3b20a9642c715e3386b-15\&quot;&quot;,
+  &quot;sha256&quot;: &quot;f0468f2642f37381b861945796c08f17503f032ebc77a876867395fcc846b162&quot;,
+  &quot;quality&quot;: {
+    &quot;columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;user_id&quot;,
+      &quot;created_at&quot;,
+      &quot;sentiment&quot;,
+      &quot;parent_message_id&quot;,
+      &quot;in_reply_to_message_id&quot;,
+      &quot;symbol_list&quot;
+    ],
+    &quot;expected_columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;user_id&quot;,
+      &quot;created_at&quot;,
+      &quot;sentiment&quot;,
+      &quot;parent_message_id&quot;,
+      &quot;in_reply_to_message_id&quot;,
+      &quot;symbol_list&quot;
+    ],
+    &quot;matches_documented_schema&quot;: true,
+    &quot;inferred_types&quot;: {
+      &quot;message_id&quot;: &quot;identifier string&quot;,
+      &quot;user_id&quot;: &quot;identifier string&quot;,
+      &quot;created_at&quot;: &quot;ISO datetime&quot;,
+      &quot;sentiment&quot;: &quot;text&quot;,
+      &quot;parent_message_id&quot;: &quot;identifier string&quot;,
+      &quot;in_reply_to_message_id&quot;: &quot;identifier string&quot;,
+      &quot;symbol_list&quot;: &quot;text&quot;
+    },
+    &quot;rows&quot;: 1010,
+    &quot;wrong_width_rows&quot;: 0,
+    &quot;missing&quot;: {
+      &quot;message_id&quot;: 0,
+      &quot;user_id&quot;: 0,
+      &quot;created_at&quot;: 0,
+      &quot;sentiment&quot;: 587,
+      &quot;parent_message_id&quot;: 288,
+      &quot;in_reply_to_message_id&quot;: 451,
+      &quot;symbol_list&quot;: 0
+    },
+    &quot;unique_message_ids&quot;: 1010,
+    &quot;duplicate_id_rows&quot;: 0,
+    &quot;duplicate_message_symbol_rows&quot;: null,
+    &quot;min_numeric_id&quot;: &quot;349211245&quot;,
+    &quot;max_numeric_id&quot;: &quot;349212285&quot;,
+    &quot;nonnumeric_ids&quot;: 0,
+    &quot;ids_nondecreasing&quot;: true,
+    &quot;min_date&quot;: &quot;2021-06-25T22:56:09+00:00&quot;,
+    &quot;max_date&quot;: &quot;2021-06-25T22:59:21+00:00&quot;,
+    &quot;invalid_dates&quot;: 0,
+    &quot;rows_by_month&quot;: {
+      &quot;2021-06&quot;: 1010
+    },
+    &quot;sentiment_values&quot;: {
+      &quot;Bullish&quot;: 380,
+      &quot;Bearish&quot;: 43
+    },
+    &quot;distinct_symbols&quot;: null,
+    &quot;empty_symbol_lists&quot;: 584
+  },
+  &quot;sample_rows_preview&quot;: [
+    {
+      &quot;message_id&quot;: &quot;349211245&quot;,
+      &quot;created_at&quot;: &quot;2021-06-25T22:56:09Z&quot;,
+      &quot;sentiment&quot;: &quot;Bullish&quot;
+    },
+    {
+      &quot;message_id&quot;: &quot;349211246&quot;,
+      &quot;created_at&quot;: &quot;2021-06-25T22:56:09Z&quot;,
+      &quot;sentiment&quot;: &quot;Bullish&quot;
+    }
+  ]
+}</pre></details><details><summary>feature_wo_messages_247.csv · 1122 records</summary><pre>{
+  &quot;key&quot;: &quot;dataset/v1/data/csv/feature_wo_messages/feature_wo_messages_247.csv&quot;,
+  &quot;object_bytes&quot;: 61957434,
+  &quot;byte_range&quot;: [
+    0,
+    65535
+  ],
+  &quot;whole_object&quot;: false,
+  &quot;etag&quot;: &quot;\&quot;c641ad1a2aa93bb8354c8366f23d85ba-8\&quot;&quot;,
+  &quot;sha256&quot;: &quot;ccbb9f334858640405a5717855b6ba1890c6f3a306e1383fb34933f3c517d927&quot;,
+  &quot;quality&quot;: {
+    &quot;columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;user_id&quot;,
+      &quot;created_at&quot;,
+      &quot;sentiment&quot;,
+      &quot;parent_message_id&quot;,
+      &quot;in_reply_to_message_id&quot;,
+      &quot;symbol_list&quot;
+    ],
+    &quot;expected_columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;user_id&quot;,
+      &quot;created_at&quot;,
+      &quot;sentiment&quot;,
+      &quot;parent_message_id&quot;,
+      &quot;in_reply_to_message_id&quot;,
+      &quot;symbol_list&quot;
+    ],
+    &quot;matches_documented_schema&quot;: true,
+    &quot;inferred_types&quot;: {
+      &quot;message_id&quot;: &quot;identifier string&quot;,
+      &quot;user_id&quot;: &quot;identifier string&quot;,
+      &quot;created_at&quot;: &quot;ISO datetime&quot;,
+      &quot;sentiment&quot;: &quot;text&quot;,
+      &quot;parent_message_id&quot;: &quot;identifier string&quot;,
+      &quot;in_reply_to_message_id&quot;: &quot;identifier string&quot;,
+      &quot;symbol_list&quot;: &quot;text&quot;
+    },
+    &quot;rows&quot;: 1122,
+    &quot;wrong_width_rows&quot;: 0,
+    &quot;missing&quot;: {
+      &quot;message_id&quot;: 0,
+      &quot;user_id&quot;: 0,
+      &quot;created_at&quot;: 0,
+      &quot;sentiment&quot;: 757,
+      &quot;parent_message_id&quot;: 587,
+      &quot;in_reply_to_message_id&quot;: 727,
+      &quot;symbol_list&quot;: 0
+    },
+    &quot;unique_message_ids&quot;: 1122,
+    &quot;duplicate_id_rows&quot;: 0,
+    &quot;duplicate_message_symbol_rows&quot;: null,
+    &quot;min_numeric_id&quot;: &quot;98977566&quot;,
+    &quot;max_numeric_id&quot;: &quot;98978747&quot;,
+    &quot;nonnumeric_ids&quot;: 0,
+    &quot;ids_nondecreasing&quot;: true,
+    &quot;min_date&quot;: &quot;2017-10-25T14:44:01+00:00&quot;,
+    &quot;max_date&quot;: &quot;2017-10-25T14:48:40+00:00&quot;,
+    &quot;invalid_dates&quot;: 0,
+    &quot;rows_by_month&quot;: {
+      &quot;2017-10&quot;: 1122
+    },
+    &quot;sentiment_values&quot;: {
+      &quot;Bearish&quot;: 74,
+      &quot;Bullish&quot;: 291
+    },
+    &quot;distinct_symbols&quot;: null,
+    &quot;empty_symbol_lists&quot;: 429
+  },
+  &quot;sample_rows_preview&quot;: [
+    {
+      &quot;message_id&quot;: &quot;98977566&quot;,
+      &quot;created_at&quot;: &quot;2017-10-25T14:44:01Z&quot;,
+      &quot;sentiment&quot;: &quot;&quot;
+    },
+    {
+      &quot;message_id&quot;: &quot;98977567&quot;,
+      &quot;created_at&quot;: &quot;2017-10-25T14:44:02Z&quot;,
+      &quot;sentiment&quot;: &quot;Bearish&quot;
+    }
+  ]
+}</pre></details><h2>messages</h2><p>205 CSV shards · 54,966,661,405 bytes · 1,952 sampled records</p><details><summary>msg_000.csv · 776 records</summary><pre>{
+  &quot;key&quot;: &quot;dataset/v1/data/csv/messages/msg_000.csv&quot;,
+  &quot;object_bytes&quot;: 292638238,
+  &quot;byte_range&quot;: [
+    0,
+    65535
+  ],
+  &quot;whole_object&quot;: false,
+  &quot;etag&quot;: &quot;\&quot;174cfd03d16e6f1686e6d65f927bf392-35\&quot;&quot;,
+  &quot;sha256&quot;: &quot;472f788688d5b974caf7ed8465822d3d370d906135e634a104d362753c336367&quot;,
+  &quot;quality&quot;: {
+    &quot;columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;message_body&quot;
+    ],
+    &quot;expected_columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;message_body&quot;
+    ],
+    &quot;matches_documented_schema&quot;: true,
+    &quot;inferred_types&quot;: {
+      &quot;message_id&quot;: &quot;identifier string&quot;,
+      &quot;message_body&quot;: &quot;text&quot;
+    },
+    &quot;rows&quot;: 776,
+    &quot;wrong_width_rows&quot;: 0,
+    &quot;missing&quot;: {
+      &quot;message_id&quot;: 0,
+      &quot;message_body&quot;: 0
+    },
+    &quot;unique_message_ids&quot;: 776,
+    &quot;duplicate_id_rows&quot;: 0,
+    &quot;duplicate_message_symbol_rows&quot;: null,
+    &quot;min_numeric_id&quot;: &quot;4&quot;,
+    &quot;max_numeric_id&quot;: &quot;1265&quot;,
+    &quot;nonnumeric_ids&quot;: 0,
+    &quot;ids_nondecreasing&quot;: true,
+    &quot;min_date&quot;: null,
+    &quot;max_date&quot;: null,
+    &quot;invalid_dates&quot;: null,
+    &quot;rows_by_month&quot;: {},
+    &quot;sentiment_values&quot;: {},
+    &quot;distinct_symbols&quot;: null,
+    &quot;empty_symbol_lists&quot;: null
+  },
+  &quot;sample_rows_preview&quot;: [
+    {
+      &quot;message_id&quot;: &quot;4&quot;
+    },
+    {
+      &quot;message_id&quot;: &quot;5&quot;
+    }
+  ]
+}</pre></details><details><summary>msg_102.csv · 512 records</summary><pre>{
+  &quot;key&quot;: &quot;dataset/v1/data/csv/messages/msg_102.csv&quot;,
+  &quot;object_bytes&quot;: 253062785,
+  &quot;byte_range&quot;: [
+    0,
+    65535
+  ],
+  &quot;whole_object&quot;: false,
+  &quot;etag&quot;: &quot;\&quot;7720cbbae01c936cde317b88d5ea3345-31\&quot;&quot;,
+  &quot;sha256&quot;: &quot;a616125e32b5c8769f00a5017a0fffbd8d036b52b2706192bf9c30ce5f384495&quot;,
+  &quot;quality&quot;: {
+    &quot;columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;message_body&quot;
+    ],
+    &quot;expected_columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;message_body&quot;
+    ],
+    &quot;matches_documented_schema&quot;: true,
+    &quot;inferred_types&quot;: {
+      &quot;message_id&quot;: &quot;identifier string&quot;,
+      &quot;message_body&quot;: &quot;text&quot;
+    },
+    &quot;rows&quot;: 512,
+    &quot;wrong_width_rows&quot;: 0,
+    &quot;missing&quot;: {
+      &quot;message_id&quot;: 0,
+      &quot;message_body&quot;: 0
+    },
+    &quot;unique_message_ids&quot;: 512,
+    &quot;duplicate_id_rows&quot;: 0,
+    &quot;duplicate_message_symbol_rows&quot;: null,
+    &quot;min_numeric_id&quot;: &quot;354434000&quot;,
+    &quot;max_numeric_id&quot;: &quot;354434560&quot;,
+    &quot;nonnumeric_ids&quot;: 0,
+    &quot;ids_nondecreasing&quot;: true,
+    &quot;min_date&quot;: null,
+    &quot;max_date&quot;: null,
+    &quot;invalid_dates&quot;: null,
+    &quot;rows_by_month&quot;: {},
+    &quot;sentiment_values&quot;: {},
+    &quot;distinct_symbols&quot;: null,
+    &quot;empty_symbol_lists&quot;: null
+  },
+  &quot;sample_rows_preview&quot;: [
+    {
+      &quot;message_id&quot;: &quot;354434000&quot;
+    },
+    {
+      &quot;message_id&quot;: &quot;354434001&quot;
+    }
+  ]
+}</pre></details><details><summary>msg_204.csv · 664 records</summary><pre>{
+  &quot;key&quot;: &quot;dataset/v1/data/csv/messages/msg_204.csv&quot;,
+  &quot;object_bytes&quot;: 282342095,
+  &quot;byte_range&quot;: [
+    0,
+    65535
+  ],
+  &quot;whole_object&quot;: false,
+  &quot;etag&quot;: &quot;\&quot;3966e0447daa8ba8399edc680d2b30f6-34\&quot;&quot;,
+  &quot;sha256&quot;: &quot;896fe0efbd42ed2bf173b63f39d946108e7861906943152017f23c170dddb3de&quot;,
+  &quot;quality&quot;: {
+    &quot;columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;message_body&quot;
+    ],
+    &quot;expected_columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;message_body&quot;
+    ],
+    &quot;matches_documented_schema&quot;: true,
+    &quot;inferred_types&quot;: {
+      &quot;message_id&quot;: &quot;identifier string&quot;,
+      &quot;message_body&quot;: &quot;text&quot;
+    },
+    &quot;rows&quot;: 664,
+    &quot;wrong_width_rows&quot;: 0,
+    &quot;missing&quot;: {
+      &quot;message_id&quot;: 0,
+      &quot;message_body&quot;: 0
+    },
+    &quot;unique_message_ids&quot;: 664,
+    &quot;duplicate_id_rows&quot;: 0,
+    &quot;duplicate_message_symbol_rows&quot;: null,
+    &quot;min_numeric_id&quot;: &quot;9707000&quot;,
+    &quot;max_numeric_id&quot;: &quot;9707702&quot;,
+    &quot;nonnumeric_ids&quot;: 0,
+    &quot;ids_nondecreasing&quot;: true,
+    &quot;min_date&quot;: null,
+    &quot;max_date&quot;: null,
+    &quot;invalid_dates&quot;: null,
+    &quot;rows_by_month&quot;: {},
+    &quot;sentiment_values&quot;: {},
+    &quot;distinct_symbols&quot;: null,
+    &quot;empty_symbol_lists&quot;: null
+  },
+  &quot;sample_rows_preview&quot;: [
+    {
+      &quot;message_id&quot;: &quot;9707000&quot;
+    },
+    {
+      &quot;message_id&quot;: &quot;9707001&quot;
+    }
+  ]
+}</pre></details><h2>msg_info</h2><p>66 CSV shards · 14,028,532,157 bytes · 4,604 sampled records</p><details><summary>msg_info_00.csv · 1681 records</summary><pre>{
+  &quot;key&quot;: &quot;dataset/v1/data/csv/msg_info/msg_info_00.csv&quot;,
+  &quot;object_bytes&quot;: 224476688,
+  &quot;byte_range&quot;: [
+    0,
+    65535
+  ],
+  &quot;whole_object&quot;: false,
+  &quot;etag&quot;: &quot;\&quot;b3bff1a1a262dc5440fcc6992f60366b-27\&quot;&quot;,
+  &quot;sha256&quot;: &quot;84efecfc655e0fb5f5482261a3ed541739ffaf9aa7e0b99d880e7cfb5e10a1e2&quot;,
+  &quot;quality&quot;: {
+    &quot;columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;length&quot;,
+      &quot;important_words&quot;
+    ],
+    &quot;expected_columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;length&quot;,
+      &quot;important_words&quot;
+    ],
+    &quot;matches_documented_schema&quot;: true,
+    &quot;inferred_types&quot;: {
+      &quot;message_id&quot;: &quot;identifier string&quot;,
+      &quot;length&quot;: &quot;integer-like&quot;,
+      &quot;important_words&quot;: &quot;text&quot;
+    },
+    &quot;rows&quot;: 1681,
+    &quot;wrong_width_rows&quot;: 0,
+    &quot;missing&quot;: {
+      &quot;message_id&quot;: 0,
+      &quot;length&quot;: 0,
+      &quot;important_words&quot;: 0
+    },
+    &quot;unique_message_ids&quot;: 1681,
+    &quot;duplicate_id_rows&quot;: 0,
+    &quot;duplicate_message_symbol_rows&quot;: null,
+    &quot;min_numeric_id&quot;: &quot;4&quot;,
+    &quot;max_numeric_id&quot;: &quot;10768&quot;,
+    &quot;nonnumeric_ids&quot;: 0,
+    &quot;ids_nondecreasing&quot;: true,
+    &quot;min_date&quot;: null,
+    &quot;max_date&quot;: null,
+    &quot;invalid_dates&quot;: null,
+    &quot;rows_by_month&quot;: {},
+    &quot;sentiment_values&quot;: {},
+    &quot;distinct_symbols&quot;: null,
+    &quot;empty_symbol_lists&quot;: null
+  },
+  &quot;sample_rows_preview&quot;: [
+    {
+      &quot;message_id&quot;: &quot;4&quot;,
+      &quot;length&quot;: &quot;27&quot;
+    },
+    {
+      &quot;message_id&quot;: &quot;5&quot;,
+      &quot;length&quot;: &quot;52&quot;
+    }
+  ]
+}</pre></details><details><summary>msg_info_32.csv · 1480 records</summary><pre>{
+  &quot;key&quot;: &quot;dataset/v1/data/csv/msg_info/msg_info_32.csv&quot;,
+  &quot;object_bytes&quot;: 224721256,
+  &quot;byte_range&quot;: [
+    0,
+    65535
+  ],
+  &quot;whole_object&quot;: false,
+  &quot;etag&quot;: &quot;\&quot;78fc6f3d9ff1b4f5bbf8109ef566f16f-27\&quot;&quot;,
+  &quot;sha256&quot;: &quot;448c6f12beb366aa22b2b8f69b7db038bbec03d4b04da4486338ab77968bedc8&quot;,
+  &quot;quality&quot;: {
+    &quot;columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;length&quot;,
+      &quot;important_words&quot;
+    ],
+    &quot;expected_columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;length&quot;,
+      &quot;important_words&quot;
+    ],
+    &quot;matches_documented_schema&quot;: true,
+    &quot;inferred_types&quot;: {
+      &quot;message_id&quot;: &quot;identifier string&quot;,
+      &quot;length&quot;: &quot;integer-like&quot;,
+      &quot;important_words&quot;: &quot;text&quot;
+    },
+    &quot;rows&quot;: 1480,
+    &quot;wrong_width_rows&quot;: 0,
+    &quot;missing&quot;: {
+      &quot;message_id&quot;: 0,
+      &quot;length&quot;: 0,
+      &quot;important_words&quot;: 0
+    },
+    &quot;unique_message_ids&quot;: 1480,
+    &quot;duplicate_id_rows&quot;: 0,
+    &quot;duplicate_message_symbol_rows&quot;: null,
+    &quot;min_numeric_id&quot;: &quot;25435000&quot;,
+    &quot;max_numeric_id&quot;: &quot;254349999&quot;,
+    &quot;nonnumeric_ids&quot;: 0,
+    &quot;ids_nondecreasing&quot;: false,
+    &quot;min_date&quot;: null,
+    &quot;max_date&quot;: null,
+    &quot;invalid_dates&quot;: null,
+    &quot;rows_by_month&quot;: {},
+    &quot;sentiment_values&quot;: {},
+    &quot;distinct_symbols&quot;: null,
+    &quot;empty_symbol_lists&quot;: null
+  },
+  &quot;sample_rows_preview&quot;: [
+    {
+      &quot;message_id&quot;: &quot;254349278&quot;,
+      &quot;length&quot;: &quot;30&quot;
+    },
+    {
+      &quot;message_id&quot;: &quot;254349279&quot;,
+      &quot;length&quot;: &quot;78&quot;
+    }
+  ]
+}</pre></details><details><summary>msg_info_65.csv · 1443 records</summary><pre>{
+  &quot;key&quot;: &quot;dataset/v1/data/csv/msg_info/msg_info_65.csv&quot;,
+  &quot;object_bytes&quot;: 83929684,
+  &quot;byte_range&quot;: [
+    0,
+    65535
+  ],
+  &quot;whole_object&quot;: false,
+  &quot;etag&quot;: &quot;\&quot;2c2c4c2c6a9b65b0de1767ae5e003102-11\&quot;&quot;,
+  &quot;sha256&quot;: &quot;3c27c6cb92348096ca6a8c8f5c87f290423d73e012a73c0573bead35a586fbd8&quot;,
+  &quot;quality&quot;: {
+    &quot;columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;length&quot;,
+      &quot;important_words&quot;
+    ],
+    &quot;expected_columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;length&quot;,
+      &quot;important_words&quot;
+    ],
+    &quot;matches_documented_schema&quot;: true,
+    &quot;inferred_types&quot;: {
+      &quot;message_id&quot;: &quot;identifier string&quot;,
+      &quot;length&quot;: &quot;integer-like&quot;,
+      &quot;important_words&quot;: &quot;text&quot;
+    },
+    &quot;rows&quot;: 1443,
+    &quot;wrong_width_rows&quot;: 0,
+    &quot;missing&quot;: {
+      &quot;message_id&quot;: 0,
+      &quot;length&quot;: 0,
+      &quot;important_words&quot;: 0
+    },
+    &quot;unique_message_ids&quot;: 1443,
+    &quot;duplicate_id_rows&quot;: 0,
+    &quot;duplicate_message_symbol_rows&quot;: null,
+    &quot;min_numeric_id&quot;: &quot;98163051&quot;,
+    &quot;max_numeric_id&quot;: &quot;98164611&quot;,
+    &quot;nonnumeric_ids&quot;: 0,
+    &quot;ids_nondecreasing&quot;: true,
+    &quot;min_date&quot;: null,
+    &quot;max_date&quot;: null,
+    &quot;invalid_dates&quot;: null,
+    &quot;rows_by_month&quot;: {},
+    &quot;sentiment_values&quot;: {},
+    &quot;distinct_symbols&quot;: null,
+    &quot;empty_symbol_lists&quot;: null
+  },
+  &quot;sample_rows_preview&quot;: [
+    {
+      &quot;message_id&quot;: &quot;98163051&quot;,
+      &quot;length&quot;: &quot;5&quot;
+    },
+    {
+      &quot;message_id&quot;: &quot;98163052&quot;,
+      &quot;length&quot;: &quot;68&quot;
+    }
+  ]
+}</pre></details><h2>sentiments</h2><p>61 CSV shards · 6,588,945,890 bytes · 4,908 sampled records</p><table><caption>Dated sample records by year</caption><tr><td>2012</td><td><meter value='73' max='3209'></meter></td><td>73</td></tr><tr><td>2015</td><td><meter value='200' max='3209'></meter></td><td>200</td></tr><tr><td>2017</td><td><meter value='3209' max='3209'></meter></td><td>3,209</td></tr><tr><td>2021</td><td><meter value='1426' max='3209'></meter></td><td>1,426</td></tr></table><details><summary>sentiment_00.csv · 1665 records</summary><pre>{
+  &quot;key&quot;: &quot;dataset/v1/data/csv/sentiments/sentiment_00.csv&quot;,
+  &quot;object_bytes&quot;: 111157426,
+  &quot;byte_range&quot;: [
+    0,
+    65535
+  ],
+  &quot;whole_object&quot;: false,
+  &quot;etag&quot;: &quot;\&quot;3960d083c9a4a4ed710a27483e6e6cc1-14\&quot;&quot;,
+  &quot;sha256&quot;: &quot;f06e3c1dfce8473ed8e694920ec9682c7bc072334f69158318f26fcf2291f126&quot;,
+  &quot;quality&quot;: {
+    &quot;columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;user_id&quot;,
+      &quot;created_at&quot;,
+      &quot;sentiment&quot;,
+      &quot;symbol_list&quot;
+    ],
+    &quot;expected_columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;user_id&quot;,
+      &quot;created_at&quot;,
+      &quot;sentiment&quot;,
+      &quot;symbol_list&quot;
+    ],
+    &quot;matches_documented_schema&quot;: true,
+    &quot;inferred_types&quot;: {
+      &quot;message_id&quot;: &quot;identifier string&quot;,
+      &quot;user_id&quot;: &quot;identifier string&quot;,
+      &quot;created_at&quot;: &quot;ISO date&quot;,
+      &quot;sentiment&quot;: &quot;numeric-like&quot;,
+      &quot;symbol_list&quot;: &quot;text&quot;
+    },
+    &quot;rows&quot;: 1665,
+    &quot;wrong_width_rows&quot;: 0,
+    &quot;missing&quot;: {
+      &quot;message_id&quot;: 0,
+      &quot;user_id&quot;: 0,
+      &quot;created_at&quot;: 0,
+      &quot;sentiment&quot;: 0,
+      &quot;symbol_list&quot;: 0
+    },
+    &quot;unique_message_ids&quot;: 1665,
+    &quot;duplicate_id_rows&quot;: 0,
+    &quot;duplicate_message_symbol_rows&quot;: null,
+    &quot;min_numeric_id&quot;: &quot;10000059&quot;,
+    &quot;max_numeric_id&quot;: &quot;100007208&quot;,
+    &quot;nonnumeric_ids&quot;: 0,
+    &quot;ids_nondecreasing&quot;: false,
+    &quot;min_date&quot;: &quot;2012-10-15&quot;,
+    &quot;max_date&quot;: &quot;2017-11-02&quot;,
+    &quot;invalid_dates&quot;: 0,
+    &quot;rows_by_month&quot;: {
+      &quot;2012-10&quot;: 73,
+      &quot;2017-11&quot;: 1592
+    },
+    &quot;sentiment_values&quot;: {
+      &quot;-1.0&quot;: 211,
+      &quot;1.0&quot;: 1454
+    },
+    &quot;distinct_symbols&quot;: null,
+    &quot;empty_symbol_lists&quot;: 759
+  },
+  &quot;sample_rows_preview&quot;: [
+    {
+      &quot;message_id&quot;: &quot;10000059&quot;,
+      &quot;created_at&quot;: &quot;2012-10-15&quot;,
+      &quot;sentiment&quot;: &quot;-1.0&quot;
+    },
+    {
+      &quot;message_id&quot;: &quot;10000071&quot;,
+      &quot;created_at&quot;: &quot;2012-10-15&quot;,
+      &quot;sentiment&quot;: &quot;1.0&quot;
+    }
+  ]
+}</pre></details><details><summary>sentiment_30.csv · 1626 records</summary><pre>{
+  &quot;key&quot;: &quot;dataset/v1/data/csv/sentiments/sentiment_30.csv&quot;,
+  &quot;object_bytes&quot;: 108046557,
+  &quot;byte_range&quot;: [
+    0,
+    65535
+  ],
+  &quot;whole_object&quot;: false,
+  &quot;etag&quot;: &quot;\&quot;2703bf8cbdbc95ffb67b5b9fe6a88de2-13\&quot;&quot;,
+  &quot;sha256&quot;: &quot;43d5d982a46ab9e1bd249902a583d376975787776ce9b613473fd6a97c78ef5c&quot;,
+  &quot;quality&quot;: {
+    &quot;columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;user_id&quot;,
+      &quot;created_at&quot;,
+      &quot;sentiment&quot;,
+      &quot;symbol_list&quot;
+    ],
+    &quot;expected_columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;user_id&quot;,
+      &quot;created_at&quot;,
+      &quot;sentiment&quot;,
+      &quot;symbol_list&quot;
+    ],
+    &quot;matches_documented_schema&quot;: true,
+    &quot;inferred_types&quot;: {
+      &quot;message_id&quot;: &quot;identifier string&quot;,
+      &quot;user_id&quot;: &quot;identifier string&quot;,
+      &quot;created_at&quot;: &quot;ISO date&quot;,
+      &quot;sentiment&quot;: &quot;numeric-like&quot;,
+      &quot;symbol_list&quot;: &quot;text&quot;
+    },
+    &quot;rows&quot;: 1626,
+    &quot;wrong_width_rows&quot;: 0,
+    &quot;missing&quot;: {
+      &quot;message_id&quot;: 0,
+      &quot;user_id&quot;: 0,
+      &quot;created_at&quot;: 0,
+      &quot;sentiment&quot;: 0,
+      &quot;symbol_list&quot;: 0
+    },
+    &quot;unique_message_ids&quot;: 1626,
+    &quot;duplicate_id_rows&quot;: 0,
+    &quot;duplicate_message_symbol_rows&quot;: null,
+    &quot;min_numeric_id&quot;: &quot;33682003&quot;,
+    &quot;max_numeric_id&quot;: &quot;336821066&quot;,
+    &quot;nonnumeric_ids&quot;: 0,
+    &quot;ids_nondecreasing&quot;: false,
+    &quot;min_date&quot;: &quot;2015-03-08&quot;,
+    &quot;max_date&quot;: &quot;2021-05-29&quot;,
+    &quot;invalid_dates&quot;: 0,
+    &quot;rows_by_month&quot;: {
+      &quot;2015-03&quot;: 200,
+      &quot;2021-05&quot;: 1426
+    },
+    &quot;sentiment_values&quot;: {
+      &quot;1.0&quot;: 1420,
+      &quot;-1.0&quot;: 206
+    },
+    &quot;distinct_symbols&quot;: null,
+    &quot;empty_symbol_lists&quot;: 773
+  },
+  &quot;sample_rows_preview&quot;: [
+    {
+      &quot;message_id&quot;: &quot;336816971&quot;,
+      &quot;created_at&quot;: &quot;2021-05-29&quot;,
+      &quot;sentiment&quot;: &quot;1.0&quot;
+    },
+    {
+      &quot;message_id&quot;: &quot;336816974&quot;,
+      &quot;created_at&quot;: &quot;2021-05-29&quot;,
+      &quot;sentiment&quot;: &quot;-1.0&quot;
+    }
+  ]
+}</pre></details><details><summary>sentiment_60.csv · 1617 records</summary><pre>{
+  &quot;key&quot;: &quot;dataset/v1/data/csv/sentiments/sentiment_60.csv&quot;,
+  &quot;object_bytes&quot;: 26835287,
+  &quot;byte_range&quot;: [
+    0,
+    65535
+  ],
+  &quot;whole_object&quot;: false,
+  &quot;etag&quot;: &quot;\&quot;388912f6af9dd45f61eb429107fd630c-4\&quot;&quot;,
+  &quot;sha256&quot;: &quot;79c299b2d3d02c4784a8dc58df650828acd49e0bb2208f796cf35b46f78ed9f9&quot;,
+  &quot;quality&quot;: {
+    &quot;columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;user_id&quot;,
+      &quot;created_at&quot;,
+      &quot;sentiment&quot;,
+      &quot;symbol_list&quot;
+    ],
+    &quot;expected_columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;user_id&quot;,
+      &quot;created_at&quot;,
+      &quot;sentiment&quot;,
+      &quot;symbol_list&quot;
+    ],
+    &quot;matches_documented_schema&quot;: true,
+    &quot;inferred_types&quot;: {
+      &quot;message_id&quot;: &quot;identifier string&quot;,
+      &quot;user_id&quot;: &quot;identifier string&quot;,
+      &quot;created_at&quot;: &quot;ISO date&quot;,
+      &quot;sentiment&quot;: &quot;numeric-like&quot;,
+      &quot;symbol_list&quot;: &quot;text&quot;
+    },
+    &quot;rows&quot;: 1617,
+    &quot;wrong_width_rows&quot;: 0,
+    &quot;missing&quot;: {
+      &quot;message_id&quot;: 0,
+      &quot;user_id&quot;: 0,
+      &quot;created_at&quot;: 0,
+      &quot;sentiment&quot;: 0,
+      &quot;symbol_list&quot;: 0
+    },
+    &quot;unique_message_ids&quot;: 1617,
+    &quot;duplicate_id_rows&quot;: 0,
+    &quot;duplicate_message_symbol_rows&quot;: null,
+    &quot;min_numeric_id&quot;: &quot;97551200&quot;,
+    &quot;max_numeric_id&quot;: &quot;97557924&quot;,
+    &quot;nonnumeric_ids&quot;: 0,
+    &quot;ids_nondecreasing&quot;: false,
+    &quot;min_date&quot;: &quot;2017-10-12&quot;,
+    &quot;max_date&quot;: &quot;2017-10-12&quot;,
+    &quot;invalid_dates&quot;: 0,
+    &quot;rows_by_month&quot;: {
+      &quot;2017-10&quot;: 1617
+    },
+    &quot;sentiment_values&quot;: {
+      &quot;-1.0&quot;: 211,
+      &quot;1.0&quot;: 1406
+    },
+    &quot;distinct_symbols&quot;: null,
+    &quot;empty_symbol_lists&quot;: 609
+  },
+  &quot;sample_rows_preview&quot;: [
+    {
+      &quot;message_id&quot;: &quot;97551200&quot;,
+      &quot;created_at&quot;: &quot;2017-10-12&quot;,
+      &quot;sentiment&quot;: &quot;-1.0&quot;
+    },
+    {
+      &quot;message_id&quot;: &quot;97551204&quot;,
+      &quot;created_at&quot;: &quot;2017-10-12&quot;,
+      &quot;sentiment&quot;: &quot;-1.0&quot;
+    }
+  ]
+}</pre></details><h2>symbol_sentiments</h2><p>34 CSV shards · 4,558,476,442 bytes · 4,587 sampled records</p><table><caption>Dated sample records by year</caption><tr><td>2012</td><td><meter value='124' max='3011'></meter></td><td>124</td></tr><tr><td>2015</td><td><meter value='130' max='3011'></meter></td><td>130</td></tr><tr><td>2017</td><td><meter value='3011' max='3011'></meter></td><td>3,011</td></tr><tr><td>2021</td><td><meter value='1322' max='3011'></meter></td><td>1,322</td></tr></table><details><summary>symbol_sentiments_00.csv · 1537 records</summary><pre>{
+  &quot;key&quot;: &quot;dataset/v1/data/csv/symbol_sentiments/symbol_sentiments_00.csv&quot;,
+  &quot;object_bytes&quot;: 112281664,
+  &quot;byte_range&quot;: [
+    0,
+    65535
+  ],
+  &quot;whole_object&quot;: false,
+  &quot;etag&quot;: &quot;\&quot;0c54a7e2ce655d79f1db07bc947fec41-14\&quot;&quot;,
+  &quot;sha256&quot;: &quot;7392c126d275d644ea65764023dc70ebb10b680efcb6729201dcc9a174a50083&quot;,
+  &quot;quality&quot;: {
+    &quot;columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;user_id&quot;,
+      &quot;created_at&quot;,
+      &quot;sentiment&quot;,
+      &quot;symbol_list&quot;
+    ],
+    &quot;expected_columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;user_id&quot;,
+      &quot;created_at&quot;,
+      &quot;sentiment&quot;,
+      &quot;symbol_list&quot;
+    ],
+    &quot;matches_documented_schema&quot;: true,
+    &quot;inferred_types&quot;: {
+      &quot;message_id&quot;: &quot;identifier string&quot;,
+      &quot;user_id&quot;: &quot;identifier string&quot;,
+      &quot;created_at&quot;: &quot;ISO date&quot;,
+      &quot;sentiment&quot;: &quot;numeric-like&quot;,
+      &quot;symbol_list&quot;: &quot;text&quot;
+    },
+    &quot;rows&quot;: 1537,
+    &quot;wrong_width_rows&quot;: 0,
+    &quot;missing&quot;: {
+      &quot;message_id&quot;: 0,
+      &quot;user_id&quot;: 0,
+      &quot;created_at&quot;: 0,
+      &quot;sentiment&quot;: 0,
+      &quot;symbol_list&quot;: 0
+    },
+    &quot;unique_message_ids&quot;: 1537,
+    &quot;duplicate_id_rows&quot;: 0,
+    &quot;duplicate_message_symbol_rows&quot;: null,
+    &quot;min_numeric_id&quot;: &quot;10000059&quot;,
+    &quot;max_numeric_id&quot;: &quot;100012417&quot;,
+    &quot;nonnumeric_ids&quot;: 0,
+    &quot;ids_nondecreasing&quot;: false,
+    &quot;min_date&quot;: &quot;2012-10-15&quot;,
+    &quot;max_date&quot;: &quot;2017-11-03&quot;,
+    &quot;invalid_dates&quot;: 0,
+    &quot;rows_by_month&quot;: {
+      &quot;2012-10&quot;: 124,
+      &quot;2017-11&quot;: 1413
+    },
+    &quot;sentiment_values&quot;: {
+      &quot;-1.0&quot;: 209,
+      &quot;1.0&quot;: 1328
+    },
+    &quot;distinct_symbols&quot;: null,
+    &quot;empty_symbol_lists&quot;: 0
+  },
+  &quot;sample_rows_preview&quot;: [
+    {
+      &quot;message_id&quot;: &quot;10000059&quot;,
+      &quot;created_at&quot;: &quot;2012-10-15&quot;,
+      &quot;sentiment&quot;: &quot;-1.0&quot;
+    },
+    {
+      &quot;message_id&quot;: &quot;10000071&quot;,
+      &quot;created_at&quot;: &quot;2012-10-15&quot;,
+      &quot;sentiment&quot;: &quot;1.0&quot;
+    }
+  ]
+}</pre></details><details><summary>symbol_sentiments_16.csv · 1452 records</summary><pre>{
+  &quot;key&quot;: &quot;dataset/v1/data/csv/symbol_sentiments/symbol_sentiments_16.csv&quot;,
+  &quot;object_bytes&quot;: 136631855,
+  &quot;byte_range&quot;: [
+    0,
+    65535
+  ],
+  &quot;whole_object&quot;: false,
+  &quot;etag&quot;: &quot;\&quot;58292fadbf6cab8a155d411be2850d50-17\&quot;&quot;,
+  &quot;sha256&quot;: &quot;1ce1dbd52c6151d72d1a6d815d36264a7f1511a5a3a614fe1f15fc385df9e753&quot;,
+  &quot;quality&quot;: {
+    &quot;columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;user_id&quot;,
+      &quot;created_at&quot;,
+      &quot;sentiment&quot;,
+      &quot;symbol_list&quot;
+    ],
+    &quot;expected_columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;user_id&quot;,
+      &quot;created_at&quot;,
+      &quot;sentiment&quot;,
+      &quot;symbol_list&quot;
+    ],
+    &quot;matches_documented_schema&quot;: true,
+    &quot;inferred_types&quot;: {
+      &quot;message_id&quot;: &quot;identifier string&quot;,
+      &quot;user_id&quot;: &quot;identifier string&quot;,
+      &quot;created_at&quot;: &quot;ISO date&quot;,
+      &quot;sentiment&quot;: &quot;numeric-like&quot;,
+      &quot;symbol_list&quot;: &quot;text&quot;
+    },
+    &quot;rows&quot;: 1452,
+    &quot;wrong_width_rows&quot;: 0,
+    &quot;missing&quot;: {
+      &quot;message_id&quot;: 0,
+      &quot;user_id&quot;: 0,
+      &quot;created_at&quot;: 0,
+      &quot;sentiment&quot;: 0,
+      &quot;symbol_list&quot;: 0
+    },
+    &quot;unique_message_ids&quot;: 1452,
+    &quot;duplicate_id_rows&quot;: 0,
+    &quot;duplicate_message_symbol_rows&quot;: null,
+    &quot;min_numeric_id&quot;: &quot;33074000&quot;,
+    &quot;max_numeric_id&quot;: &quot;330746530&quot;,
+    &quot;nonnumeric_ids&quot;: 0,
+    &quot;ids_nondecreasing&quot;: false,
+    &quot;min_date&quot;: &quot;2015-02-24&quot;,
+    &quot;max_date&quot;: &quot;2021-05-15&quot;,
+    &quot;invalid_dates&quot;: 0,
+    &quot;rows_by_month&quot;: {
+      &quot;2015-02&quot;: 130,
+      &quot;2021-05&quot;: 1322
+    },
+    &quot;sentiment_values&quot;: {
+      &quot;1.0&quot;: 1351,
+      &quot;-1.0&quot;: 101
+    },
+    &quot;distinct_symbols&quot;: null,
+    &quot;empty_symbol_lists&quot;: 0
+  },
+  &quot;sample_rows_preview&quot;: [
+    {
+      &quot;message_id&quot;: &quot;330738498&quot;,
+      &quot;created_at&quot;: &quot;2021-05-15&quot;,
+      &quot;sentiment&quot;: &quot;1.0&quot;
+    },
+    {
+      &quot;message_id&quot;: &quot;330738501&quot;,
+      &quot;created_at&quot;: &quot;2021-05-15&quot;,
+      &quot;sentiment&quot;: &quot;1.0&quot;
+    }
+  ]
+}</pre></details><details><summary>symbol_sentiments_33.csv · 1598 records</summary><pre>{
+  &quot;key&quot;: &quot;dataset/v1/data/csv/symbol_sentiments/symbol_sentiments_33.csv&quot;,
+  &quot;object_bytes&quot;: 82981618,
+  &quot;byte_range&quot;: [
+    0,
+    65535
+  ],
+  &quot;whole_object&quot;: false,
+  &quot;etag&quot;: &quot;\&quot;f17993fc905fd781a8a523a68accf6d8-10\&quot;&quot;,
+  &quot;sha256&quot;: &quot;102eadf202f23f936a40a7be02f122f8e4c973d6b5f23d01ad12958a9038156a&quot;,
+  &quot;quality&quot;: {
+    &quot;columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;user_id&quot;,
+      &quot;created_at&quot;,
+      &quot;sentiment&quot;,
+      &quot;symbol_list&quot;
+    ],
+    &quot;expected_columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;user_id&quot;,
+      &quot;created_at&quot;,
+      &quot;sentiment&quot;,
+      &quot;symbol_list&quot;
+    ],
+    &quot;matches_documented_schema&quot;: true,
+    &quot;inferred_types&quot;: {
+      &quot;message_id&quot;: &quot;identifier string&quot;,
+      &quot;user_id&quot;: &quot;identifier string&quot;,
+      &quot;created_at&quot;: &quot;ISO date&quot;,
+      &quot;sentiment&quot;: &quot;numeric-like&quot;,
+      &quot;symbol_list&quot;: &quot;text&quot;
+    },
+    &quot;rows&quot;: 1598,
+    &quot;wrong_width_rows&quot;: 0,
+    &quot;missing&quot;: {
+      &quot;message_id&quot;: 0,
+      &quot;user_id&quot;: 0,
+      &quot;created_at&quot;: 0,
+      &quot;sentiment&quot;: 0,
+      &quot;symbol_list&quot;: 0
+    },
+    &quot;unique_message_ids&quot;: 1598,
+    &quot;duplicate_id_rows&quot;: 0,
+    &quot;duplicate_message_symbol_rows&quot;: null,
+    &quot;min_numeric_id&quot;: &quot;89097264&quot;,
+    &quot;max_numeric_id&quot;: &quot;89104508&quot;,
+    &quot;nonnumeric_ids&quot;: 0,
+    &quot;ids_nondecreasing&quot;: true,
+    &quot;min_date&quot;: &quot;2017-07-18&quot;,
+    &quot;max_date&quot;: &quot;2017-07-18&quot;,
+    &quot;invalid_dates&quot;: 0,
+    &quot;rows_by_month&quot;: {
+      &quot;2017-07&quot;: 1598
+    },
+    &quot;sentiment_values&quot;: {
+      &quot;1.0&quot;: 1273,
+      &quot;-1.0&quot;: 325
+    },
+    &quot;distinct_symbols&quot;: null,
+    &quot;empty_symbol_lists&quot;: 0
+  },
+  &quot;sample_rows_preview&quot;: [
+    {
+      &quot;message_id&quot;: &quot;89097264&quot;,
+      &quot;created_at&quot;: &quot;2017-07-18&quot;,
+      &quot;sentiment&quot;: &quot;1.0&quot;
+    },
+    {
+      &quot;message_id&quot;: &quot;89097269&quot;,
+      &quot;created_at&quot;: &quot;2017-07-18&quot;,
+      &quot;sentiment&quot;: &quot;1.0&quot;
+    }
+  ]
+}</pre></details><h2>symbols</h2><p>135 CSV shards · 11,547,486,089 bytes · 4,422 sampled records</p><table><caption>Dated sample records by year</caption><tr><td>2008</td><td><meter value='1649' max='1649'></meter></td><td>1,649</td></tr><tr><td>2012</td><td><meter value='587' max='1649'></meter></td><td>587</td></tr><tr><td>2015</td><td><meter value='518' max='1649'></meter></td><td>518</td></tr><tr><td>2017</td><td><meter value='814' max='1649'></meter></td><td>814</td></tr><tr><td>2021</td><td><meter value='854' max='1649'></meter></td><td>854</td></tr></table><details><summary>symbol_000.csv · 1649 records</summary><pre>{
+  &quot;key&quot;: &quot;dataset/v1/data/csv/symbols/symbol_000.csv&quot;,
+  &quot;object_bytes&quot;: 85769694,
+  &quot;byte_range&quot;: [
+    0,
+    65535
+  ],
+  &quot;whole_object&quot;: false,
+  &quot;etag&quot;: &quot;\&quot;6e68479dfb20959dfe9f378b5bc109d7-11\&quot;&quot;,
+  &quot;sha256&quot;: &quot;09e54551f911097a914b12b6a0aef7206d09d00807e7c324db55b2a238ca3e44&quot;,
+  &quot;quality&quot;: {
+    &quot;columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;user_id&quot;,
+      &quot;created_at&quot;,
+      &quot;sentiment&quot;,
+      &quot;symbol_list&quot;,
+      &quot;sym_number&quot;,
+      &quot;symbol&quot;
+    ],
+    &quot;expected_columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;user_id&quot;,
+      &quot;created_at&quot;,
+      &quot;sentiment&quot;,
+      &quot;symbol_list&quot;,
+      &quot;sym_number&quot;,
+      &quot;symbol&quot;
+    ],
+    &quot;matches_documented_schema&quot;: true,
+    &quot;inferred_types&quot;: {
+      &quot;message_id&quot;: &quot;identifier string&quot;,
+      &quot;user_id&quot;: &quot;identifier string&quot;,
+      &quot;created_at&quot;: &quot;ISO date&quot;,
+      &quot;sentiment&quot;: &quot;unobserved&quot;,
+      &quot;symbol_list&quot;: &quot;text&quot;,
+      &quot;sym_number&quot;: &quot;integer-like&quot;,
+      &quot;symbol&quot;: &quot;text&quot;
+    },
+    &quot;rows&quot;: 1649,
+    &quot;wrong_width_rows&quot;: 0,
+    &quot;missing&quot;: {
+      &quot;message_id&quot;: 0,
+      &quot;user_id&quot;: 0,
+      &quot;created_at&quot;: 0,
+      &quot;sentiment&quot;: 1649,
+      &quot;symbol_list&quot;: 0,
+      &quot;sym_number&quot;: 0,
+      &quot;symbol&quot;: 0
+    },
+    &quot;unique_message_ids&quot;: 1649,
+    &quot;duplicate_id_rows&quot;: 0,
+    &quot;duplicate_message_symbol_rows&quot;: 0,
+    &quot;min_numeric_id&quot;: &quot;4&quot;,
+    &quot;max_numeric_id&quot;: &quot;10804&quot;,
+    &quot;nonnumeric_ids&quot;: 0,
+    &quot;ids_nondecreasing&quot;: true,
+    &quot;min_date&quot;: &quot;2008-05-27&quot;,
+    &quot;max_date&quot;: &quot;2008-10-09&quot;,
+    &quot;invalid_dates&quot;: 0,
+    &quot;rows_by_month&quot;: {
+      &quot;2008-05&quot;: 70,
+      &quot;2008-06&quot;: 707,
+      &quot;2008-07&quot;: 357,
+      &quot;2008-10&quot;: 515
+    },
+    &quot;sentiment_values&quot;: {},
+    &quot;distinct_symbols&quot;: 444,
+    &quot;empty_symbol_lists&quot;: 0,
+    &quot;ticker_evidence&quot;: {
+      &quot;ticker&quot;: &quot;DAL&quot;,
+      &quot;scalar_matches&quot;: 1,
+      &quot;additional_list_matches&quot;: 0,
+      &quot;multi_symbol_rows&quot;: 387,
+      &quot;invalid_symbol_lists&quot;: 0,
+      &quot;unique_ids&quot;: 1
+    }
+  },
+  &quot;sample_rows_preview&quot;: [
+    {
+      &quot;message_id&quot;: &quot;4&quot;,
+      &quot;created_at&quot;: &quot;2008-05-27&quot;,
+      &quot;sentiment&quot;: &quot;&quot;,
+      &quot;symbol&quot;: &quot;V&quot;
+    },
+    {
+      &quot;message_id&quot;: &quot;5&quot;,
+      &quot;created_at&quot;: &quot;2008-05-27&quot;,
+      &quot;sentiment&quot;: &quot;&quot;,
+      &quot;symbol&quot;: &quot;NES&quot;
+    }
+  ]
+}</pre></details><details><summary>symbol_067.csv · 1372 records</summary><pre>{
+  &quot;key&quot;: &quot;dataset/v1/data/csv/symbols/symbol_067.csv&quot;,
+  &quot;object_bytes&quot;: 82210727,
+  &quot;byte_range&quot;: [
+    0,
+    65535
+  ],
+  &quot;whole_object&quot;: false,
+  &quot;etag&quot;: &quot;\&quot;c3145206adeefcadbafcbd759df5ce6f-10\&quot;&quot;,
+  &quot;sha256&quot;: &quot;a55d7e2b5523b4f07e4856227e5d945c97902584f903c79bc659d00f8b9755c8&quot;,
+  &quot;quality&quot;: {
+    &quot;columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;user_id&quot;,
+      &quot;created_at&quot;,
+      &quot;sentiment&quot;,
+      &quot;symbol_list&quot;,
+      &quot;sym_number&quot;,
+      &quot;symbol&quot;
+    ],
+    &quot;expected_columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;user_id&quot;,
+      &quot;created_at&quot;,
+      &quot;sentiment&quot;,
+      &quot;symbol_list&quot;,
+      &quot;sym_number&quot;,
+      &quot;symbol&quot;
+    ],
+    &quot;matches_documented_schema&quot;: true,
+    &quot;inferred_types&quot;: {
+      &quot;message_id&quot;: &quot;identifier string&quot;,
+      &quot;user_id&quot;: &quot;identifier string&quot;,
+      &quot;created_at&quot;: &quot;ISO date&quot;,
+      &quot;sentiment&quot;: &quot;numeric-like&quot;,
+      &quot;symbol_list&quot;: &quot;text&quot;,
+      &quot;sym_number&quot;: &quot;integer-like&quot;,
+      &quot;symbol&quot;: &quot;text&quot;
+    },
+    &quot;rows&quot;: 1372,
+    &quot;wrong_width_rows&quot;: 0,
+    &quot;missing&quot;: {
+      &quot;message_id&quot;: 0,
+      &quot;user_id&quot;: 0,
+      &quot;created_at&quot;: 0,
+      &quot;sentiment&quot;: 785,
+      &quot;symbol_list&quot;: 0,
+      &quot;sym_number&quot;: 0,
+      &quot;symbol&quot;: 0
+    },
+    &quot;unique_message_ids&quot;: 1372,
+    &quot;duplicate_id_rows&quot;: 0,
+    &quot;duplicate_message_symbol_rows&quot;: 0,
+    &quot;min_numeric_id&quot;: &quot;33323001&quot;,
+    &quot;max_numeric_id&quot;: &quot;333230661&quot;,
+    &quot;nonnumeric_ids&quot;: 0,
+    &quot;ids_nondecreasing&quot;: false,
+    &quot;min_date&quot;: &quot;2015-02-27&quot;,
+    &quot;max_date&quot;: &quot;2021-05-20&quot;,
+    &quot;invalid_dates&quot;: 0,
+    &quot;rows_by_month&quot;: {
+      &quot;2015-02&quot;: 518,
+      &quot;2021-05&quot;: 854
+    },
+    &quot;sentiment_values&quot;: {
+      &quot;1.0&quot;: 508,
+      &quot;-1.0&quot;: 79
+    },
+    &quot;distinct_symbols&quot;: 530,
+    &quot;empty_symbol_lists&quot;: 0,
+    &quot;ticker_evidence&quot;: {
+      &quot;ticker&quot;: &quot;DAL&quot;,
+      &quot;scalar_matches&quot;: 0,
+      &quot;additional_list_matches&quot;: 0,
+      &quot;multi_symbol_rows&quot;: 100,
+      &quot;invalid_symbol_lists&quot;: 0,
+      &quot;unique_ids&quot;: 0
+    }
+  },
+  &quot;sample_rows_preview&quot;: [
+    {
+      &quot;message_id&quot;: &quot;333227155&quot;,
+      &quot;created_at&quot;: &quot;2021-05-20&quot;,
+      &quot;sentiment&quot;: &quot;&quot;,
+      &quot;symbol&quot;: &quot;MTCR&quot;
+    },
+    {
+      &quot;message_id&quot;: &quot;333227156&quot;,
+      &quot;created_at&quot;: &quot;2021-05-20&quot;,
+      &quot;sentiment&quot;: &quot;&quot;,
+      &quot;symbol&quot;: &quot;VRAY&quot;
+    }
+  ]
+}</pre></details><details><summary>symbol_134.csv · 1401 records</summary><pre>{
+  &quot;key&quot;: &quot;dataset/v1/data/csv/symbols/symbol_134.csv&quot;,
+  &quot;object_bytes&quot;: 54386160,
+  &quot;byte_range&quot;: [
+    0,
+    65535
+  ],
+  &quot;whole_object&quot;: false,
+  &quot;etag&quot;: &quot;\&quot;8878d347a4a20290284052af279376bf-7\&quot;&quot;,
+  &quot;sha256&quot;: &quot;2a50883677055bc94b8028c3892ccc204ddc74254733f360ae3d7ef01cbbdcea&quot;,
+  &quot;quality&quot;: {
+    &quot;columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;user_id&quot;,
+      &quot;created_at&quot;,
+      &quot;sentiment&quot;,
+      &quot;symbol_list&quot;,
+      &quot;sym_number&quot;,
+      &quot;symbol&quot;
+    ],
+    &quot;expected_columns&quot;: [
+      &quot;message_id&quot;,
+      &quot;user_id&quot;,
+      &quot;created_at&quot;,
+      &quot;sentiment&quot;,
+      &quot;symbol_list&quot;,
+      &quot;sym_number&quot;,
+      &quot;symbol&quot;
+    ],
+    &quot;matches_documented_schema&quot;: true,
+    &quot;inferred_types&quot;: {
+      &quot;message_id&quot;: &quot;identifier string&quot;,
+      &quot;user_id&quot;: &quot;identifier string&quot;,
+      &quot;created_at&quot;: &quot;ISO date&quot;,
+      &quot;sentiment&quot;: &quot;numeric-like&quot;,
+      &quot;symbol_list&quot;: &quot;text&quot;,
+      &quot;sym_number&quot;: &quot;integer-like&quot;,
+      &quot;symbol&quot;: &quot;text&quot;
+    },
+    &quot;rows&quot;: 1401,
+    &quot;wrong_width_rows&quot;: 0,
+    &quot;missing&quot;: {
+      &quot;message_id&quot;: 0,
+      &quot;user_id&quot;: 0,
+      &quot;created_at&quot;: 0,
+      &quot;sentiment&quot;: 1102,
+      &quot;symbol_list&quot;: 0,
+      &quot;sym_number&quot;: 0,
+      &quot;symbol&quot;: 0
+    },
+    &quot;unique_message_ids&quot;: 1401,
+    &quot;duplicate_id_rows&quot;: 0,
+    &quot;duplicate_message_symbol_rows&quot;: 0,
+    &quot;min_numeric_id&quot;: &quot;9788003&quot;,
+    &quot;max_numeric_id&quot;: &quot;97880003&quot;,
+    &quot;nonnumeric_ids&quot;: 0,
+    &quot;ids_nondecreasing&quot;: false,
+    &quot;min_date&quot;: &quot;2012-10-02&quot;,
+    &quot;max_date&quot;: &quot;2017-10-15&quot;,
+    &quot;invalid_dates&quot;: 0,
+    &quot;rows_by_month&quot;: {
+      &quot;2012-10&quot;: 587,
+      &quot;2017-10&quot;: 814
+    },
+    &quot;sentiment_values&quot;: {
+      &quot;1.0&quot;: 266,
+      &quot;-1.0&quot;: 33
+    },
+    &quot;distinct_symbols&quot;: 655,
+    &quot;empty_symbol_lists&quot;: 0,
+    &quot;ticker_evidence&quot;: {
+      &quot;ticker&quot;: &quot;DAL&quot;,
+      &quot;scalar_matches&quot;: 3,
+      &quot;additional_list_matches&quot;: 0,
+      &quot;multi_symbol_rows&quot;: 203,
+      &quot;invalid_symbol_lists&quot;: 0,
+      &quot;unique_ids&quot;: 3
+    }
+  },
+  &quot;sample_rows_preview&quot;: [
+    {
+      &quot;message_id&quot;: &quot;97877903&quot;,
+      &quot;created_at&quot;: &quot;2017-10-15&quot;,
+      &quot;sentiment&quot;: &quot;1.0&quot;,
+      &quot;symbol&quot;: &quot;ATNM&quot;
+    },
+    {
+      &quot;message_id&quot;: &quot;97877908&quot;,
+      &quot;created_at&quot;: &quot;2017-10-15&quot;,
+      &quot;sentiment&quot;: &quot;&quot;,
+      &quot;symbol&quot;: &quot;CYH&quot;
+    }
+  ]
+}</pre></details><h2>Overlap between sampled prefixes</h2><p>Unmatched IDs can occur because the samples cover different rows.</p><pre>{
+  &quot;feature_wo_messages&quot;: {
+    &quot;unique_ids&quot;: 3586,
+    &quot;matched_to_message_sample&quot;: 776,
+    &quot;absent_from_message_sample&quot;: 2810,
+    &quot;message_ids_absent_from_group_sample&quot;: 1176
+  },
+  &quot;msg_info&quot;: {
+    &quot;unique_ids&quot;: 4604,
+    &quot;matched_to_message_sample&quot;: 776,
+    &quot;absent_from_message_sample&quot;: 3828,
+    &quot;message_ids_absent_from_group_sample&quot;: 1176
+  },
+  &quot;sentiments&quot;: {
+    &quot;unique_ids&quot;: 4908,
+    &quot;matched_to_message_sample&quot;: 0,
+    &quot;absent_from_message_sample&quot;: 4908,
+    &quot;message_ids_absent_from_group_sample&quot;: 1952
+  },
+  &quot;symbol_sentiments&quot;: {
+    &quot;unique_ids&quot;: 4587,
+    &quot;matched_to_message_sample&quot;: 0,
+    &quot;absent_from_message_sample&quot;: 4587,
+    &quot;message_ids_absent_from_group_sample&quot;: 1952
+  },
+  &quot;symbols&quot;: {
+    &quot;unique_ids&quot;: 4422,
+    &quot;matched_to_message_sample&quot;: 739,
+    &quot;absent_from_message_sample&quot;: 3683,
+    &quot;message_ids_absent_from_group_sample&quot;: 1213
+  }
+}</pre><pre>{
+  &quot;ticker&quot;: &quot;DAL&quot;,
+  &quot;sample_symbol_ids&quot;: 4,
+  &quot;bodies_in_message_sample&quot;: 1
+}</pre><h2>Errors</h2><pre>[]</pre></html>

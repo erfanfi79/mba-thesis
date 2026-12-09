@@ -1,0 +1,1431 @@
+{
+  "timestamp_utc": "2026-12-09T12:21:11.580202+00:00",
+  "mode": "audit",
+  "source": "s3://stocktwits-nyu/dataset/v1/data/csv/",
+  "status": "complete",
+  "inventory": {
+    "objects": 749,
+    "bytes": 122521524017,
+    "csv_shards": 749,
+    "raw_space_shortfall_bytes": 64275924785
+  },
+  "free_disk_bytes": 58245599232,
+  "shards_per_group": 3,
+  "bytes_per_shard": 65536,
+  "budget_bytes": 2097152,
+  "groups": {
+    "feature_wo_messages": {
+      "objects": 248,
+      "bytes": 30831422034,
+      "csv_shards": 248,
+      "sample_rows": 3586,
+      "samples": [
+        {
+          "key": "dataset/v1/data/csv/feature_wo_messages/feature_wo_messages_000.csv",
+          "object_bytes": 124459286,
+          "byte_range": [
+            0,
+            65535
+          ],
+          "whole_object": false,
+          "etag": "\"5fc1095a25537a2fdf1e454acd79b321-15\"",
+          "sha256": "9b45b0b60f11943b8d6db76fdaa822e4cde7d803e914d53c03e8f4d2c51d59a0",
+          "quality": {
+            "columns": [
+              "message_id",
+              "user_id",
+              "created_at",
+              "sentiment",
+              "parent_message_id",
+              "in_reply_to_message_id",
+              "symbol_list"
+            ],
+            "expected_columns": [
+              "message_id",
+              "user_id",
+              "created_at",
+              "sentiment",
+              "parent_message_id",
+              "in_reply_to_message_id",
+              "symbol_list"
+            ],
+            "matches_documented_schema": true,
+            "inferred_types": {
+              "message_id": "identifier string",
+              "user_id": "identifier string",
+              "created_at": "ISO datetime",
+              "sentiment": "unobserved",
+              "parent_message_id": "identifier string",
+              "in_reply_to_message_id": "unobserved",
+              "symbol_list": "text"
+            },
+            "rows": 1454,
+            "wrong_width_rows": 0,
+            "missing": {
+              "message_id": 0,
+              "user_id": 0,
+              "created_at": 0,
+              "sentiment": 1454,
+              "parent_message_id": 1450,
+              "in_reply_to_message_id": 1454,
+              "symbol_list": 0
+            },
+            "unique_message_ids": 1454,
+            "duplicate_id_rows": 0,
+            "duplicate_message_symbol_rows": null,
+            "min_numeric_id": "4",
+            "max_numeric_id": "10406",
+            "nonnumeric_ids": 0,
+            "ids_nondecreasing": true,
+            "min_date": "2008-05-27T15:28:28+00:00",
+            "max_date": "2008-10-08T15:35:12+00:00",
+            "invalid_dates": 0,
+            "rows_by_month": {
+              "2008-05": 74,
+              "2008-06": 741,
+              "2008-07": 371,
+              "2008-10": 268
+            },
+            "sentiment_values": {},
+            "distinct_symbols": null,
+            "empty_symbol_lists": 53
+          },
+          "sample_rows_preview": [
+            {
+              "message_id": "4",
+              "created_at": "2008-05-27T15:28:28Z",
+              "sentiment": ""
+            },
+            {
+              "message_id": "5",
+              "created_at": "2008-05-27T16:03:34Z",
+              "sentiment": ""
+            }
+          ]
+        },
+        {
+          "key": "dataset/v1/data/csv/feature_wo_messages/feature_wo_messages_123.csv",
+          "object_bytes": 124590565,
+          "byte_range": [
+            0,
+            65535
+          ],
+          "whole_object": false,
+          "etag": "\"a0b2b4eb9d45c3b20a9642c715e3386b-15\"",
+          "sha256": "f0468f2642f37381b861945796c08f17503f032ebc77a876867395fcc846b162",
+          "quality": {
+            "columns": [
+              "message_id",
+              "user_id",
+              "created_at",
+              "sentiment",
+              "parent_message_id",
+              "in_reply_to_message_id",
+              "symbol_list"
+            ],
+            "expected_columns": [
+              "message_id",
+              "user_id",
+              "created_at",
+              "sentiment",
+              "parent_message_id",
+              "in_reply_to_message_id",
+              "symbol_list"
+            ],
+            "matches_documented_schema": true,
+            "inferred_types": {
+              "message_id": "identifier string",
+              "user_id": "identifier string",
+              "created_at": "ISO datetime",
+              "sentiment": "text",
+              "parent_message_id": "identifier string",
+              "in_reply_to_message_id": "identifier string",
+              "symbol_list": "text"
+            },
+            "rows": 1010,
+            "wrong_width_rows": 0,
+            "missing": {
+              "message_id": 0,
+              "user_id": 0,
+              "created_at": 0,
+              "sentiment": 587,
+              "parent_message_id": 288,
+              "in_reply_to_message_id": 451,
+              "symbol_list": 0
+            },
+            "unique_message_ids": 1010,
+            "duplicate_id_rows": 0,
+            "duplicate_message_symbol_rows": null,
+            "min_numeric_id": "349211245",
+            "max_numeric_id": "349212285",
+            "nonnumeric_ids": 0,
+            "ids_nondecreasing": true,
+            "min_date": "2021-06-25T22:56:09+00:00",
+            "max_date": "2021-06-25T22:59:21+00:00",
+            "invalid_dates": 0,
+            "rows_by_month": {
+              "2021-06": 1010
+            },
+            "sentiment_values": {
+              "Bullish": 380,
+              "Bearish": 43
+            },
+            "distinct_symbols": null,
+            "empty_symbol_lists": 584
+          },
+          "sample_rows_preview": [
+            {
+              "message_id": "349211245",
+              "created_at": "2021-06-25T22:56:09Z",
+              "sentiment": "Bullish"
+            },
+            {
+              "message_id": "349211246",
+              "created_at": "2021-06-25T22:56:09Z",
+              "sentiment": "Bullish"
+            }
+          ]
+        },
+        {
+          "key": "dataset/v1/data/csv/feature_wo_messages/feature_wo_messages_247.csv",
+          "object_bytes": 61957434,
+          "byte_range": [
+            0,
+            65535
+          ],
+          "whole_object": false,
+          "etag": "\"c641ad1a2aa93bb8354c8366f23d85ba-8\"",
+          "sha256": "ccbb9f334858640405a5717855b6ba1890c6f3a306e1383fb34933f3c517d927",
+          "quality": {
+            "columns": [
+              "message_id",
+              "user_id",
+              "created_at",
+              "sentiment",
+              "parent_message_id",
+              "in_reply_to_message_id",
+              "symbol_list"
+            ],
+            "expected_columns": [
+              "message_id",
+              "user_id",
+              "created_at",
+              "sentiment",
+              "parent_message_id",
+              "in_reply_to_message_id",
+              "symbol_list"
+            ],
+            "matches_documented_schema": true,
+            "inferred_types": {
+              "message_id": "identifier string",
+              "user_id": "identifier string",
+              "created_at": "ISO datetime",
+              "sentiment": "text",
+              "parent_message_id": "identifier string",
+              "in_reply_to_message_id": "identifier string",
+              "symbol_list": "text"
+            },
+            "rows": 1122,
+            "wrong_width_rows": 0,
+            "missing": {
+              "message_id": 0,
+              "user_id": 0,
+              "created_at": 0,
+              "sentiment": 757,
+              "parent_message_id": 587,
+              "in_reply_to_message_id": 727,
+              "symbol_list": 0
+            },
+            "unique_message_ids": 1122,
+            "duplicate_id_rows": 0,
+            "duplicate_message_symbol_rows": null,
+            "min_numeric_id": "98977566",
+            "max_numeric_id": "98978747",
+            "nonnumeric_ids": 0,
+            "ids_nondecreasing": true,
+            "min_date": "2017-10-25T14:44:01+00:00",
+            "max_date": "2017-10-25T14:48:40+00:00",
+            "invalid_dates": 0,
+            "rows_by_month": {
+              "2017-10": 1122
+            },
+            "sentiment_values": {
+              "Bearish": 74,
+              "Bullish": 291
+            },
+            "distinct_symbols": null,
+            "empty_symbol_lists": 429
+          },
+          "sample_rows_preview": [
+            {
+              "message_id": "98977566",
+              "created_at": "2017-10-25T14:44:01Z",
+              "sentiment": ""
+            },
+            {
+              "message_id": "98977567",
+              "created_at": "2017-10-25T14:44:02Z",
+              "sentiment": "Bearish"
+            }
+          ]
+        }
+      ]
+    },
+    "messages": {
+      "objects": 205,
+      "bytes": 54966661405,
+      "csv_shards": 205,
+      "sample_rows": 1952,
+      "samples": [
+        {
+          "key": "dataset/v1/data/csv/messages/msg_000.csv",
+          "object_bytes": 292638238,
+          "byte_range": [
+            0,
+            65535
+          ],
+          "whole_object": false,
+          "etag": "\"174cfd03d16e6f1686e6d65f927bf392-35\"",
+          "sha256": "472f788688d5b974caf7ed8465822d3d370d906135e634a104d362753c336367",
+          "quality": {
+            "columns": [
+              "message_id",
+              "message_body"
+            ],
+            "expected_columns": [
+              "message_id",
+              "message_body"
+            ],
+            "matches_documented_schema": true,
+            "inferred_types": {
+              "message_id": "identifier string",
+              "message_body": "text"
+            },
+            "rows": 776,
+            "wrong_width_rows": 0,
+            "missing": {
+              "message_id": 0,
+              "message_body": 0
+            },
+            "unique_message_ids": 776,
+            "duplicate_id_rows": 0,
+            "duplicate_message_symbol_rows": null,
+            "min_numeric_id": "4",
+            "max_numeric_id": "1265",
+            "nonnumeric_ids": 0,
+            "ids_nondecreasing": true,
+            "min_date": null,
+            "max_date": null,
+            "invalid_dates": null,
+            "rows_by_month": {},
+            "sentiment_values": {},
+            "distinct_symbols": null,
+            "empty_symbol_lists": null
+          },
+          "sample_rows_preview": [
+            {
+              "message_id": "4"
+            },
+            {
+              "message_id": "5"
+            }
+          ]
+        },
+        {
+          "key": "dataset/v1/data/csv/messages/msg_102.csv",
+          "object_bytes": 253062785,
+          "byte_range": [
+            0,
+            65535
+          ],
+          "whole_object": false,
+          "etag": "\"7720cbbae01c936cde317b88d5ea3345-31\"",
+          "sha256": "a616125e32b5c8769f00a5017a0fffbd8d036b52b2706192bf9c30ce5f384495",
+          "quality": {
+            "columns": [
+              "message_id",
+              "message_body"
+            ],
+            "expected_columns": [
+              "message_id",
+              "message_body"
+            ],
+            "matches_documented_schema": true,
+            "inferred_types": {
+              "message_id": "identifier string",
+              "message_body": "text"
+            },
+            "rows": 512,
+            "wrong_width_rows": 0,
+            "missing": {
+              "message_id": 0,
+              "message_body": 0
+            },
+            "unique_message_ids": 512,
+            "duplicate_id_rows": 0,
+            "duplicate_message_symbol_rows": null,
+            "min_numeric_id": "354434000",
+            "max_numeric_id": "354434560",
+            "nonnumeric_ids": 0,
+            "ids_nondecreasing": true,
+            "min_date": null,
+            "max_date": null,
+            "invalid_dates": null,
+            "rows_by_month": {},
+            "sentiment_values": {},
+            "distinct_symbols": null,
+            "empty_symbol_lists": null
+          },
+          "sample_rows_preview": [
+            {
+              "message_id": "354434000"
+            },
+            {
+              "message_id": "354434001"
+            }
+          ]
+        },
+        {
+          "key": "dataset/v1/data/csv/messages/msg_204.csv",
+          "object_bytes": 282342095,
+          "byte_range": [
+            0,
+            65535
+          ],
+          "whole_object": false,
+          "etag": "\"3966e0447daa8ba8399edc680d2b30f6-34\"",
+          "sha256": "896fe0efbd42ed2bf173b63f39d946108e7861906943152017f23c170dddb3de",
+          "quality": {
+            "columns": [
+              "message_id",
+              "message_body"
+            ],
+            "expected_columns": [
+              "message_id",
+              "message_body"
+            ],
+            "matches_documented_schema": true,
+            "inferred_types": {
+              "message_id": "identifier string",
+              "message_body": "text"
+            },
+            "rows": 664,
+            "wrong_width_rows": 0,
+            "missing": {
+              "message_id": 0,
+              "message_body": 0
+            },
+            "unique_message_ids": 664,
+            "duplicate_id_rows": 0,
+            "duplicate_message_symbol_rows": null,
+            "min_numeric_id": "9707000",
+            "max_numeric_id": "9707702",
+            "nonnumeric_ids": 0,
+            "ids_nondecreasing": true,
+            "min_date": null,
+            "max_date": null,
+            "invalid_dates": null,
+            "rows_by_month": {},
+            "sentiment_values": {},
+            "distinct_symbols": null,
+            "empty_symbol_lists": null
+          },
+          "sample_rows_preview": [
+            {
+              "message_id": "9707000"
+            },
+            {
+              "message_id": "9707001"
+            }
+          ]
+        }
+      ]
+    },
+    "msg_info": {
+      "objects": 66,
+      "bytes": 14028532157,
+      "csv_shards": 66,
+      "sample_rows": 4604,
+      "samples": [
+        {
+          "key": "dataset/v1/data/csv/msg_info/msg_info_00.csv",
+          "object_bytes": 224476688,
+          "byte_range": [
+            0,
+            65535
+          ],
+          "whole_object": false,
+          "etag": "\"b3bff1a1a262dc5440fcc6992f60366b-27\"",
+          "sha256": "84efecfc655e0fb5f5482261a3ed541739ffaf9aa7e0b99d880e7cfb5e10a1e2",
+          "quality": {
+            "columns": [
+              "message_id",
+              "length",
+              "important_words"
+            ],
+            "expected_columns": [
+              "message_id",
+              "length",
+              "important_words"
+            ],
+            "matches_documented_schema": true,
+            "inferred_types": {
+              "message_id": "identifier string",
+              "length": "integer-like",
+              "important_words": "text"
+            },
+            "rows": 1681,
+            "wrong_width_rows": 0,
+            "missing": {
+              "message_id": 0,
+              "length": 0,
+              "important_words": 0
+            },
+            "unique_message_ids": 1681,
+            "duplicate_id_rows": 0,
+            "duplicate_message_symbol_rows": null,
+            "min_numeric_id": "4",
+            "max_numeric_id": "10768",
+            "nonnumeric_ids": 0,
+            "ids_nondecreasing": true,
+            "min_date": null,
+            "max_date": null,
+            "invalid_dates": null,
+            "rows_by_month": {},
+            "sentiment_values": {},
+            "distinct_symbols": null,
+            "empty_symbol_lists": null
+          },
+          "sample_rows_preview": [
+            {
+              "message_id": "4",
+              "length": "27"
+            },
+            {
+              "message_id": "5",
+              "length": "52"
+            }
+          ]
+        },
+        {
+          "key": "dataset/v1/data/csv/msg_info/msg_info_32.csv",
+          "object_bytes": 224721256,
+          "byte_range": [
+            0,
+            65535
+          ],
+          "whole_object": false,
+          "etag": "\"78fc6f3d9ff1b4f5bbf8109ef566f16f-27\"",
+          "sha256": "448c6f12beb366aa22b2b8f69b7db038bbec03d4b04da4486338ab77968bedc8",
+          "quality": {
+            "columns": [
+              "message_id",
+              "length",
+              "important_words"
+            ],
+            "expected_columns": [
+              "message_id",
+              "length",
+              "important_words"
+            ],
+            "matches_documented_schema": true,
+            "inferred_types": {
+              "message_id": "identifier string",
+              "length": "integer-like",
+              "important_words": "text"
+            },
+            "rows": 1480,
+            "wrong_width_rows": 0,
+            "missing": {
+              "message_id": 0,
+              "length": 0,
+              "important_words": 0
+            },
+            "unique_message_ids": 1480,
+            "duplicate_id_rows": 0,
+            "duplicate_message_symbol_rows": null,
+            "min_numeric_id": "25435000",
+            "max_numeric_id": "254349999",
+            "nonnumeric_ids": 0,
+            "ids_nondecreasing": false,
+            "min_date": null,
+            "max_date": null,
+            "invalid_dates": null,
+            "rows_by_month": {},
+            "sentiment_values": {},
+            "distinct_symbols": null,
+            "empty_symbol_lists": null
+          },
+          "sample_rows_preview": [
+            {
+              "message_id": "254349278",
+              "length": "30"
+            },
+            {
+              "message_id": "254349279",
+              "length": "78"
+            }
+          ]
+        },
+        {
+          "key": "dataset/v1/data/csv/msg_info/msg_info_65.csv",
+          "object_bytes": 83929684,
+          "byte_range": [
+            0,
+            65535
+          ],
+          "whole_object": false,
+          "etag": "\"2c2c4c2c6a9b65b0de1767ae5e003102-11\"",
+          "sha256": "3c27c6cb92348096ca6a8c8f5c87f290423d73e012a73c0573bead35a586fbd8",
+          "quality": {
+            "columns": [
+              "message_id",
+              "length",
+              "important_words"
+            ],
+            "expected_columns": [
+              "message_id",
+              "length",
+              "important_words"
+            ],
+            "matches_documented_schema": true,
+            "inferred_types": {
+              "message_id": "identifier string",
+              "length": "integer-like",
+              "important_words": "text"
+            },
+            "rows": 1443,
+            "wrong_width_rows": 0,
+            "missing": {
+              "message_id": 0,
+              "length": 0,
+              "important_words": 0
+            },
+            "unique_message_ids": 1443,
+            "duplicate_id_rows": 0,
+            "duplicate_message_symbol_rows": null,
+            "min_numeric_id": "98163051",
+            "max_numeric_id": "98164611",
+            "nonnumeric_ids": 0,
+            "ids_nondecreasing": true,
+            "min_date": null,
+            "max_date": null,
+            "invalid_dates": null,
+            "rows_by_month": {},
+            "sentiment_values": {},
+            "distinct_symbols": null,
+            "empty_symbol_lists": null
+          },
+          "sample_rows_preview": [
+            {
+              "message_id": "98163051",
+              "length": "5"
+            },
+            {
+              "message_id": "98163052",
+              "length": "68"
+            }
+          ]
+        }
+      ]
+    },
+    "sentiments": {
+      "objects": 61,
+      "bytes": 6588945890,
+      "csv_shards": 61,
+      "sample_rows": 4908,
+      "samples": [
+        {
+          "key": "dataset/v1/data/csv/sentiments/sentiment_00.csv",
+          "object_bytes": 111157426,
+          "byte_range": [
+            0,
+            65535
+          ],
+          "whole_object": false,
+          "etag": "\"3960d083c9a4a4ed710a27483e6e6cc1-14\"",
+          "sha256": "f06e3c1dfce8473ed8e694920ec9682c7bc072334f69158318f26fcf2291f126",
+          "quality": {
+            "columns": [
+              "message_id",
+              "user_id",
+              "created_at",
+              "sentiment",
+              "symbol_list"
+            ],
+            "expected_columns": [
+              "message_id",
+              "user_id",
+              "created_at",
+              "sentiment",
+              "symbol_list"
+            ],
+            "matches_documented_schema": true,
+            "inferred_types": {
+              "message_id": "identifier string",
+              "user_id": "identifier string",
+              "created_at": "ISO date",
+              "sentiment": "numeric-like",
+              "symbol_list": "text"
+            },
+            "rows": 1665,
+            "wrong_width_rows": 0,
+            "missing": {
+              "message_id": 0,
+              "user_id": 0,
+              "created_at": 0,
+              "sentiment": 0,
+              "symbol_list": 0
+            },
+            "unique_message_ids": 1665,
+            "duplicate_id_rows": 0,
+            "duplicate_message_symbol_rows": null,
+            "min_numeric_id": "10000059",
+            "max_numeric_id": "100007208",
+            "nonnumeric_ids": 0,
+            "ids_nondecreasing": false,
+            "min_date": "2012-10-15",
+            "max_date": "2017-11-02",
+            "invalid_dates": 0,
+            "rows_by_month": {
+              "2012-10": 73,
+              "2017-11": 1592
+            },
+            "sentiment_values": {
+              "-1.0": 211,
+              "1.0": 1454
+            },
+            "distinct_symbols": null,
+            "empty_symbol_lists": 759
+          },
+          "sample_rows_preview": [
+            {
+              "message_id": "10000059",
+              "created_at": "2012-10-15",
+              "sentiment": "-1.0"
+            },
+            {
+              "message_id": "10000071",
+              "created_at": "2012-10-15",
+              "sentiment": "1.0"
+            }
+          ]
+        },
+        {
+          "key": "dataset/v1/data/csv/sentiments/sentiment_30.csv",
+          "object_bytes": 108046557,
+          "byte_range": [
+            0,
+            65535
+          ],
+          "whole_object": false,
+          "etag": "\"2703bf8cbdbc95ffb67b5b9fe6a88de2-13\"",
+          "sha256": "43d5d982a46ab9e1bd249902a583d376975787776ce9b613473fd6a97c78ef5c",
+          "quality": {
+            "columns": [
+              "message_id",
+              "user_id",
+              "created_at",
+              "sentiment",
+              "symbol_list"
+            ],
+            "expected_columns": [
+              "message_id",
+              "user_id",
+              "created_at",
+              "sentiment",
+              "symbol_list"
+            ],
+            "matches_documented_schema": true,
+            "inferred_types": {
+              "message_id": "identifier string",
+              "user_id": "identifier string",
+              "created_at": "ISO date",
+              "sentiment": "numeric-like",
+              "symbol_list": "text"
+            },
+            "rows": 1626,
+            "wrong_width_rows": 0,
+            "missing": {
+              "message_id": 0,
+              "user_id": 0,
+              "created_at": 0,
+              "sentiment": 0,
+              "symbol_list": 0
+            },
+            "unique_message_ids": 1626,
+            "duplicate_id_rows": 0,
+            "duplicate_message_symbol_rows": null,
+            "min_numeric_id": "33682003",
+            "max_numeric_id": "336821066",
+            "nonnumeric_ids": 0,
+            "ids_nondecreasing": false,
+            "min_date": "2015-03-08",
+            "max_date": "2021-05-29",
+            "invalid_dates": 0,
+            "rows_by_month": {
+              "2015-03": 200,
+              "2021-05": 1426
+            },
+            "sentiment_values": {
+              "1.0": 1420,
+              "-1.0": 206
+            },
+            "distinct_symbols": null,
+            "empty_symbol_lists": 773
+          },
+          "sample_rows_preview": [
+            {
+              "message_id": "336816971",
+              "created_at": "2021-05-29",
+              "sentiment": "1.0"
+            },
+            {
+              "message_id": "336816974",
+              "created_at": "2021-05-29",
+              "sentiment": "-1.0"
+            }
+          ]
+        },
+        {
+          "key": "dataset/v1/data/csv/sentiments/sentiment_60.csv",
+          "object_bytes": 26835287,
+          "byte_range": [
+            0,
+            65535
+          ],
+          "whole_object": false,
+          "etag": "\"388912f6af9dd45f61eb429107fd630c-4\"",
+          "sha256": "79c299b2d3d02c4784a8dc58df650828acd49e0bb2208f796cf35b46f78ed9f9",
+          "quality": {
+            "columns": [
+              "message_id",
+              "user_id",
+              "created_at",
+              "sentiment",
+              "symbol_list"
+            ],
+            "expected_columns": [
+              "message_id",
+              "user_id",
+              "created_at",
+              "sentiment",
+              "symbol_list"
+            ],
+            "matches_documented_schema": true,
+            "inferred_types": {
+              "message_id": "identifier string",
+              "user_id": "identifier string",
+              "created_at": "ISO date",
+              "sentiment": "numeric-like",
+              "symbol_list": "text"
+            },
+            "rows": 1617,
+            "wrong_width_rows": 0,
+            "missing": {
+              "message_id": 0,
+              "user_id": 0,
+              "created_at": 0,
+              "sentiment": 0,
+              "symbol_list": 0
+            },
+            "unique_message_ids": 1617,
+            "duplicate_id_rows": 0,
+            "duplicate_message_symbol_rows": null,
+            "min_numeric_id": "97551200",
+            "max_numeric_id": "97557924",
+            "nonnumeric_ids": 0,
+            "ids_nondecreasing": false,
+            "min_date": "2017-10-12",
+            "max_date": "2017-10-12",
+            "invalid_dates": 0,
+            "rows_by_month": {
+              "2017-10": 1617
+            },
+            "sentiment_values": {
+              "-1.0": 211,
+              "1.0": 1406
+            },
+            "distinct_symbols": null,
+            "empty_symbol_lists": 609
+          },
+          "sample_rows_preview": [
+            {
+              "message_id": "97551200",
+              "created_at": "2017-10-12",
+              "sentiment": "-1.0"
+            },
+            {
+              "message_id": "97551204",
+              "created_at": "2017-10-12",
+              "sentiment": "-1.0"
+            }
+          ]
+        }
+      ]
+    },
+    "symbol_sentiments": {
+      "objects": 34,
+      "bytes": 4558476442,
+      "csv_shards": 34,
+      "sample_rows": 4587,
+      "samples": [
+        {
+          "key": "dataset/v1/data/csv/symbol_sentiments/symbol_sentiments_00.csv",
+          "object_bytes": 112281664,
+          "byte_range": [
+            0,
+            65535
+          ],
+          "whole_object": false,
+          "etag": "\"0c54a7e2ce655d79f1db07bc947fec41-14\"",
+          "sha256": "7392c126d275d644ea65764023dc70ebb10b680efcb6729201dcc9a174a50083",
+          "quality": {
+            "columns": [
+              "message_id",
+              "user_id",
+              "created_at",
+              "sentiment",
+              "symbol_list"
+            ],
+            "expected_columns": [
+              "message_id",
+              "user_id",
+              "created_at",
+              "sentiment",
+              "symbol_list"
+            ],
+            "matches_documented_schema": true,
+            "inferred_types": {
+              "message_id": "identifier string",
+              "user_id": "identifier string",
+              "created_at": "ISO date",
+              "sentiment": "numeric-like",
+              "symbol_list": "text"
+            },
+            "rows": 1537,
+            "wrong_width_rows": 0,
+            "missing": {
+              "message_id": 0,
+              "user_id": 0,
+              "created_at": 0,
+              "sentiment": 0,
+              "symbol_list": 0
+            },
+            "unique_message_ids": 1537,
+            "duplicate_id_rows": 0,
+            "duplicate_message_symbol_rows": null,
+            "min_numeric_id": "10000059",
+            "max_numeric_id": "100012417",
+            "nonnumeric_ids": 0,
+            "ids_nondecreasing": false,
+            "min_date": "2012-10-15",
+            "max_date": "2017-11-03",
+            "invalid_dates": 0,
+            "rows_by_month": {
+              "2012-10": 124,
+              "2017-11": 1413
+            },
+            "sentiment_values": {
+              "-1.0": 209,
+              "1.0": 1328
+            },
+            "distinct_symbols": null,
+            "empty_symbol_lists": 0
+          },
+          "sample_rows_preview": [
+            {
+              "message_id": "10000059",
+              "created_at": "2012-10-15",
+              "sentiment": "-1.0"
+            },
+            {
+              "message_id": "10000071",
+              "created_at": "2012-10-15",
+              "sentiment": "1.0"
+            }
+          ]
+        },
+        {
+          "key": "dataset/v1/data/csv/symbol_sentiments/symbol_sentiments_16.csv",
+          "object_bytes": 136631855,
+          "byte_range": [
+            0,
+            65535
+          ],
+          "whole_object": false,
+          "etag": "\"58292fadbf6cab8a155d411be2850d50-17\"",
+          "sha256": "1ce1dbd52c6151d72d1a6d815d36264a7f1511a5a3a614fe1f15fc385df9e753",
+          "quality": {
+            "columns": [
+              "message_id",
+              "user_id",
+              "created_at",
+              "sentiment",
+              "symbol_list"
+            ],
+            "expected_columns": [
+              "message_id",
+              "user_id",
+              "created_at",
+              "sentiment",
+              "symbol_list"
+            ],
+            "matches_documented_schema": true,
+            "inferred_types": {
+              "message_id": "identifier string",
+              "user_id": "identifier string",
+              "created_at": "ISO date",
+              "sentiment": "numeric-like",
+              "symbol_list": "text"
+            },
+            "rows": 1452,
+            "wrong_width_rows": 0,
+            "missing": {
+              "message_id": 0,
+              "user_id": 0,
+              "created_at": 0,
+              "sentiment": 0,
+              "symbol_list": 0
+            },
+            "unique_message_ids": 1452,
+            "duplicate_id_rows": 0,
+            "duplicate_message_symbol_rows": null,
+            "min_numeric_id": "33074000",
+            "max_numeric_id": "330746530",
+            "nonnumeric_ids": 0,
+            "ids_nondecreasing": false,
+            "min_date": "2015-02-24",
+            "max_date": "2021-05-15",
+            "invalid_dates": 0,
+            "rows_by_month": {
+              "2015-02": 130,
+              "2021-05": 1322
+            },
+            "sentiment_values": {
+              "1.0": 1351,
+              "-1.0": 101
+            },
+            "distinct_symbols": null,
+            "empty_symbol_lists": 0
+          },
+          "sample_rows_preview": [
+            {
+              "message_id": "330738498",
+              "created_at": "2021-05-15",
+              "sentiment": "1.0"
+            },
+            {
+              "message_id": "330738501",
+              "created_at": "2021-05-15",
+              "sentiment": "1.0"
+            }
+          ]
+        },
+        {
+          "key": "dataset/v1/data/csv/symbol_sentiments/symbol_sentiments_33.csv",
+          "object_bytes": 82981618,
+          "byte_range": [
+            0,
+            65535
+          ],
+          "whole_object": false,
+          "etag": "\"f17993fc905fd781a8a523a68accf6d8-10\"",
+          "sha256": "102eadf202f23f936a40a7be02f122f8e4c973d6b5f23d01ad12958a9038156a",
+          "quality": {
+            "columns": [
+              "message_id",
+              "user_id",
+              "created_at",
+              "sentiment",
+              "symbol_list"
+            ],
+            "expected_columns": [
+              "message_id",
+              "user_id",
+              "created_at",
+              "sentiment",
+              "symbol_list"
+            ],
+            "matches_documented_schema": true,
+            "inferred_types": {
+              "message_id": "identifier string",
+              "user_id": "identifier string",
+              "created_at": "ISO date",
+              "sentiment": "numeric-like",
+              "symbol_list": "text"
+            },
+            "rows": 1598,
+            "wrong_width_rows": 0,
+            "missing": {
+              "message_id": 0,
+              "user_id": 0,
+              "created_at": 0,
+              "sentiment": 0,
+              "symbol_list": 0
+            },
+            "unique_message_ids": 1598,
+            "duplicate_id_rows": 0,
+            "duplicate_message_symbol_rows": null,
+            "min_numeric_id": "89097264",
+            "max_numeric_id": "89104508",
+            "nonnumeric_ids": 0,
+            "ids_nondecreasing": true,
+            "min_date": "2017-07-18",
+            "max_date": "2017-07-18",
+            "invalid_dates": 0,
+            "rows_by_month": {
+              "2017-07": 1598
+            },
+            "sentiment_values": {
+              "1.0": 1273,
+              "-1.0": 325
+            },
+            "distinct_symbols": null,
+            "empty_symbol_lists": 0
+          },
+          "sample_rows_preview": [
+            {
+              "message_id": "89097264",
+              "created_at": "2017-07-18",
+              "sentiment": "1.0"
+            },
+            {
+              "message_id": "89097269",
+              "created_at": "2017-07-18",
+              "sentiment": "1.0"
+            }
+          ]
+        }
+      ]
+    },
+    "symbols": {
+      "objects": 135,
+      "bytes": 11547486089,
+      "csv_shards": 135,
+      "sample_rows": 4422,
+      "samples": [
+        {
+          "key": "dataset/v1/data/csv/symbols/symbol_000.csv",
+          "object_bytes": 85769694,
+          "byte_range": [
+            0,
+            65535
+          ],
+          "whole_object": false,
+          "etag": "\"6e68479dfb20959dfe9f378b5bc109d7-11\"",
+          "sha256": "09e54551f911097a914b12b6a0aef7206d09d00807e7c324db55b2a238ca3e44",
+          "quality": {
+            "columns": [
+              "message_id",
+              "user_id",
+              "created_at",
+              "sentiment",
+              "symbol_list",
+              "sym_number",
+              "symbol"
+            ],
+            "expected_columns": [
+              "message_id",
+              "user_id",
+              "created_at",
+              "sentiment",
+              "symbol_list",
+              "sym_number",
+              "symbol"
+            ],
+            "matches_documented_schema": true,
+            "inferred_types": {
+              "message_id": "identifier string",
+              "user_id": "identifier string",
+              "created_at": "ISO date",
+              "sentiment": "unobserved",
+              "symbol_list": "text",
+              "sym_number": "integer-like",
+              "symbol": "text"
+            },
+            "rows": 1649,
+            "wrong_width_rows": 0,
+            "missing": {
+              "message_id": 0,
+              "user_id": 0,
+              "created_at": 0,
+              "sentiment": 1649,
+              "symbol_list": 0,
+              "sym_number": 0,
+              "symbol": 0
+            },
+            "unique_message_ids": 1649,
+            "duplicate_id_rows": 0,
+            "duplicate_message_symbol_rows": 0,
+            "min_numeric_id": "4",
+            "max_numeric_id": "10804",
+            "nonnumeric_ids": 0,
+            "ids_nondecreasing": true,
+            "min_date": "2008-05-27",
+            "max_date": "2008-10-09",
+            "invalid_dates": 0,
+            "rows_by_month": {
+              "2008-05": 70,
+              "2008-06": 707,
+              "2008-07": 357,
+              "2008-10": 515
+            },
+            "sentiment_values": {},
+            "distinct_symbols": 444,
+            "empty_symbol_lists": 0,
+            "ticker_evidence": {
+              "ticker": "DAL",
+              "scalar_matches": 1,
+              "additional_list_matches": 0,
+              "multi_symbol_rows": 387,
+              "invalid_symbol_lists": 0,
+              "unique_ids": 1
+            }
+          },
+          "sample_rows_preview": [
+            {
+              "message_id": "4",
+              "created_at": "2008-05-27",
+              "sentiment": "",
+              "symbol": "V"
+            },
+            {
+              "message_id": "5",
+              "created_at": "2008-05-27",
+              "sentiment": "",
+              "symbol": "NES"
+            }
+          ]
+        },
+        {
+          "key": "dataset/v1/data/csv/symbols/symbol_067.csv",
+          "object_bytes": 82210727,
+          "byte_range": [
+            0,
+            65535
+          ],
+          "whole_object": false,
+          "etag": "\"c3145206adeefcadbafcbd759df5ce6f-10\"",
+          "sha256": "a55d7e2b5523b4f07e4856227e5d945c97902584f903c79bc659d00f8b9755c8",
+          "quality": {
+            "columns": [
+              "message_id",
+              "user_id",
+              "created_at",
+              "sentiment",
+              "symbol_list",
+              "sym_number",
+              "symbol"
+            ],
+            "expected_columns": [
+              "message_id",
+              "user_id",
+              "created_at",
+              "sentiment",
+              "symbol_list",
+              "sym_number",
+              "symbol"
+            ],
+            "matches_documented_schema": true,
+            "inferred_types": {
+              "message_id": "identifier string",
+              "user_id": "identifier string",
+              "created_at": "ISO date",
+              "sentiment": "numeric-like",
+              "symbol_list": "text",
+              "sym_number": "integer-like",
+              "symbol": "text"
+            },
+            "rows": 1372,
+            "wrong_width_rows": 0,
+            "missing": {
+              "message_id": 0,
+              "user_id": 0,
+              "created_at": 0,
+              "sentiment": 785,
+              "symbol_list": 0,
+              "sym_number": 0,
+              "symbol": 0
+            },
+            "unique_message_ids": 1372,
+            "duplicate_id_rows": 0,
+            "duplicate_message_symbol_rows": 0,
+            "min_numeric_id": "33323001",
+            "max_numeric_id": "333230661",
+            "nonnumeric_ids": 0,
+            "ids_nondecreasing": false,
+            "min_date": "2015-02-27",
+            "max_date": "2021-05-20",
+            "invalid_dates": 0,
+            "rows_by_month": {
+              "2015-02": 518,
+              "2021-05": 854
+            },
+            "sentiment_values": {
+              "1.0": 508,
+              "-1.0": 79
+            },
+            "distinct_symbols": 530,
+            "empty_symbol_lists": 0,
+            "ticker_evidence": {
+              "ticker": "DAL",
+              "scalar_matches": 0,
+              "additional_list_matches": 0,
+              "multi_symbol_rows": 100,
+              "invalid_symbol_lists": 0,
+              "unique_ids": 0
+            }
+          },
+          "sample_rows_preview": [
+            {
+              "message_id": "333227155",
+              "created_at": "2021-05-20",
+              "sentiment": "",
+              "symbol": "MTCR"
+            },
+            {
+              "message_id": "333227156",
+              "created_at": "2021-05-20",
+              "sentiment": "",
+              "symbol": "VRAY"
+            }
+          ]
+        },
+        {
+          "key": "dataset/v1/data/csv/symbols/symbol_134.csv",
+          "object_bytes": 54386160,
+          "byte_range": [
+            0,
+            65535
+          ],
+          "whole_object": false,
+          "etag": "\"8878d347a4a20290284052af279376bf-7\"",
+          "sha256": "2a50883677055bc94b8028c3892ccc204ddc74254733f360ae3d7ef01cbbdcea",
+          "quality": {
+            "columns": [
+              "message_id",
+              "user_id",
+              "created_at",
+              "sentiment",
+              "symbol_list",
+              "sym_number",
+              "symbol"
+            ],
+            "expected_columns": [
+              "message_id",
+              "user_id",
+              "created_at",
+              "sentiment",
+              "symbol_list",
+              "sym_number",
+              "symbol"
+            ],
+            "matches_documented_schema": true,
+            "inferred_types": {
+              "message_id": "identifier string",
+              "user_id": "identifier string",
+              "created_at": "ISO date",
+              "sentiment": "numeric-like",
+              "symbol_list": "text",
+              "sym_number": "integer-like",
+              "symbol": "text"
+            },
+            "rows": 1401,
+            "wrong_width_rows": 0,
+            "missing": {
+              "message_id": 0,
+              "user_id": 0,
+              "created_at": 0,
+              "sentiment": 1102,
+              "symbol_list": 0,
+              "sym_number": 0,
+              "symbol": 0
+            },
+            "unique_message_ids": 1401,
+            "duplicate_id_rows": 0,
+            "duplicate_message_symbol_rows": 0,
+            "min_numeric_id": "9788003",
+            "max_numeric_id": "97880003",
+            "nonnumeric_ids": 0,
+            "ids_nondecreasing": false,
+            "min_date": "2012-10-02",
+            "max_date": "2017-10-15",
+            "invalid_dates": 0,
+            "rows_by_month": {
+              "2012-10": 587,
+              "2017-10": 814
+            },
+            "sentiment_values": {
+              "1.0": 266,
+              "-1.0": 33
+            },
+            "distinct_symbols": 655,
+            "empty_symbol_lists": 0,
+            "ticker_evidence": {
+              "ticker": "DAL",
+              "scalar_matches": 3,
+              "additional_list_matches": 0,
+              "multi_symbol_rows": 203,
+              "invalid_symbol_lists": 0,
+              "unique_ids": 3
+            }
+          },
+          "sample_rows_preview": [
+            {
+              "message_id": "97877903",
+              "created_at": "2017-10-15",
+              "sentiment": "1.0",
+              "symbol": "ATNM"
+            },
+            {
+              "message_id": "97877908",
+              "created_at": "2017-10-15",
+              "sentiment": "",
+              "symbol": "CYH"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "errors": [],
+  "planned_bytes": 1179648,
+  "sample_id_overlap": {
+    "feature_wo_messages": {
+      "unique_ids": 3586,
+      "matched_to_message_sample": 776,
+      "absent_from_message_sample": 2810,
+      "message_ids_absent_from_group_sample": 1176
+    },
+    "msg_info": {
+      "unique_ids": 4604,
+      "matched_to_message_sample": 776,
+      "absent_from_message_sample": 3828,
+      "message_ids_absent_from_group_sample": 1176
+    },
+    "sentiments": {
+      "unique_ids": 4908,
+      "matched_to_message_sample": 0,
+      "absent_from_message_sample": 4908,
+      "message_ids_absent_from_group_sample": 1952
+    },
+    "symbol_sentiments": {
+      "unique_ids": 4587,
+      "matched_to_message_sample": 0,
+      "absent_from_message_sample": 4587,
+      "message_ids_absent_from_group_sample": 1952
+    },
+    "symbols": {
+      "unique_ids": 4422,
+      "matched_to_message_sample": 739,
+      "absent_from_message_sample": 3683,
+      "message_ids_absent_from_group_sample": 1213
+    }
+  },
+  "ticker_probe": {
+    "ticker": "DAL",
+    "sample_symbol_ids": 4,
+    "bodies_in_message_sample": 1
+  }
+}
