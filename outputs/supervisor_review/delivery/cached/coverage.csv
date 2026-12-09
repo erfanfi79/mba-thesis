@@ -1,0 +1,6 @@
+data_source,available,start_date,end_date,records,status,evidence
+Stocktwits,True,2008-06-19,2021-05-29,9,Bounded S3 sample,REAL · CACHED
+SEC 10-K,True,2022-02-11,2022-02-11,1,Published snapshot; source request 2022-02-10 to 2022-04-15,REAL · CACHED
+SEC 10-Q,True,2022-04-13,2022-04-13,1,Published snapshot; source request 2022-02-10 to 2022-04-15,REAL · CACHED
+SEC 8-K,True,2022-03-15,2022-04-13,2,Published snapshot; source request 2022-02-10 to 2022-04-15,REAL · CACHED
+Market,False,,,,Unavailable: no published snapshot for this ticker; latest recorded DAL attempt 2026-12-09: query1.finance.yahoo.com returned HTTP 429,REAL · CACHED

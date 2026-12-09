@@ -1,0 +1,16 @@
+{
+  "evidence": "SYNTHETIC FIXTURE",
+  "ticker": "DAL",
+  "start": "2022-02-10",
+  "end": "2022-04-15",
+  "source_status": {
+    "stocktwits": "Bounded S3 sample",
+    "sec": "Published snapshot",
+    "market": "Published snapshot"
+  },
+  "run_ids": {
+    "stocktwits": "7d52f0098695441abfa92bc52eb9e332",
+    "sec": "3ab6e2a3e5bb4dc5a3981fcd8dee8051",
+    "market": "149a0ccb2fad4ed1b9a94c78b528ff07"
+  }
+}

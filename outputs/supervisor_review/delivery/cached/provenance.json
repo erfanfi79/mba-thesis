@@ -1,0 +1,15 @@
+{
+  "evidence": "REAL · CACHED",
+  "ticker": "DAL",
+  "start": "2008-01-01",
+  "end": "2022-12-31",
+  "source_status": {
+    "stocktwits": "Bounded S3 sample",
+    "sec": "Published snapshot; source request 2022-02-10 to 2022-04-15",
+    "market": "Unavailable: no published snapshot for this ticker; latest recorded DAL attempt 2026-12-09: query1.finance.yahoo.com returned HTTP 429"
+  },
+  "run_ids": {
+    "stocktwits": "e86f7ea64f6c4635bf8fe6fea33b2018",
+    "sec": "a87844e7ce8249a6b2d72b10c546ba49"
+  }
+}

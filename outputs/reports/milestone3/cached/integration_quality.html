@@ -1,0 +1,191 @@
+<!doctype html><meta charset="utf-8"><title>DAL research coverage</title><h1>DAL · REAL · CACHED</h1><p>2008-01-01 through 2022-12-31</p><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>data_source</th>
+      <th>available</th>
+      <th>start_date</th>
+      <th>end_date</th>
+      <th>records</th>
+      <th>status</th>
+      <th>evidence</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Stocktwits</td>
+      <td>True</td>
+      <td>2008-06-19</td>
+      <td>2021-05-29</td>
+      <td>9</td>
+      <td>Bounded S3 sample</td>
+      <td>REAL · CACHED</td>
+    </tr>
+    <tr>
+      <td>SEC 10-K</td>
+      <td>True</td>
+      <td>2022-02-11</td>
+      <td>2022-02-11</td>
+      <td>1</td>
+      <td>Published snapshot; source request 2022-02-10 to 2022-04-15</td>
+      <td>REAL · CACHED</td>
+    </tr>
+    <tr>
+      <td>SEC 10-Q</td>
+      <td>True</td>
+      <td>2022-04-13</td>
+      <td>2022-04-13</td>
+      <td>1</td>
+      <td>Published snapshot; source request 2022-02-10 to 2022-04-15</td>
+      <td>REAL · CACHED</td>
+    </tr>
+    <tr>
+      <td>SEC 8-K</td>
+      <td>True</td>
+      <td>2022-03-15</td>
+      <td>2022-04-13</td>
+      <td>2</td>
+      <td>Published snapshot; source request 2022-02-10 to 2022-04-15</td>
+      <td>REAL · CACHED</td>
+    </tr>
+    <tr>
+      <td>Market</td>
+      <td>False</td>
+      <td>None</td>
+      <td>None</td>
+      <td>&lt;NA&gt;</td>
+      <td>Unavailable: no published snapshot for this ticker; latest recorded DAL attempt 2026-12-09: query1.finance.yahoo.com returned HTTP 429</td>
+      <td>REAL · CACHED</td>
+    </tr>
+  </tbody>
+</table><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>source</th>
+      <th>metric</th>
+      <th>value</th>
+      <th>status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>stocktwits</td>
+      <td>unique_messages</td>
+      <td>9</td>
+      <td>Bounded S3 sample</td>
+    </tr>
+    <tr>
+      <td>stocktwits</td>
+      <td>ticker_associations</td>
+      <td>38</td>
+      <td>Bounded S3 sample</td>
+    </tr>
+    <tr>
+      <td>stocktwits</td>
+      <td>duplicate_message_ids</td>
+      <td>0</td>
+      <td>Bounded S3 sample</td>
+    </tr>
+    <tr>
+      <td>stocktwits</td>
+      <td>duplicate_pairs</td>
+      <td>0</td>
+      <td>Bounded S3 sample</td>
+    </tr>
+    <tr>
+      <td>stocktwits</td>
+      <td>missing_body</td>
+      <td>8</td>
+      <td>Bounded S3 sample</td>
+    </tr>
+    <tr>
+      <td>stocktwits</td>
+      <td>missing_precise_timestamp</td>
+      <td>8</td>
+      <td>Bounded S3 sample</td>
+    </tr>
+    <tr>
+      <td>stocktwits</td>
+      <td>unlabeled</td>
+      <td>4</td>
+      <td>Bounded S3 sample</td>
+    </tr>
+    <tr>
+      <td>stocktwits</td>
+      <td>unmapped</td>
+      <td>0</td>
+      <td>Bounded S3 sample</td>
+    </tr>
+    <tr>
+      <td>stocktwits</td>
+      <td>body_without_feature_row</td>
+      <td>0</td>
+      <td>Bounded S3 sample</td>
+    </tr>
+    <tr>
+      <td>stocktwits</td>
+      <td>id_gaps_between_observed_ids</td>
+      <td>8</td>
+      <td>Bounded S3 sample</td>
+    </tr>
+    <tr>
+      <td>stocktwits</td>
+      <td>snapshot_undated_before_window</td>
+      <td>0</td>
+      <td>Bounded S3 sample</td>
+    </tr>
+    <tr>
+      <td>sec</td>
+      <td>duplicate_accessions</td>
+      <td>0</td>
+      <td>Published snapshot; source request 2022-02-10 to 2022-04-15</td>
+    </tr>
+    <tr>
+      <td>sec</td>
+      <td>missing_report_period</td>
+      <td>0</td>
+      <td>Published snapshot; source request 2022-02-10 to 2022-04-15</td>
+    </tr>
+    <tr>
+      <td>sec</td>
+      <td>filings_without_section</td>
+      <td>0</td>
+      <td>Published snapshot; source request 2022-02-10 to 2022-04-15</td>
+    </tr>
+    <tr>
+      <td>market</td>
+      <td>duplicate_trading_dates</td>
+      <td>&lt;NA&gt;</td>
+      <td>Unavailable: no published snapshot for this ticker; latest recorded DAL attempt 2026-12-09: query1.finance.yahoo.com returned HTTP 429</td>
+    </tr>
+    <tr>
+      <td>market</td>
+      <td>missing_closes</td>
+      <td>&lt;NA&gt;</td>
+      <td>Unavailable: no published snapshot for this ticker; latest recorded DAL attempt 2026-12-09: query1.finance.yahoo.com returned HTTP 429</td>
+    </tr>
+    <tr>
+      <td>market</td>
+      <td>missing_adjusted_closes</td>
+      <td>&lt;NA&gt;</td>
+      <td>Unavailable: no published snapshot for this ticker; latest recorded DAL attempt 2026-12-09: query1.finance.yahoo.com returned HTTP 429</td>
+    </tr>
+    <tr>
+      <td>market</td>
+      <td>missing_volume</td>
+      <td>&lt;NA&gt;</td>
+      <td>Unavailable: no published snapshot for this ticker; latest recorded DAL attempt 2026-12-09: query1.finance.yahoo.com returned HTTP 429</td>
+    </tr>
+    <tr>
+      <td>market</td>
+      <td>invalid_ohlc</td>
+      <td>&lt;NA&gt;</td>
+      <td>Unavailable: no published snapshot for this ticker; latest recorded DAL attempt 2026-12-09: query1.finance.yahoo.com returned HTTP 429</td>
+    </tr>
+    <tr>
+      <td>integration</td>
+      <td>days_with_messages_filings_and_close</td>
+      <td>0</td>
+      <td>Observed intersections in available inputs</td>
+    </tr>
+  </tbody>
+</table>

@@ -1,0 +1,276 @@
+{
+  "evidence": "SYNTHETIC FIXTURE",
+  "ticker": "DAL",
+  "start": "2022-02-10",
+  "end": "2022-04-15",
+  "timezone": "America/New_York",
+  "status": {
+    "stocktwits": "Bounded S3 sample",
+    "sec": "Published snapshot",
+    "market": "Published snapshot"
+  },
+  "inputs": {
+    "stocktwits": {
+      "ticker": "DAL",
+      "provider": "stocktwits",
+      "run_id": "7d52f0098695441abfa92bc52eb9e332",
+      "published_at": "2026-12-09T19:41:09.988240+00:00",
+      "directory": "data/processed/companies/DAL/stocktwits/7d52f0098695441abfa92bc52eb9e332",
+      "counts": {
+        "messages": 4,
+        "message_symbols": 5,
+        "sentiments": 10,
+        "stocktwits_records": 15,
+        "stocktwits_orphans": 9,
+        "stocktwits_sources": 6
+      },
+      "quality": {
+        "scope": "bounded S3 sample",
+        "missing_groups": [],
+        "missing_by_group": {
+          "messages": 1,
+          "symbol_sentiments": 2,
+          "msg_info": 2,
+          "symbols": 1,
+          "sentiments": 2,
+          "feature_wo_messages": 1
+        },
+        "repeat_id_rows_by_group": {
+          "symbols": 0,
+          "sentiments": 0,
+          "symbol_sentiments": 0,
+          "messages": 0,
+          "msg_info": 0,
+          "feature_wo_messages": 0
+        },
+        "unknown_dates_before_filter": 0,
+        "start": null,
+        "end": null,
+        "selected_ticker": "DAL"
+      }
+    },
+    "sec": {
+      "ticker": "DAL",
+      "provider": "sec",
+      "run_id": "3ab6e2a3e5bb4dc5a3981fcd8dee8051",
+      "published_at": "2026-12-09T19:41:11.139798+00:00",
+      "directory": "data/processed/companies/DAL/sec/3ab6e2a3e5bb4dc5a3981fcd8dee8051",
+      "counts": {
+        "filings": 3,
+        "filing_sections": 3
+      },
+      "quality": {
+        "start": "2022-02-10",
+        "end": "2022-04-15",
+        "forms": [
+          "10-K",
+          "10-Q",
+          "8-K"
+        ],
+        "metadata_sources": [
+          "data/raw/sec_filings/metadata/9e49891e856b49495b217d23117d29f5531b4c8347517973523a33b2fbcc7f90/company_tickers.json",
+          "data/raw/sec_filings/DAL/metadata/f90ddc48f90d8c36397622527f794d96b1d9e7aeb9ba1931844161da99619e78/CIK0001234567.json"
+        ],
+        "duplicate_accessions": 0,
+        "missing_sections": 0
+      }
+    },
+    "market": {
+      "ticker": "DAL",
+      "provider": "market",
+      "run_id": "149a0ccb2fad4ed1b9a94c78b528ff07",
+      "published_at": "2026-12-09T19:41:11.240934+00:00",
+      "directory": "data/processed/companies/DAL/market/149a0ccb2fad4ed1b9a94c78b528ff07",
+      "counts": {
+        "daily_prices": 3,
+        "corporate_actions": 1
+      },
+      "quality": {
+        "provider": "yahoo",
+        "frequency": "daily",
+        "start": "2022-02-10",
+        "end": "2022-04-15",
+        "first_observed": "2022-02-10",
+        "last_observed": "2022-02-14",
+        "calendar_days_without_bar": 62,
+        "currency": "USD",
+        "timezone": "America/New_York",
+        "adjustment": "OHLC and adjusted close are separate provider series. Actions are observed events.",
+        "source": "data/raw/market/DAL/yahoo/fb28e4476c9c22d7ea13d58da55b7eaa71de7ce3e716b656bdda72880b49c28f/daily.json",
+        "response_window": null,
+        "starts_before_response": false,
+        "missing_close": 0
+      }
+    }
+  },
+  "audit_timestamp": "2026-12-09T19:41:09.828618+00:00",
+  "checks": [
+    {
+      "source": "stocktwits",
+      "metric": "unique_messages",
+      "value": 4,
+      "status": "Bounded S3 sample"
+    },
+    {
+      "source": "stocktwits",
+      "metric": "ticker_associations",
+      "value": 5,
+      "status": "Bounded S3 sample"
+    },
+    {
+      "source": "stocktwits",
+      "metric": "duplicate_message_ids",
+      "value": 0,
+      "status": "Bounded S3 sample"
+    },
+    {
+      "source": "stocktwits",
+      "metric": "duplicate_pairs",
+      "value": 0,
+      "status": "Bounded S3 sample"
+    },
+    {
+      "source": "stocktwits",
+      "metric": "missing_body",
+      "value": 1,
+      "status": "Bounded S3 sample"
+    },
+    {
+      "source": "stocktwits",
+      "metric": "missing_precise_timestamp",
+      "value": 1,
+      "status": "Bounded S3 sample"
+    },
+    {
+      "source": "stocktwits",
+      "metric": "unlabeled",
+      "value": 2,
+      "status": "Bounded S3 sample"
+    },
+    {
+      "source": "stocktwits",
+      "metric": "unmapped",
+      "value": 0,
+      "status": "Bounded S3 sample"
+    },
+    {
+      "source": "stocktwits",
+      "metric": "body_without_feature_row",
+      "value": 0,
+      "status": "Bounded S3 sample"
+    },
+    {
+      "source": "stocktwits",
+      "metric": "id_gaps_between_observed_ids",
+      "value": 2,
+      "status": "Bounded S3 sample"
+    },
+    {
+      "source": "stocktwits",
+      "metric": "snapshot_undated_before_window",
+      "value": 0,
+      "status": "Bounded S3 sample"
+    },
+    {
+      "source": "sec",
+      "metric": "duplicate_accessions",
+      "value": 0,
+      "status": "Published snapshot"
+    },
+    {
+      "source": "sec",
+      "metric": "missing_report_period",
+      "value": 0,
+      "status": "Published snapshot"
+    },
+    {
+      "source": "sec",
+      "metric": "filings_without_section",
+      "value": 0,
+      "status": "Published snapshot"
+    },
+    {
+      "source": "market",
+      "metric": "duplicate_trading_dates",
+      "value": 0,
+      "status": "Published snapshot"
+    },
+    {
+      "source": "market",
+      "metric": "missing_closes",
+      "value": 0,
+      "status": "Published snapshot"
+    },
+    {
+      "source": "market",
+      "metric": "missing_adjusted_closes",
+      "value": 1,
+      "status": "Published snapshot"
+    },
+    {
+      "source": "market",
+      "metric": "missing_volume",
+      "value": 0,
+      "status": "Published snapshot"
+    },
+    {
+      "source": "market",
+      "metric": "invalid_ohlc",
+      "value": 0,
+      "status": "Published snapshot"
+    },
+    {
+      "source": "integration",
+      "metric": "days_with_messages_filings_and_close",
+      "value": 2,
+      "status": "Observed intersections in available inputs"
+    }
+  ],
+  "coverage": [
+    {
+      "data_source": "Stocktwits",
+      "available": true,
+      "start_date": "2022-02-10T00:00:00.000",
+      "end_date": "2022-02-14T00:00:00.000",
+      "records": 4,
+      "status": "Bounded S3 sample",
+      "evidence": "SYNTHETIC FIXTURE"
+    },
+    {
+      "data_source": "SEC 10-K",
+      "available": true,
+      "start_date": "2022-02-10T00:00:00.000",
+      "end_date": "2022-02-10T00:00:00.000",
+      "records": 1,
+      "status": "Published snapshot",
+      "evidence": "SYNTHETIC FIXTURE"
+    },
+    {
+      "data_source": "SEC 10-Q",
+      "available": true,
+      "start_date": "2022-02-11T00:00:00.000",
+      "end_date": "2022-02-11T00:00:00.000",
+      "records": 1,
+      "status": "Published snapshot",
+      "evidence": "SYNTHETIC FIXTURE"
+    },
+    {
+      "data_source": "SEC 8-K",
+      "available": true,
+      "start_date": "2022-02-11T00:00:00.000",
+      "end_date": "2022-02-11T00:00:00.000",
+      "records": 1,
+      "status": "Published snapshot",
+      "evidence": "SYNTHETIC FIXTURE"
+    },
+    {
+      "data_source": "Market",
+      "available": true,
+      "start_date": "2022-02-10T00:00:00.000",
+      "end_date": "2022-02-14T00:00:00.000",
+      "records": 3,
+      "status": "Published snapshot",
+      "evidence": "SYNTHETIC FIXTURE"
+    }
+  ]
+}

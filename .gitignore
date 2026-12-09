@@ -10,3 +10,9 @@ data/processed/
 data/cache/
 data/manifests/.lock
 data/manifests/provider_downloads.sqlite*
+.ipynb_checkpoints/
+outputs/exports/
+outputs/notebooks/
+outputs/supervisor_review/fixture/
+outputs/supervisor_review/cached/
+outputs/supervisor_review/live/

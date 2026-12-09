@@ -1,0 +1,3 @@
+message_id,user_id,created_at,sentiment,symbol_list
+009007199254740991,demo_user_a,2022-02-10,-1.0,"['AAA', 'DAL']"
+1002,demo_user_a,2022-02-14,1.0,['DAL']

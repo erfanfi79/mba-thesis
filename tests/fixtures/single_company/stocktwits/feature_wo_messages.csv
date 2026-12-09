@@ -1,0 +1,5 @@
+message_id,user_id,created_at,sentiment,parent_message_id,in_reply_to_message_id,symbol_list
+009007199254740991,demo_user_a,2022-02-11T00:30:00Z,Bearish,,,"['AAA', 'DAL']"
+009007199254740992,demo_user_b,2022-02-11T16:30:00Z,,009007199254740991,009007199254740991,['DAL']
+1001,demo_user_c,2022-02-11T18:00:00Z,Bullish,,,['AAA']
+1002,demo_user_a,2022-02-14T16:00:00Z,Bullish,,,['DAL']

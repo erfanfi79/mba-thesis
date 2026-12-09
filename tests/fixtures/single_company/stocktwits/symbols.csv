@@ -1,0 +1,4 @@
+message_id,user_id,created_at,sentiment,symbol_list,sym_number,symbol
+009007199254740991,demo_user_a,2022-02-10,-1.0,"['AAA', 'DAL']",2,AAA
+009007199254740992,demo_user_b,2022-02-11,,['DAL'],1,DAL
+009007199254740996,demo_user_d,2022-02-11,,['DAL'],1,DAL

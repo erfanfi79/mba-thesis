@@ -1,0 +1,21 @@
+source,metric,value,status
+stocktwits,unique_messages,4,Bounded S3 sample
+stocktwits,ticker_associations,5,Bounded S3 sample
+stocktwits,duplicate_message_ids,0,Bounded S3 sample
+stocktwits,duplicate_pairs,0,Bounded S3 sample
+stocktwits,missing_body,1,Bounded S3 sample
+stocktwits,missing_precise_timestamp,1,Bounded S3 sample
+stocktwits,unlabeled,2,Bounded S3 sample
+stocktwits,unmapped,0,Bounded S3 sample
+stocktwits,body_without_feature_row,0,Bounded S3 sample
+stocktwits,id_gaps_between_observed_ids,2,Bounded S3 sample
+stocktwits,snapshot_undated_before_window,0,Bounded S3 sample
+sec,duplicate_accessions,0,Published snapshot
+sec,missing_report_period,0,Published snapshot
+sec,filings_without_section,0,Published snapshot
+market,duplicate_trading_dates,0,Published snapshot
+market,missing_closes,0,Published snapshot
+market,missing_adjusted_closes,1,Published snapshot
+market,missing_volume,0,Published snapshot
+market,invalid_ohlc,0,Published snapshot
+integration,days_with_messages_filings_and_close,2,Observed intersections in available inputs

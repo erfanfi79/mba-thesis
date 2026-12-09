@@ -1,0 +1,67 @@
+{
+  "chart": {
+    "error": null,
+    "result": [
+      {
+        "meta": {
+          "symbol": "DAL",
+          "exchangeTimezoneName": "America/New_York",
+          "currency": "USD"
+        },
+        "timestamp": [
+          1644503400,
+          1644589800,
+          1644849000
+        ],
+        "indicators": {
+          "quote": [
+            {
+              "open": [
+                99,
+                101,
+                103
+              ],
+              "high": [
+                102,
+                105,
+                106
+              ],
+              "low": [
+                98,
+                100,
+                101
+              ],
+              "close": [
+                100,
+                104,
+                102
+              ],
+              "volume": [
+                1500,
+                1400,
+                800
+              ]
+            }
+          ],
+          "adjclose": [
+            {
+              "adjclose": [
+                99,
+                103,
+                null
+              ]
+            }
+          ]
+        },
+        "events": {
+          "dividends": {
+            "1": {
+              "date": 1644589800,
+              "amount": 0.25
+            }
+          }
+        }
+      }
+    ]
+  }
+}

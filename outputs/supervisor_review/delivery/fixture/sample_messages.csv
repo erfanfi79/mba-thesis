@@ -1,0 +1,5 @@
+message_id,day,message_body,sentiment_label,author_hash
+009007199254740991,2022-02-10,Synthetic post about a maintenance expense.,bearish,084df6a9422ff560dd0355e1d1e79e7d55da6b2eb5a1d8ffe597a6b43be6c885
+009007199254740992,2022-02-11,"Synthetic reply, with a second line.
+The invoice is pending.",unlabeled,1b11c14e3d2d97585faf96172de761ecc67894de5537de7f503480623e1532f8
+1002,2022-02-14,Synthetic follow-up.,bullish,084df6a9422ff560dd0355e1d1e79e7d55da6b2eb5a1d8ffe597a6b43be6c885

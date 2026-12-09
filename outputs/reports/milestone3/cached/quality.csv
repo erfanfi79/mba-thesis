@@ -1,0 +1,21 @@
+source,metric,value,status
+stocktwits,unique_messages,9,Bounded S3 sample
+stocktwits,ticker_associations,38,Bounded S3 sample
+stocktwits,duplicate_message_ids,0,Bounded S3 sample
+stocktwits,duplicate_pairs,0,Bounded S3 sample
+stocktwits,missing_body,8,Bounded S3 sample
+stocktwits,missing_precise_timestamp,8,Bounded S3 sample
+stocktwits,unlabeled,4,Bounded S3 sample
+stocktwits,unmapped,0,Bounded S3 sample
+stocktwits,body_without_feature_row,0,Bounded S3 sample
+stocktwits,id_gaps_between_observed_ids,8,Bounded S3 sample
+stocktwits,snapshot_undated_before_window,0,Bounded S3 sample
+sec,duplicate_accessions,0,Published snapshot; source request 2022-02-10 to 2022-04-15
+sec,missing_report_period,0,Published snapshot; source request 2022-02-10 to 2022-04-15
+sec,filings_without_section,0,Published snapshot; source request 2022-02-10 to 2022-04-15
+market,duplicate_trading_dates,,Unavailable: no published snapshot for this ticker; latest recorded DAL attempt 2026-12-09: query1.finance.yahoo.com returned HTTP 429
+market,missing_closes,,Unavailable: no published snapshot for this ticker; latest recorded DAL attempt 2026-12-09: query1.finance.yahoo.com returned HTTP 429
+market,missing_adjusted_closes,,Unavailable: no published snapshot for this ticker; latest recorded DAL attempt 2026-12-09: query1.finance.yahoo.com returned HTTP 429
+market,missing_volume,,Unavailable: no published snapshot for this ticker; latest recorded DAL attempt 2026-12-09: query1.finance.yahoo.com returned HTTP 429
+market,invalid_ohlc,,Unavailable: no published snapshot for this ticker; latest recorded DAL attempt 2026-12-09: query1.finance.yahoo.com returned HTTP 429
+integration,days_with_messages_filings_and_close,0,Observed intersections in available inputs

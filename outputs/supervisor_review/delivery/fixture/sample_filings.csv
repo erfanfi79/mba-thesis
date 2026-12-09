@@ -1,0 +1,4 @@
+ticker,cik,accession_number,filing_type,filing_date,report_period,source_url
+DAL,0001234567,0001234567-22-000001,10-K,2022-02-10,2021-12-31,https://www.sec.gov/Archives/edgar/data/1234567/000123456722000001/10-K.htm
+DAL,0001234567,0001234567-22-000002,10-Q,2022-02-11,2022-01-31,https://www.sec.gov/Archives/edgar/data/1234567/000123456722000002/10-Q.htm
+DAL,0001234567,0001234567-22-000003,8-K,2022-02-11,2022-02-11,https://www.sec.gov/Archives/edgar/data/1234567/000123456722000003/8-K.htm

@@ -1,0 +1,249 @@
+{
+  "evidence": "REAL · CACHED",
+  "ticker": "DAL",
+  "start": "2008-01-01",
+  "end": "2022-12-31",
+  "timezone": "America/New_York",
+  "status": {
+    "stocktwits": "Bounded S3 sample",
+    "sec": "Published snapshot; source request 2022-02-10 to 2022-04-15",
+    "market": "Unavailable: no published snapshot for this ticker; latest recorded DAL attempt 2026-12-09: query1.finance.yahoo.com returned HTTP 429"
+  },
+  "inputs": {
+    "stocktwits": {
+      "ticker": "DAL",
+      "provider": "stocktwits",
+      "run_id": "e86f7ea64f6c4635bf8fe6fea33b2018",
+      "published_at": "2026-12-09T14:10:50.743303+00:00",
+      "directory": "data/processed/companies/DAL/stocktwits/e86f7ea64f6c4635bf8fe6fea33b2018",
+      "counts": {
+        "messages": 9,
+        "message_symbols": 38,
+        "sentiments": 11,
+        "stocktwits_records": 13,
+        "stocktwits_orphans": 41,
+        "stocktwits_sources": 18
+      },
+      "quality": {
+        "scope": "bounded S3 sample",
+        "missing_groups": [],
+        "missing_by_group": {
+          "msg_info": 8,
+          "messages": 8,
+          "symbol_sentiments": 8,
+          "sentiments": 4,
+          "symbols": 5,
+          "feature_wo_messages": 8
+        },
+        "repeat_id_rows_by_group": {
+          "msg_info": 0,
+          "sentiments": 0,
+          "feature_wo_messages": 0,
+          "symbol_sentiments": 0,
+          "messages": 0,
+          "symbols": 0
+        },
+        "unknown_dates_before_filter": 0,
+        "start": null,
+        "end": null,
+        "selected_ticker": "DAL"
+      }
+    },
+    "sec": {
+      "ticker": "DAL",
+      "provider": "sec",
+      "run_id": "a87844e7ce8249a6b2d72b10c546ba49",
+      "published_at": "2026-12-09T14:09:11.322847+00:00",
+      "directory": "data/processed/companies/DAL/sec/a87844e7ce8249a6b2d72b10c546ba49",
+      "counts": {
+        "filings": 4,
+        "filing_sections": 6
+      },
+      "quality": {
+        "start": "2022-02-10",
+        "end": "2022-04-15",
+        "forms": [
+          "10-K",
+          "10-Q",
+          "8-K"
+        ],
+        "metadata_sources": [
+          "data/raw/sec_filings/metadata/9686b6800610bd6b4543eddc010a08b78dba37ee2ea87d6533e5ab3091e3f186/company_tickers.json",
+          "data/raw/sec_filings/DAL/metadata/0c925671122e7a248fd02b52cf79fe0c74e2acad285d3b93dacaba2c23dc126f/CIK0000027904.json"
+        ],
+        "duplicate_accessions": 0,
+        "missing_sections": 0
+      }
+    }
+  },
+  "audit_timestamp": "2026-12-09T12:21:11.580202+00:00",
+  "checks": [
+    {
+      "source": "stocktwits",
+      "metric": "unique_messages",
+      "value": 9,
+      "status": "Bounded S3 sample"
+    },
+    {
+      "source": "stocktwits",
+      "metric": "ticker_associations",
+      "value": 38,
+      "status": "Bounded S3 sample"
+    },
+    {
+      "source": "stocktwits",
+      "metric": "duplicate_message_ids",
+      "value": 0,
+      "status": "Bounded S3 sample"
+    },
+    {
+      "source": "stocktwits",
+      "metric": "duplicate_pairs",
+      "value": 0,
+      "status": "Bounded S3 sample"
+    },
+    {
+      "source": "stocktwits",
+      "metric": "missing_body",
+      "value": 8,
+      "status": "Bounded S3 sample"
+    },
+    {
+      "source": "stocktwits",
+      "metric": "missing_precise_timestamp",
+      "value": 8,
+      "status": "Bounded S3 sample"
+    },
+    {
+      "source": "stocktwits",
+      "metric": "unlabeled",
+      "value": 4,
+      "status": "Bounded S3 sample"
+    },
+    {
+      "source": "stocktwits",
+      "metric": "unmapped",
+      "value": 0,
+      "status": "Bounded S3 sample"
+    },
+    {
+      "source": "stocktwits",
+      "metric": "body_without_feature_row",
+      "value": 0,
+      "status": "Bounded S3 sample"
+    },
+    {
+      "source": "stocktwits",
+      "metric": "id_gaps_between_observed_ids",
+      "value": 8,
+      "status": "Bounded S3 sample"
+    },
+    {
+      "source": "stocktwits",
+      "metric": "snapshot_undated_before_window",
+      "value": 0,
+      "status": "Bounded S3 sample"
+    },
+    {
+      "source": "sec",
+      "metric": "duplicate_accessions",
+      "value": 0,
+      "status": "Published snapshot; source request 2022-02-10 to 2022-04-15"
+    },
+    {
+      "source": "sec",
+      "metric": "missing_report_period",
+      "value": 0,
+      "status": "Published snapshot; source request 2022-02-10 to 2022-04-15"
+    },
+    {
+      "source": "sec",
+      "metric": "filings_without_section",
+      "value": 0,
+      "status": "Published snapshot; source request 2022-02-10 to 2022-04-15"
+    },
+    {
+      "source": "market",
+      "metric": "duplicate_trading_dates",
+      "value": null,
+      "status": "Unavailable: no published snapshot for this ticker; latest recorded DAL attempt 2026-12-09: query1.finance.yahoo.com returned HTTP 429"
+    },
+    {
+      "source": "market",
+      "metric": "missing_closes",
+      "value": null,
+      "status": "Unavailable: no published snapshot for this ticker; latest recorded DAL attempt 2026-12-09: query1.finance.yahoo.com returned HTTP 429"
+    },
+    {
+      "source": "market",
+      "metric": "missing_adjusted_closes",
+      "value": null,
+      "status": "Unavailable: no published snapshot for this ticker; latest recorded DAL attempt 2026-12-09: query1.finance.yahoo.com returned HTTP 429"
+    },
+    {
+      "source": "market",
+      "metric": "missing_volume",
+      "value": null,
+      "status": "Unavailable: no published snapshot for this ticker; latest recorded DAL attempt 2026-12-09: query1.finance.yahoo.com returned HTTP 429"
+    },
+    {
+      "source": "market",
+      "metric": "invalid_ohlc",
+      "value": null,
+      "status": "Unavailable: no published snapshot for this ticker; latest recorded DAL attempt 2026-12-09: query1.finance.yahoo.com returned HTTP 429"
+    },
+    {
+      "source": "integration",
+      "metric": "days_with_messages_filings_and_close",
+      "value": 0,
+      "status": "Observed intersections in available inputs"
+    }
+  ],
+  "coverage": [
+    {
+      "data_source": "Stocktwits",
+      "available": true,
+      "start_date": "2008-06-19T00:00:00.000",
+      "end_date": "2021-05-29T00:00:00.000",
+      "records": 9,
+      "status": "Bounded S3 sample",
+      "evidence": "REAL · CACHED"
+    },
+    {
+      "data_source": "SEC 10-K",
+      "available": true,
+      "start_date": "2022-02-11T00:00:00.000",
+      "end_date": "2022-02-11T00:00:00.000",
+      "records": 1,
+      "status": "Published snapshot; source request 2022-02-10 to 2022-04-15",
+      "evidence": "REAL · CACHED"
+    },
+    {
+      "data_source": "SEC 10-Q",
+      "available": true,
+      "start_date": "2022-04-13T00:00:00.000",
+      "end_date": "2022-04-13T00:00:00.000",
+      "records": 1,
+      "status": "Published snapshot; source request 2022-02-10 to 2022-04-15",
+      "evidence": "REAL · CACHED"
+    },
+    {
+      "data_source": "SEC 8-K",
+      "available": true,
+      "start_date": "2022-03-15T00:00:00.000",
+      "end_date": "2022-04-13T00:00:00.000",
+      "records": 2,
+      "status": "Published snapshot; source request 2022-02-10 to 2022-04-15",
+      "evidence": "REAL · CACHED"
+    },
+    {
+      "data_source": "Market",
+      "available": false,
+      "start_date": null,
+      "end_date": null,
+      "records": null,
+      "status": "Unavailable: no published snapshot for this ticker; latest recorded DAL attempt 2026-12-09: query1.finance.yahoo.com returned HTTP 429",
+      "evidence": "REAL · CACHED"
+    }
+  ]
+}

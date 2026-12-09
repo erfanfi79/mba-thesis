@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "stocktwits-research"
-version = "0.2.0"
+version = "0.3.0"
 description = "Research data ingestion for Stocktwits, SEC filings and daily market prices"
 requires-python = ">=3.11"
 dependencies = ["PyYAML>=6,<7", "duckdb>=1.4,<2", "requests>=2.31,<3", "python-dotenv>=1,<2", "beautifulsoup4>=4.12,<5", "boto3>=1.35,<2"]
@@ -22,3 +22,4 @@ testpaths = ["tests"]
 
 [project.optional-dependencies]
 test = ["pytest>=7,<10"]
+notebook = ["ipykernel>=6,<8", "nbclient>=0.10,<1", "nbformat>=5.9,<6", "pandas>=2,<4", "matplotlib>=3.7,<4"]

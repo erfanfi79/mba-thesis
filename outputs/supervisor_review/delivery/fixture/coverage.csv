@@ -1,0 +1,6 @@
+data_source,available,start_date,end_date,records,status,evidence
+Stocktwits,True,2022-02-10,2022-02-14,4,Bounded S3 sample,SYNTHETIC FIXTURE
+SEC 10-K,True,2022-02-10,2022-02-10,1,Published snapshot,SYNTHETIC FIXTURE
+SEC 10-Q,True,2022-02-11,2022-02-11,1,Published snapshot,SYNTHETIC FIXTURE
+SEC 8-K,True,2022-02-11,2022-02-11,1,Published snapshot,SYNTHETIC FIXTURE
+Market,True,2022-02-10,2022-02-14,3,Published snapshot,SYNTHETIC FIXTURE
