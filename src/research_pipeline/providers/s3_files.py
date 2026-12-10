@@ -6,6 +6,7 @@ import json
 import logging
 import os
 import shutil
+from concurrent.futures import ThreadPoolExecutor
 from functools import partial as bind
 from pathlib import Path
 
@@ -27,10 +28,16 @@ class HistoricalS3Provider:
         )
 
     def download(self, *, keys=(), groups=(), full=False, chunk_size=8 << 20):
-        if not (keys or groups or full) or (full and (groups or keys)) or chunk_size < 1:
+        if (
+            not (keys or groups or full)
+            or (full and (groups or keys))
+            or chunk_size < 1
+        ):
             raise ValueError("Choose exact keys, groups, or explicit full mode")
         objects = self.s3.inventory()
-        if set(keys) - {o.key for o in objects} or set(groups) - {o.group for o in objects}:
+        if set(keys) - {o.key for o in objects} or set(groups) - {
+            o.group for o in objects
+        }:
             raise ValueError("Selection includes unknown S3 keys or groups")
         selected = [
             o
@@ -39,6 +46,13 @@ class HistoricalS3Provider:
         ]
         if not selected:
             raise ValueError("No matching objects")
+        return self.download_objects(selected, chunk_size=chunk_size)
+
+    def download_objects(self, selected, *, chunk_size=8 << 20, range_workers=1):
+        """Download known inventory versions without performing another list operation."""
+        selected = tuple(selected)
+        if not selected or min(chunk_size, range_workers) < 1:
+            raise ValueError("Choose objects and positive chunk and worker limits")
 
         def source(o):
             return f"s3://{self.s3.bucket}/{o.key}"
@@ -49,7 +63,9 @@ class HistoricalS3Provider:
             if not old or not (self.root / old["local_path"]).exists():
                 pending.append(obj.size)
         if sum(pending) + max(pending, default=0) > shutil.disk_usage(self.root).free:
-            raise ValueError(f"Insufficient disk for {sum(pending)} new raw bytes plus staging")
+            raise ValueError(
+                f"Insufficient disk for {sum(pending)} new raw bytes plus staging"
+            )
         entries = []
         for obj in selected:
             logging.getLogger(__name__).info("S3 %s %d bytes", obj.key, obj.size)
@@ -65,7 +81,9 @@ class HistoricalS3Provider:
                     source(obj),
                     Path("stocktwits/objects") / identity,
                     obj.key.split("/")[-1],
-                    bind(self._resume, obj, partial, progress, chunk_size),
+                    bind(
+                        self._resume, obj, partial, progress, chunk_size, range_workers
+                    ),
                     version=obj.etag,
                     key=obj.key,
                     etag=obj.etag,
@@ -77,7 +95,25 @@ class HistoricalS3Provider:
                 entries.append(entry)
         return entries
 
-    def _resume(self, obj, partial, progress, chunk_size):
+    def _range(self, obj, start, end):
+        response = self.client.get_object(
+            Bucket=self.s3.bucket,
+            Key=obj.key,
+            IfMatch=obj.etag,
+            Range=f"bytes={start}-{end}",
+        )
+        with response["Body"] as body:
+            if (
+                response["ETag"] != obj.etag
+                or response["ContentRange"] != f"bytes {start}-{end}/{obj.size}"
+            ):
+                raise ValueError("Unexpected S3 object version or range")
+            block = body.read(end - start + 2)
+        if len(block) != end - start + 1:
+            raise ValueError("Truncated S3 range")
+        return block
+
+    def _resume(self, obj, partial, progress, chunk_size, range_workers=1):
         h = hashlib.sha256()
         offset = 0
         if progress.exists() and partial.exists():
@@ -91,29 +127,29 @@ class HistoricalS3Provider:
                     h.update(block)
             if h.hexdigest() != state["sha256"]:
                 raise ValueError("S3 partial checksum mismatch")
-        with partial.open("ab" if offset else "wb") as out:
+        with (
+            partial.open("ab" if offset else "wb") as out,
+            ThreadPoolExecutor(range_workers) as pool,
+        ):
             while offset < obj.size:
-                end = min(offset + chunk_size, obj.size) - 1
-                response = self.client.get_object(
-                    Bucket=self.s3.bucket,
-                    Key=obj.key,
-                    IfMatch=obj.etag,
-                    Range=f"bytes={offset}-{end}",
+                stops = range(
+                    offset,
+                    min(offset + range_workers * chunk_size, obj.size),
+                    chunk_size,
                 )
-                with response["Body"] as body:
-                    if (
-                        response["ETag"] != obj.etag
-                        or response["ContentRange"] != f"bytes {offset}-{end}/{obj.size}"
-                    ):
-                        raise ValueError("Unexpected S3 object version or range")
-                    block = body.read(end - offset + 2)
-                if len(block) != end - offset + 1:
-                    raise ValueError("Truncated S3 range")
-                out.write(block)
-                out.flush()
-                os.fsync(out.fileno())
-                h.update(block)
-                offset = end + 1
-                save_json(progress, {"offset": offset, "sha256": h.hexdigest()})
+                pending = [
+                    pool.submit(
+                        self._range, obj, start, min(start + chunk_size, obj.size) - 1
+                    )
+                    for start in stops
+                ]
+                for future in pending:
+                    block = future.result()
+                    out.write(block)
+                    out.flush()
+                    os.fsync(out.fileno())
+                    h.update(block)
+                    offset += len(block)
+                    save_json(progress, {"offset": offset, "sha256": h.hexdigest()})
         with partial.open("rb") as f:
             yield from iter(lambda: f.read(1 << 20), b"")

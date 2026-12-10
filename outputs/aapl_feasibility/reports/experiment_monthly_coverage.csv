@@ -1,0 +1,42 @@
+experiment,month,observed_ids,usable_bodies,full_days,days_in_table
+E1,2021-01,,,0,31
+E1,2021-02,,,0,28
+E1,2021-03,,,0,31
+E1,2021-04,,,0,30
+E1,2021-05,10.0,0.0,0,31
+E1,2021-06,2.0,0.0,0,30
+E1,2021-07,,,0,31
+E1,2021-08,,,0,31
+E1,2021-09,,,0,30
+E1,2021-10,,,0,31
+E1,2021-11,,,0,30
+E1,2021-12,,,0,31
+E1,2022-01,,,0,31
+E1,2022-02,,,0,28
+E1,2022-03,,,0,31
+E1,2022-04,,,0,30
+E1,2022-05,,,0,31
+E1,2022-06,,,0,30
+E1,2022-07,,,0,31
+E1,2022-08,,,0,31
+E1,2022-09,,,0,30
+E1,2022-10,,,0,31
+E1,2022-11,,,0,30
+E1,2022-12,,,0,31
+E1 DAL notebook dates,2022-02,,,0,19
+E1 DAL notebook dates,2022-03,,,0,31
+E1 DAL notebook dates,2022-04,,,0,15
+E1 all archived prefixes,2008-05,8.0,8.0,0,4
+E1 all archived prefixes,2008-06,65.0,60.0,0,20
+E1 all archived prefixes,2008-07,22.0,0.0,0,10
+E1 all archived prefixes,2008-10,29.0,0.0,0,4
+E1 all archived prefixes,2012-10,118.0,0.0,0,3
+E1 all archived prefixes,2015-02,47.0,0.0,0,2
+E1 all archived prefixes,2015-03,12.0,0.0,0,1
+E1 all archived prefixes,2017-07,15.0,0.0,0,1
+E1 all archived prefixes,2017-10,13.0,0.0,0,3
+E1 all archived prefixes,2017-11,145.0,0.0,0,2
+E1 all archived prefixes,2021-05,10.0,0.0,0,3
+E1 all archived prefixes,2021-06,2.0,0.0,0,1
+E2,2021-01,8533.0,8533.0,5,7
+E3,2021-01,30942.0,30942.0,10,12

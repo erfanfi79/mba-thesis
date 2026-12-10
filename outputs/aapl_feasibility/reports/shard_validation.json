@@ -1,0 +1,22 @@
+{
+  "experiment_2": {
+    "scope_verified": true,
+    "selected_shards_all_read": true,
+    "metadata_start_utc": "2021-01-01 00:00:49+00:00",
+    "metadata_end_utc": "2021-01-08 00:32:26+00:00",
+    "numeric_envelopes_ordered": true,
+    "selected_metadata_brackets_scope": true,
+    "requested_start_utc": "2021-01-02 00:00:00+00:00",
+    "requested_end_exclusive_utc": "2021-01-08 00:00:00+00:00"
+  },
+  "experiment_3": {
+    "scope_verified": true,
+    "selected_shards_all_read": true,
+    "metadata_start_utc": "2021-01-19 16:39:08+00:00",
+    "metadata_end_utc": "2021-01-31 05:27:18+00:00",
+    "numeric_envelopes_ordered": true,
+    "selected_metadata_brackets_scope": true,
+    "requested_start_utc": "2021-01-20 00:00:00+00:00",
+    "requested_end_exclusive_utc": "2021-01-31 00:00:00+00:00"
+  }
+}

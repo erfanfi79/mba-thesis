@@ -1,0 +1,10 @@
+key,rows,nondecimal_ids,min_numeric_id,max_numeric_id,min_nine_digit_id,max_nine_digit_id,first_nine_digit_timestamp_utc,last_nine_digit_timestamp_utc,invalid_timestamps
+dataset/v1/data/csv/feature_wo_messages/feature_wo_messages_085.csv,1997752,0,27001,270925989,268864226,270925989,2021-01-01 00:00:49+00:00,2021-01-08 00:32:26+00:00,0
+dataset/v1/data/csv/messages/msg_067.csv,2311406,0,268001,269649999,267171000,269649999,,,
+dataset/v1/data/csv/messages/msg_068.csv,2376110,0,27001,272022999,269650000,272022999,,,
+dataset/v1/data/csv/feature_wo_messages/feature_wo_messages_088.csv,1988446,0,275001,276909966,274867697,276909966,2021-01-19 16:39:08+00:00,2021-01-24 23:59:24+00:00,0
+dataset/v1/data/csv/feature_wo_messages/feature_wo_messages_089.csv,2016296,0,277002,278969999,276910004,278969999,2021-01-24 23:59:33+00:00,2021-01-28 05:50:30+00:00,0
+dataset/v1/data/csv/feature_wo_messages/feature_wo_messages_090.csv,2016191,0,28001,280990076,278970000,280990076,2021-01-28 05:50:30+00:00,2021-01-31 05:27:18+00:00,0
+dataset/v1/data/csv/messages/msg_070.csv,2364593,0,275001,276817999,274419000,276817999,,,
+dataset/v1/data/csv/messages/msg_071.csv,2559046,0,277002,279415999,276818000,279415999,,,
+dataset/v1/data/csv/messages/msg_072.csv,2438610,0,28001,281900999,279416012,281900999,,,

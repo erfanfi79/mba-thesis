@@ -11,6 +11,7 @@ from ..quality import EXPECTED, complete_rows
 from ..report import csv_bytes
 from ..storage import digest
 from ..warehouse import literal, release, rows_table, staging
+from .body_csv import select_bodies
 
 TAGGED = ("feature_wo_messages", "symbols", "sentiments", "symbol_sentiments")
 GROUPS = (*TAGGED, "messages", "msg_info")
@@ -42,7 +43,9 @@ class HistoricalStockTwitsProvider:
                     entry = archive.capture(
                         "Local historical CSV",
                         path.as_uri(),
-                        Path("stocktwits/local") / group / digest(path.as_uri().encode())[:24],
+                        Path("stocktwits/local")
+                        / group
+                        / digest(path.as_uri().encode())[:24],
                         path.name,
                         chunks,
                     )
@@ -55,7 +58,9 @@ class HistoricalStockTwitsProvider:
                     }
             return
         report = json.loads(
-            (self.root / "outputs/reports/stocktwits_feasibility_report.json").read_bytes()
+            (
+                self.root / "outputs/reports/stocktwits_feasibility_report.json"
+            ).read_bytes()
         )
         if report["mode"] != "sample" or report["status"] != "complete":
             raise ValueError("A completed sample download is required")
@@ -64,7 +69,9 @@ class HistoricalStockTwitsProvider:
                 raw = self.root / sample["raw_path"]
                 if file_hash(raw) != sample["sha256"]:
                     raise ValueError(f"Sample integrity check failed for {raw}")
-                columns, rows, bad = complete_rows(raw.read_bytes(), sample["whole_object"])
+                columns, rows, bad = complete_rows(
+                    raw.read_bytes(), sample["whole_object"]
+                )
                 if bad:
                     raise ValueError(f"Malformed CSV rows in {raw}")
                 path = tmp / (sample["sha256"] + "-" + raw.parent.name + ".csv")
@@ -73,12 +80,23 @@ class HistoricalStockTwitsProvider:
                     "group_name": group,
                     "scan_path": str(path),
                     "source_file": sample["raw_path"],
-                    "source_url": "/".join(report["source"].split("/")[:3]) + "/" + sample["key"],
+                    "source_url": "/".join(report["source"].split("/")[:3])
+                    + "/"
+                    + sample["key"],
                     "sha256": sample["sha256"],
                 }
 
     def extract(
-        self, ticker, *, csv_root=None, objects=None, start_date=None, end_date=None, scope=None
+        self,
+        ticker,
+        *,
+        csv_root=None,
+        objects=None,
+        start_date=None,
+        end_date=None,
+        scope=None,
+        memory_limit=None,
+        normalize_body_records=False,
     ):
         ticker = ticker_name(ticker)
         if (start_date is None) != (end_date is None):
@@ -86,6 +104,9 @@ class HistoricalStockTwitsProvider:
         if start_date:
             date_window(start_date, end_date)
         with staging(self.root) as (con, tmp):
+            if memory_limit:
+                con.execute("SET memory_limit = ?", [memory_limit])
+                con.execute("SET threads = 2")
             inputs = (
                 list(self._inputs(tmp, csv_root))
                 if objects is None
@@ -123,18 +144,22 @@ class HistoricalStockTwitsProvider:
             if not found.intersection(TAGGED):
                 raise ValueError("A symbol-bearing input group is required")
             for g in GROUPS:
+                if g == "messages" and normalize_body_records:
+                    continue
                 paths = [r["scan_path"] for r in inputs if r["group_name"] == g]
                 if not paths:
                     con.execute(
                         f"CREATE VIEW {g}_src AS SELECT "
-                        + ",".join(f"NULL::VARCHAR AS {c}" for c in [*EXPECTED[g], "filename"])
+                        + ",".join(
+                            f"NULL::VARCHAR AS {c}" for c in [*EXPECTED[g], "filename"]
+                        )
                         + " WHERE FALSE"
                     )
                     continue
                 files = "[" + ",".join(map(literal, paths)) + "]"
                 con.execute(f"""CREATE VIEW {g}_src AS SELECT * FROM read_csv({files},header=true,
                     all_varchar=true,union_by_name=true,filename=true,delim=',',quote='"',escape='"',
-                    max_line_size=16777216,parallel=false)""")
+                    max_line_size=16777216,buffer_size=33554432,parallel=false)""")
                 names = {r[0] for r in con.execute(f"DESCRIBE {g}_src").fetchall()}
                 if set(EXPECTED[g]) - names:
                     raise ValueError(f"Missing columns in {g}")
@@ -146,7 +171,30 @@ class HistoricalStockTwitsProvider:
                    (contains(upper(symbol_list),{literal(ticker)}) OR upper({scalar})={literal(ticker)})
                    AND list_contains(source_symbols(symbol_list,{scalar}),{literal(ticker)})""")
             con.execute("CREATE TABLE selected AS " + " UNION ".join(branches))
+            body_scans = {}
+            if normalize_body_records:
+                ids = {
+                    row[0]
+                    for row in con.execute("SELECT message_id FROM selected").fetchall()
+                }
+                picked = []
+                for source in inputs:
+                    if source["group_name"] != "messages":
+                        continue
+                    rows, scan = select_bodies(
+                        Path(source["scan_path"]), ids, source["source_file"]
+                    )
+                    body_scans[source["source_url"]] = scan
+                    picked.extend(rows)
+                rows_table(
+                    con,
+                    "picked_messages",
+                    "message_id VARCHAR,message_body VARCHAR,source_file VARCHAR",
+                    picked,
+                )
             for g in GROUPS:
+                if g == "messages" and normalize_body_records:
+                    continue
                 con.execute(f"""CREATE TABLE picked_{g} AS SELECT s.* EXCLUDE(filename), f.source_file
                     FROM {g}_src s JOIN selected USING(message_id) JOIN input_files f
                     ON f.scan_path=s.filename AND f.group_name={literal(g)}""")
@@ -161,8 +209,8 @@ class HistoricalStockTwitsProvider:
                  WHEN 'sentiments' THEN 2 ELSE 3 END AS priority FROM stocktwits_records
                  WHERE group_name IN ('feature_wo_messages','symbols','sentiments','symbol_sentiments'))""")
             con.execute("""CREATE TABLE messages AS WITH body AS
-               (SELECT message_id,first(message_body ORDER BY message_body IS NULL,source_file,message_body) AS message_body,
-                       first(source_file ORDER BY message_body IS NULL,source_file,message_body) AS body_source_file
+               (SELECT message_id,first(message_body ORDER BY nullif(trim(message_body),'') IS NULL,source_file,message_body) AS message_body,
+                       first(source_file ORDER BY nullif(trim(message_body),'') IS NULL,source_file,message_body) AS body_source_file
                 FROM picked_messages GROUP BY message_id),
                enrichment AS (SELECT message_id,
                       first(payload->>'created_at' ORDER BY position) FILTER (WHERE (payload->>'created_at') IS NOT NULL) AS created_raw,
@@ -231,6 +279,8 @@ class HistoricalStockTwitsProvider:
                 "end": end_date,
                 "selected_ticker": ticker,
             }
+            if normalize_body_records:
+                quality["body_scans"] = body_scans
             return release(
                 self.root,
                 ticker,

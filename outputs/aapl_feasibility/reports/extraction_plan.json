@@ -1,0 +1,88 @@
+{
+  "planned_at_utc": "2026-12-09T20:11:24.836211+00:00",
+  "unique_object_bytes": 1797902240,
+  "disk_bound_bytes": 2840721850,
+  "memory_limit_per_duckdb_extraction": "512MB",
+  "range_buffer_bytes": 167772160,
+  "files": [
+    {
+      "key": "dataset/v1/data/csv/feature_wo_messages/feature_wo_messages_085.csv",
+      "size": 125149370,
+      "etag": "\"33334b6129bf24f7df575a40248199f5-15\"",
+      "last_modified": "2024-10-29T13:46:32.000Z",
+      "group": "feature_wo_messages"
+    },
+    {
+      "key": "dataset/v1/data/csv/messages/msg_067.csv",
+      "size": 264131957,
+      "etag": "\"5e0eaf36c8fe85a0d04cdba92a302018-32\"",
+      "last_modified": "2024-10-29T14:52:36.000Z",
+      "group": "messages"
+    },
+    {
+      "key": "dataset/v1/data/csv/messages/msg_068.csv",
+      "size": 261453668,
+      "etag": "\"feaf5636cc16a858d33e48cba6c3b024-32\"",
+      "last_modified": "2024-10-29T14:52:37.000Z",
+      "group": "messages"
+    },
+    {
+      "key": "dataset/v1/data/csv/feature_wo_messages/feature_wo_messages_088.csv",
+      "size": 125197562,
+      "etag": "\"83e393cef2e9da1dea3dfc97c6ad29d7-15\"",
+      "last_modified": "2024-10-29T13:46:52.000Z",
+      "group": "feature_wo_messages"
+    },
+    {
+      "key": "dataset/v1/data/csv/feature_wo_messages/feature_wo_messages_089.csv",
+      "size": 125062934,
+      "etag": "\"259f83f238d2ea09ff1602af70ad3d40-15\"",
+      "last_modified": "2024-10-29T13:46:55.000Z",
+      "group": "feature_wo_messages"
+    },
+    {
+      "key": "dataset/v1/data/csv/feature_wo_messages/feature_wo_messages_090.csv",
+      "size": 124764301,
+      "etag": "\"92599f6c30cca178aad86ee577781e75-15\"",
+      "last_modified": "2024-10-29T13:47:37.000Z",
+      "group": "feature_wo_messages"
+    },
+    {
+      "key": "dataset/v1/data/csv/messages/msg_070.csv",
+      "size": 261796898,
+      "etag": "\"8edd9665c94e7bc7f2e9833c75d458c2-32\"",
+      "last_modified": "2024-10-29T14:54:16.000Z",
+      "group": "messages"
+    },
+    {
+      "key": "dataset/v1/data/csv/messages/msg_071.csv",
+      "size": 254908463,
+      "etag": "\"bb1b88315e1981a9633d1180e0263d72-31\"",
+      "last_modified": "2024-10-29T14:54:22.000Z",
+      "group": "messages"
+    },
+    {
+      "key": "dataset/v1/data/csv/messages/msg_072.csv",
+      "size": 255437087,
+      "etag": "\"4c26b89bdc22ca63b3786916200ecedf-31\"",
+      "last_modified": "2024-10-29T14:54:22.000Z",
+      "group": "messages"
+    }
+  ],
+  "experiments": {
+    "experiment_2": [
+      "dataset/v1/data/csv/feature_wo_messages/feature_wo_messages_085.csv",
+      "dataset/v1/data/csv/messages/msg_067.csv",
+      "dataset/v1/data/csv/messages/msg_068.csv"
+    ],
+    "experiment_3": [
+      "dataset/v1/data/csv/feature_wo_messages/feature_wo_messages_088.csv",
+      "dataset/v1/data/csv/feature_wo_messages/feature_wo_messages_089.csv",
+      "dataset/v1/data/csv/feature_wo_messages/feature_wo_messages_090.csv",
+      "dataset/v1/data/csv/messages/msg_070.csv",
+      "dataset/v1/data/csv/messages/msg_071.csv",
+      "dataset/v1/data/csv/messages/msg_072.csv"
+    ]
+  },
+  "selection_rule": "First six complete UTC days at the beginning of 2021, then a short interval surrounding the earliest eligible 10-Q acceptance. Selected from SEC metadata and S3 landmarks before screening text."
+}

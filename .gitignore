@@ -16,3 +16,8 @@ outputs/notebooks/
 outputs/supervisor_review/fixture/
 outputs/supervisor_review/cached/
 outputs/supervisor_review/live/
+outputs/aapl_feasibility/data/aapl_messages.parquet
+outputs/aapl_feasibility/data/aapl_candidate_risk_messages.csv
+outputs/aapl_feasibility/data/aapl_candidate_event_matches.csv
+outputs/aapl_feasibility/reports/reviewed_event_evidence.csv
+outputs/aapl_feasibility/*.zip

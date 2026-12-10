@@ -48,8 +48,10 @@ class PublicS3:
                 time.sleep(2**attempt)
         raise AssertionError("unreachable")
 
-    def inventory(self) -> list[Object]:
-        query = {"list-type": "2", "prefix": self.prefix, "max-keys": "1000"}
+    def inventory(self, page_size: int = 1000) -> list[Object]:
+        if not 1 <= page_size <= 1000:
+            raise ValueError("S3 list page size must be between 1 and 1000")
+        query = {"list-type": "2", "prefix": self.prefix, "max-keys": str(page_size)}
         seen_tokens = set()
         objects = {}
         while True:
@@ -74,11 +76,15 @@ class PublicS3:
             query["continuation-token"] = token
 
     def read_prefix(self, obj: Object, length: int) -> bytes:
-        if not 0 < length <= obj.size:
+        return self.read_range(obj, 0, length)
+
+    def read_range(self, obj: Object, start: int, length: int) -> bytes:
+        if start < 0 or length <= 0 or start + length > obj.size:
             raise ValueError("Range outside object")
+        end = start + length - 1
         request = Request(self.endpoint + quote(obj.key),
-                          headers={"Range": f"bytes=0-{length-1}", "If-Match": obj.etag})
-        body = self._read(request, length, f"bytes 0-{length-1}/{obj.size}", obj.etag)
+                          headers={"Range": f"bytes={start}-{end}", "If-Match": obj.etag})
+        body = self._read(request, length, f"bytes {start}-{end}/{obj.size}", obj.etag)
         if len(body) != length:
             raise ValueError("Truncated S3 response")
         return body

@@ -6,7 +6,7 @@ import json
 import re
 import time
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urljoin
 
 from bs4 import BeautifulSoup
 
@@ -36,14 +36,26 @@ def filing_text(html: bytes, form: str) -> tuple[str, list[dict]]:
         if base == "8-K":
             if "." not in item:
                 continue
-        elif item != "1A" or not re.search(r"risk\s+factors", m[0], re.IGNORECASE):
-            continue
+        else:
+            headings = {"1A": r"risk\s+factors"}
+            if base == "10-K":
+                headings.update(
+                    {"7": r"management.{0,60}discussion", "7A": r"market\s+risk"}
+                )
+            if item not in headings or not re.search(
+                headings[item], m[0], re.IGNORECASE
+            ):
+                continue
         if base == "10-Q":
             parts = re.findall(r"(?im)^part\s+(II|I)\b", text[: m.start()])
             if not parts or parts[-1].upper() != "II":
                 continue
         stop = next(
-            (heading.start() for heading in matches[i + 1 :] if heading[1].upper() != item),
+            (
+                heading.start()
+                for heading in matches[i + 1 :]
+                if heading[1].upper() != item
+            ),
             len(text),
         )
         block = text[m.start() : stop].strip()
@@ -53,7 +65,9 @@ def filing_text(html: bytes, form: str) -> tuple[str, list[dict]]:
 
 
 class SECProvider:
-    def __init__(self, root: Path, user_agent: str | None = None, transport=http_chunks):
+    def __init__(
+        self, root: Path, user_agent: str | None = None, transport=http_chunks
+    ):
         user_agent = user_agent or sec_agent(root)
         if not re.search(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}", user_agent or ""):
             raise ValueError(
@@ -67,11 +81,49 @@ class SECProvider:
             time.sleep(max(0, self.last_request + 0.25 - time.monotonic()))
             self.last_request = time.monotonic()
             yield from self.transport(
-                url, headers={"User-Agent": self.user_agent, "Accept-Encoding": "identity"}
+                url,
+                headers={"User-Agent": self.user_agent, "Accept-Encoding": "identity"},
             )
 
         entry = self.archive.capture("SEC EDGAR", url, folder, name, load, reuse=reuse)
         return entry, self.root / entry["local_path"]
+
+    def exhibit_99_1(self, filing):
+        """Resolve the primary 8-K's explicitly linked Exhibit 99.1, if present."""
+        original = self.root / filing.local_file_path
+        soup = BeautifulSoup(original.read_bytes(), "html.parser")
+        for link in soup.select("a[href]"):
+            href = link["href"]
+            cell = link.find_parent("tr")
+            label = (
+                cell.get_text(" ", strip=True)
+                if cell
+                else link.get_text(" ", strip=True)
+            )
+            present = re.search(r"\b99\.(?:0?1)\b", label) or re.search(
+                r"ex99[._-]?0?1", href, re.IGNORECASE
+            )
+            if not present or not re.fullmatch(r"[\w.-]+\.html?", href, re.IGNORECASE):
+                continue
+            url = urljoin(filing.source_url, href)
+            dest = (
+                Path("sec_filings")
+                / filing.ticker
+                / "8-K"
+                / filing.accession_number
+                / "exhibits"
+            )
+            entry, path = self._fetch(url, dest, href, reuse=True)
+            text, _ = filing_text(path.read_bytes(), "8-K")
+            return {
+                "accession_number": filing.accession_number,
+                "exhibit": "99.1",
+                "source_url": url,
+                "local_file_path": entry["local_path"],
+                "sha256": entry["sha256"],
+                "exhibit_text": text,
+            }
+        return None
 
     def download(self, ticker, start_date, end_date, forms=("10-K", "10-Q", "8-K")):
         ticker = ticker_name(ticker)
@@ -86,8 +138,12 @@ class SECProvider:
             origins.append(entry["local_path"])
             return json.loads(path.read_bytes())
 
-        mapping = metadata(TICKERS, "company_tickers.json", Path("sec_filings/metadata"))
-        ids = {int(v["cik_str"]) for v in mapping.values() if v["ticker"].upper() == ticker}
+        mapping = metadata(
+            TICKERS, "company_tickers.json", Path("sec_filings/metadata")
+        )
+        ids = {
+            int(v["cik_str"]) for v in mapping.values() if v["ticker"].upper() == ticker
+        }
         if len(ids) != 1:
             raise ValueError(f"No unambiguous SEC ticker match for {ticker}")
         cik = str(ids.pop()).zfill(10)
@@ -97,7 +153,10 @@ class SECProvider:
             raise ValueError("Submission CIK differs from ticker mapping")
         batches = [data["filings"]["recent"]]
         for extra in data["filings"].get("files", []):
-            if extra["filingFrom"] <= last.isoformat() and extra["filingTo"] >= first.isoformat():
+            if (
+                extra["filingFrom"] <= last.isoformat()
+                and extra["filingTo"] >= first.isoformat()
+            ):
                 name = extra["name"]
                 if not re.fullmatch(r"CIK\d{10}-submissions-\d+\.json", name):
                     raise ValueError("Unexpected SEC submissions filename")
@@ -106,11 +165,16 @@ class SECProvider:
         duplicates = 0
         for batch in batches:
             n = len(batch["accessionNumber"])
-            if any(not isinstance(col, list) or len(col) != n for col in batch.values()):
+            if any(
+                not isinstance(col, list) or len(col) != n for col in batch.values()
+            ):
                 raise ValueError("Misaligned SEC submission columns")
             for i, accession in enumerate(batch["accessionNumber"]):
                 form, day = batch["form"][i], batch["filingDate"][i]
-                if form not in forms or not first.isoformat() <= day <= last.isoformat():
+                if (
+                    form not in forms
+                    or not first.isoformat() <= day <= last.isoformat()
+                ):
                     continue
                 if accession in seen:
                     duplicates += 1
@@ -129,7 +193,9 @@ class SECProvider:
                 )
                 body, items = filing_text(path.read_bytes(), form)
                 if not body.strip():
-                    raise ValueError(f"No readable filing text for {accession}; original retained")
+                    raise ValueError(
+                        f"No readable filing text for {accession}; original retained"
+                    )
                 filings.append(
                     {
                         "cik": cik,
@@ -138,7 +204,10 @@ class SECProvider:
                         "accession_number": accession,
                         "filing_type": form,
                         "filing_date": day,
-                        "accepted_datetime": batch.get("acceptanceDateTime", [None] * n)[i] or None,
+                        "accepted_datetime": batch.get(
+                            "acceptanceDateTime", [None] * n
+                        )[i]
+                        or None,
                         "report_period": batch.get("reportDate", [None] * n)[i] or None,
                         "primary_document": doc,
                         "source_url": url,
@@ -146,10 +215,14 @@ class SECProvider:
                         "sha256": entry["sha256"],
                         "download_timestamp": entry["download_timestamp"],
                         "filing_text": body,
-                        "section_status": "candidate" if items else "no_validated_heading",
+                        "section_status": "candidate"
+                        if items
+                        else "no_validated_heading",
                     }
                 )
-                sections.extend(dict(accession_number=accession, **item) for item in items)
+                sections.extend(
+                    dict(accession_number=accession, **item) for item in items
+                )
         with staging(self.root) as (con, _):
             rows_table(
                 con,
@@ -172,6 +245,10 @@ class SECProvider:
                 "forms": list(forms),
                 "metadata_sources": origins,
                 "duplicate_accessions": duplicates,
-                "missing_sections": sum(f["section_status"] != "candidate" for f in filings),
+                "missing_sections": sum(
+                    f["section_status"] != "candidate" for f in filings
+                ),
             }
-            return release(self.root, ticker, "sec", con, ("filings", "filing_sections"), quality)
+            return release(
+                self.root, ticker, "sec", con, ("filings", "filing_sections"), quality
+            )

@@ -1,0 +1,7 @@
+group,objects,object_bytes,format,columns,min_probed_id,max_probed_id,earliest_probed_timestamp,latest_probed_timestamp,probe_ranges,probe_errors,requested_probe_bytes,sampled_nonnumeric_order_ranges,sampled_nonlexical_order_ranges
+feature_wo_messages,248,30831422034,plain CSV,message_id | user_id | created_at | sentiment | parent_message_id | in_reply_to_message_id | symbol_list,4,542989840,2008-05-27T15:28:28Z,2023-08-31T15:11:30Z,744,0,3047424,14,16
+messages,205,54966661405,plain CSV,message_id | message_body,4,542188031,,,615,0,2519040,42,44
+msg_info,66,14028532157,plain CSV,message_id | length | important_words,4,522740493,,,198,0,811008,6,9
+sentiments,61,6588945890,plain CSV,message_id | user_id | created_at | sentiment | symbol_list,3292014,500757784,2011-03-30,2022-12-10,183,0,749568,12,16
+symbol_sentiments,34,4558476442,plain CSV,message_id | user_id | created_at | sentiment | symbol_list,10000059,501382788,2012-10-15,2022-12-14,102,0,417792,9,6
+symbols,135,11547486089,plain CSV,message_id | user_id | created_at | sentiment | symbol_list | sym_number | symbol,4,503932527,2008-05-27,2022-12-30,405,0,1658880,22,29

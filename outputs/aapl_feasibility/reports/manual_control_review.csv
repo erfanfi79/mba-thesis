@@ -1,0 +1,10 @@
+message_id,manual_status,review_notes
+268968802,unrelated discussion,A multi-ticker remark concerns another company.
+268968834,positive sentiment,An automated sentiment summary contains no specific fundamental issue.
+268968970,unrelated discussion,A calendar remark contains no risk information.
+268969267,unrelated discussion,A political news link uses an Apple tag.
+268969289,technical or trading discussion,Options-flow trading alert.
+268970637,price speculation,Cryptocurrency price speculation accompanied by equity cashtags.
+269382868,negative sentiment,Explicit dislike of the stock without a statement of business exposure.
+270799672,technical analysis,Uses moving averages and a price breakout for a trading forecast.
+269100425,unrelated rumor,"Speculation about analyst coverage for MicroVision, not an Apple issuer risk."

@@ -1,0 +1,4 @@
+run_id,messages,with_text,earliest_reported_date,latest_reported_date,exact_timestamps,identifier_type
+3db36d3da3d344f38f2841a6d6be5b40,9,1,2008-06-19,2021-05-29,1,VARCHAR
+be1d650ffdd5442380542af408273085,9,1,2008-06-19,2021-05-29,1,VARCHAR
+e86f7ea64f6c4635bf8fe6fea33b2018,9,1,2008-06-19,2021-05-29,1,VARCHAR

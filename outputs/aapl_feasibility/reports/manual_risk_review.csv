@@ -1,0 +1,50 @@
+message_id,manual_status,review_notes
+269103728,general sentiment or market discussion,"Sector outlook and asset positioning, with Apple used as one example."
+269120281,generic risk discussion,A ticker and the word competition provide no identifiable exposure.
+269122523,unrelated discussion,Potential lawsuits are attributed to Microsoft and MicroVision.
+269176623,unrelated discussion,"The business concern is Tesla competition, with Apple used as an analogy."
+269293799,reaction to counterparty news,Public Foxconn–Byton talks do not describe an Apple production constraint.
+269516994,unrelated discussion,The litigation speculation concerns Discovery and T-Mobile.
+269784870,positive company-related information,Public quarterly revenue at a supplier is cited positively without an Apple downside claim.
+269809595,positive sentiment and price speculation,Supplier results are used to predict Apple performance without a specific adverse exposure.
+269974685,industry-wide risk discussion,The headline concerns Big Tech generally.
+270025337,company-specific fundamental risk,The message points directly to Apple’s filed proxy and its antitrust oversight disclosure.
+270026080,unrelated discussion,"Apple Fitness is a potential competitive threat to Peloton, the company discussed."
+270028195,company-specific fundamental risk,Headline repeats the public Apple proxy disclosure.
+270029541,company-specific fundamental risk,Describes the disclosed Apple antitrust compliance and oversight program.
+270057599,industry-wide risk discussion,Broad speculation about future Big Tech enforcement.
+270064604,price speculation,Antitrust and stimulus are invoked to argue for buying at the open.
+270114429,public policy news,Describes an announced prohibition concerning eight Chinese apps without identifying Apple’s specific exposure.
+270148592,company-specific fundamental risk,Quotes a headline about the already-filed Apple proxy antitrust discussion.
+270228300,positive sentiment and price speculation,Trading thesis without an independently supported adverse Apple exposure.
+270629642,hypothetical issuer exposure,Proposes a tariff retaliation scenario without asserting it occurred.
+270716687,company-specific fundamental risk,Links to reporting of the already-public Apple antitrust exposure in the proxy.
+275128984,unrelated discussion,The competition concern is Tesla’s electric-vehicle position.
+275228041,industry-wide risk discussion,Historical examples of displaced technology leaders illustrate a broad industry observation.
+275548082,unrelated discussion,Positive commentary on Micron product shipments.
+275637975,company-specific operating context,Supplier concentration is hinted at without a reported interruption or business effect.
+275639348,price speculation,A policy scenario is tied to AAPL call options.
+275647688,company-specific operating context,Public reporting of Pegatron’s potential iPhone manufacturing investment in India. It names no adverse Apple event.
+275681113,positive company-related information,An earnings forecast expects stronger demand and higher revenue.
+275919895,company-specific fundamental risk,Explicitly refers to Apple’s then-public VirnetX litigation.
+276672212,unrelated discussion,The antitrust concern is the Nvidia–Arm transaction.
+276738007,unrelated discussion,The company discussed is Alibaba and its related Ant Group transaction.
+276747662,unrelated discussion,Discussion centers on BlackBerry and allegations about other parties.
+276825013,price speculation,Infers policy outcomes from disclosed options trades.
+276849455,company-specific fundamental risk,Identifies Apple’s public VirnetX damages and ongoing device royalty.
+276982738,company-related counterparty risk,Reports a patent investigation concerning supplier Luxshare. The post does not establish a production impact on Apple.
+277248689,company-specific fundamental risk,The linked headline concerns litigation over Apple iPhone performance management in Europe. The January filing does not identify that specific European proceeding.
+278262389,industry-wide risk discussion,The reported shortage concerns automotive semiconductors. The Apple tag does not establish a shortage at Apple.
+278423393,positive company-related information,Forecasts high iPhone shipments and contains no specific adverse risk.
+278466561,public policy news,A Telegram dispute uses Apple and Google tags without establishing an adverse Apple business outcome.
+278596492,unrelated discussion,"The outages discussed affected internet services and the social platform, rather than Apple’s operations."
+279093374,industry-wide risk discussion,Discusses market share and chip demand around Samsung and Micron.
+279189295,company-specific litigation rumor,Direct link to advance public reporting of a possible Facebook lawsuit. Later Apple disclosure of the Epic case concerns a different litigant.
+279266113,company-specific litigation speculation,Predicts an antitrust outcome against Facebook without evidence of a decided or filed action.
+279283105,unrelated discussion,Operational concern is at Robinhood.
+279296092,company-specific fundamental risk,Discusses disclosed pandemic retail closures in relation to AppleCare and reported results.
+279300400,company-specific litigation rumor,Echoes the reported possibility of action by Facebook.
+279321193,unrelated discussion,Advocates litigation against brokers and the exchange.
+279488212,positive company-related information,Post-earnings commentary describes a favorable shift in Apple’s competitive position in China.
+280211133,negative sentiment,Political and macroeconomic commentary on home sales and the market selloff.
+280386873,industry-wide risk discussion,Speculates about economy-wide layoffs without identifying Apple job losses.

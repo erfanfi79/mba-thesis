@@ -1,0 +1,11 @@
+Metric,DAL previous study,AAPL E1,AAPL E2,AAPL E3
+Identified messages,9,12,8533,30942
+Messages with text,1,0,8533,30942
+Text availability rate,11.11%,0.00%,100.00%,100.00%
+SEC filings examined,4,25,25,25
+Filings with analyzable messages in preceding 30 days,0,0,3,4
+Verified full local days,Unknown,0,5,10
+Company-specific fundamental risk messages reviewed,0 observed in available text,0,5,4
+Credible candidate early risk matches,Not established,0,0,0
+Message join success rate,Unknown,0.00%,100.00%,100.00%
+Days with at least one usable timestamped post,Unknown,0,7,12
