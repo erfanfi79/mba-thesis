@@ -13,6 +13,7 @@ def members(root):
     """Allowlist the active project and synthetic fixtures for redistribution."""
     names = {
         "README.md",
+        "PROJECT_HANDOFF.md",
         ".env.example",
         ".gitignore",
         "requirements.txt",

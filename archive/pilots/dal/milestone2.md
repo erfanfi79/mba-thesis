@@ -1,20 +1,20 @@
-# تحویل دوم، دریافت و ذخیره‌سازی داده‌های پژوهش
+# Milestone 2. Research data retrieval and storage
 
-در اجرای ۹ دسامبر ۲۰۲۶، مسیرهای Stocktwits تاریخی، SEC و قیمت روزانه تا خواندن خروجی Parquet از DuckDB آزمایش شدند. هر سطر جدول زیر دامنهٔ جداگانه‌ای دارد.
+On December 9, 2026, the historical Stocktwits, SEC, and daily market pipelines were tested through to reading Parquet output in DuckDB. Each result below has its own scope.
 
-| منبع و دامنهٔ اجرا | نتیجهٔ واقعی |
+| Source and scope | Observed result |
 |---|---|
-| Stocktwits تاریخی، نماد DAL در نمونهٔ تحویل اول | از ۱۸ قطعهٔ خام، ۹ شناسهٔ یکتای مرتبط و ۳۸ زوج متمایز پیام–نماد استخراج شد. ۳۸ زوج شامل نمادهای همراه DAL است. متن یکی از ۹ پیام در قطعه‌های جدول messages وجود داشت. هشت شناسهٔ دیگر با متن خالی و گزارش عدم تطبیق حفظ شدند. |
-| SEC، پرونده‌های DAL از ۱۰ فوریه تا ۱۵ آوریل ۲۰۲۲ براساس تاریخ ثبت | تطبیق نماد با CIK 0000027904 و دریافت چهار سند اصلی HTML موفق بود. یک 10-K، یک 10-Q و دو 8-K به متن تبدیل شدند. استخراج‌گر شش بخش پیشنهادی شامل دو بخش عوامل ریسک شناسایی کرد. |
-| Yahoo Finance، قیمت روزانهٔ DAL از ۲۶ تا ۳۰ دسامبر ۲۰۲۲ | منبع پاسخ HTTP 429 داد. خطا در مانیفست ثبت شد. دادهٔ بازار DAL برای این بازه تولید نشد. |
-| Alpha Vantage، نمونهٔ عمومی خود ارائه‌دهنده برای IBM | ۱۰۰ مشاهدهٔ واقعی OHLCV از ۲۰ ژوئیه تا ۸ دسامبر ۲۰۲۶ در CSV و Parquet ذخیره شد. این محصول قیمت تعدیل‌شده، سود نقدی، تجزیهٔ سهم و ارز را در پاسخ ارائه نکرد. این فیلدها خالی ماندند. |
-| Stocktwits Firestream، پشتیبان تاریخ‌دار | احراز هویت اختیاری، خواندن gzip، تطبیق چندنمادی و نگهداری رویداد حذف با دادهٔ آزمایشی بررسی شدند. حساب دارای مجوز در این پروژه تنظیم نشده و دریافت واقعی پست‌های پس از ۲۰۲۲ تأیید نشده است. |
+| Historical Stocktwits, DAL in the Milestone 1 sample | The pipeline recovered 9 unique relevant IDs and 38 distinct message–symbol pairs from 18 raw fragments. The 38 pairs include other symbols listed alongside DAL. The message table fragments contained one of the nine bodies. The other eight IDs retained a null body and an unmatched record. |
+| SEC, DAL filings dated February 10 through April 15, 2022 | The SEC lookup resolved DAL to CIK 0000027904 and retrieved four primary HTML documents. The pipeline converted one 10-K, one 10-Q, and two 8-Ks to text. The extractor proposed six sections, including two risk-factor sections. |
+| Yahoo Finance, DAL daily prices for December 26–30, 2022 | The provider returned HTTP 429. The manifest recorded the error. No DAL market rows were produced for the period. |
+| Alpha Vantage, the provider's public IBM demo | The pipeline stored 100 real OHLCV observations from July 20 through December 8, 2026 in CSV and Parquet. Adjusted prices, dividends, stock splits, and currency were absent from the response and remained null. |
+| Stocktwits Firestream, date-based archives | Synthetic data verified optional authentication, gzip reading, multi-symbol matching, and delete-event retention. The project had no authorized account configured. Retrieval of real posts after 2022 remained unverified. |
 
-[پوشش اجرای واقعی و خطاهای دریافت](../outputs/reports/milestone2/coverage.json) · [فهرست پرونده‌های SEC](../outputs/reports/milestone2/sec_filing_inventory.csv) · [فهرست بازار](../outputs/reports/milestone2/market_inventory.csv)
+[Live coverage and retrieval errors](milestone2/coverage.json) · [SEC filing inventory](milestone2/sec_filing_inventory.csv) · [Market inventory](milestone2/market_inventory.csv)
 
-## اجرای محلی
+## Run locally
 
-فرمان‌ها را از ریشهٔ مخزن و در محیط مجازی نصب‌شده با `python -m pip install -e '.[test]'` اجرا کنید. فایل [research.yaml](../config/research.yaml) نماد، بازهٔ پیش‌فرض SEC و بازار، فرم‌ها و منبع بازار را تعیین می‌کند. بازه‌ها شامل هر دو تاریخ ابتدا و انتها هستند. استخراج تاریخی Stocktwits به‌صورت پیش‌فرض همهٔ تاریخ‌های موجود در نمونه را بررسی می‌کند.
+Run these commands from the repository root in an environment installed with `python -m pip install -e '.[test]'`. The `research.yaml` in the historical source bundle file sets the ticker, default SEC and market date ranges, forms, and market provider. Date ranges include both endpoints. Historical Stocktwits extraction checks every date found in the sample by default.
 
 ```bash
 research-data stocktwits --ticker DAL
@@ -24,32 +24,32 @@ research-data market --provider alphavantage --ticker IBM --start 2026-07-20 --e
 research-data inventory
 ```
 
-ایمیل SEC در متغیر **SEC_CONTACT_EMAIL** در فایل محلی `.env` قرار دارد. برای تغییر ایمیل کافی است مقدار همین متغیر را تغییر دهید. اجرای بعدی آن را می‌خواند. `SEC_USER_AGENT` در صورت مقداردهی، شناسهٔ کامل همراه با ایمیل را جایگزین می‌کند. متغیر محیطیِ هم‌نام بر مقدار فایل اولویت دارد. در نصب تازه می‌توان نام متغیرها را از [.env.example](../.env.example) برداشت. فایل محلی در Git نادیده گرفته می‌شود.
+Set `SEC_CONTACT_EMAIL` in the local `.env` file. Changes apply on the next run. Assign `SEC_USER_AGENT` to supply a full custom identifier with an email address. Environment variables take precedence over values in the file. See [.env.example](../../../.env.example) for the variable names. Git ignores the local file.
 
-## انتخاب روش دریافت Stocktwits
+## Choose a Stocktwits retrieval method
 
-| ورودی | کاربرد و رفتار |
+| Input | Purpose and behavior |
 |---|---|
-| `research-data stocktwits --ticker DAL` | بازخوانی نمونهٔ واقعی ممیزی پس از بررسی SHA-256. در نصب تازه، ابتدا `stocktwits-audit sample` را اجرا کنید. |
-| `research-data stocktwits --ticker DAL --csv-root PATH` | خواندن CSVهای موجود در پوشه‌های گروه‌بندی‌شدهٔ منبع. یک نسخهٔ خام تغییرناپذیر از فایل ورودی نگه داشته می‌شود. |
-| `research-data stocktwits --ticker DAL --s3-scan` | اسکن جریانی دومرحله‌ای با GET بدون امضا و If-Match. ابتدا شناسه‌ها در چهار گروهِ دارای نماد شناسایی می‌شوند، سپس همهٔ گروه‌های شناخته‌شده برای همان شناسه‌ها خوانده می‌شوند. سرستون و بایت‌های اصلی رکوردهای منتخب، همراه با فایل مبدأ، ETag و جدول موقعیت بایتی، نگه داشته می‌شوند. حافظهٔ مرحلهٔ اول با تعداد شناسه‌های منتخب رشد می‌کند. با موجودی تحویل اول، اجرای کامل حدود ۱۷۶ گیگابایت خواندن از شبکه می‌خواهد. این گزینه در مقیاس کل آرشیو اجرا نشده است. |
-| `research-data s3-download --keys KEY` یا `--groups GROUP` | دانلود کامل اشیای منتخب با امکان ادامه از آخرین قطعهٔ بررسی‌شده. اندازه، ETag و SHA-256 کنترل می‌شوند. گزینهٔ صریح `--full` کل آرشیو را انتخاب می‌کند و پیش از دانلود، فضای دیسک بررسی می‌شود. |
-| `research-data firestream --ticker DAL --start YYYY-MM-DD --end YYYY-MM-DD` | دریافت پشتیبان روزانه با حساب مجاز. نام کاربری و رمز از `FIREHOSE_USER` و `FIREHOSE_PASS` خوانده می‌شوند. دسترسی به تاریخ‌ها و هزینه تابع مجوز حساب است. [راهنمای رسمی](https://firestream.stocktwits.com/documentation/flatten-script) |
+| `research-data stocktwits --ticker DAL` | Read the real audit sample after checking SHA-256. On a fresh installation, first run `stocktwits-audit sample`. |
+| `research-data stocktwits --ticker DAL --csv-root PATH` | Read CSVs in the source's group directories. The pipeline preserves an immutable raw copy of each input file. |
+| `research-data stocktwits --ticker DAL --s3-scan` | Run a two-pass streaming scan using unsigned GET requests and If-Match. The first pass finds IDs in four groups containing symbol fields. The second pass reads known groups for those IDs. The pipeline retains headers and original bytes of selected records, source files, ETags, and byte offsets. First-pass memory grows with the number of selected IDs. Based on the Milestone 1 inventory, a full scan would read about 176 GB over the network. A full-archive run was still pending. |
+| `research-data s3-download --keys KEY` or `--groups GROUP` | Download selected objects and resume from the last verified chunk. The downloader checks size, ETag, and SHA-256. The explicit `--full` option selects the entire archive and checks disk space first. |
+| `research-data firestream --ticker DAL --start YYYY-MM-DD --end YYYY-MM-DD` | Retrieve daily archives using an authorized account. The provider reads `FIREHOSE_USER` and `FIREHOSE_PASS`. Account permissions determine access by date and cost. [Official instructions](https://firestream.stocktwits.com/documentation/flatten-script) |
 
-در جدول `messages` هر شناسهٔ متنی یک‌بار ظاهر می‌شود. زمان روزانه در `message_date` قرار می‌گیرد و فقط زمانِ دارای منطقهٔ زمانی به `created_at_utc` تبدیل می‌شود. `message_symbols` تمام نمادهای هر پیام را نگه می‌دارد. `stocktwits_records` ردیف‌های منبعِ شناسه‌های منتخب را با فیلدهای اصلی نگه می‌دارد و `stocktwits_orphans` گروه‌های فاقد تطبیق برای همان شناسه‌ها را مشخص می‌کند. شمار عدم تطبیق در جدول اختیاری احساسات می‌تواند ناشی از نداشتن برچسب باشد. نگاشت ۱ به صعودی و ۱- به نزولی از کد منتشرشدهٔ نویسندگان بررسی شد. مقدار اصلی در `sentiment_raw` باقی می‌ماند. [کد پردازش مجموعهٔ تاریخی](https://github.com/Jaxingjili/StockTwits-from-2008-to-2022/blob/main/A_data_process.ipynb)
+The `messages` table holds each string message ID once. Date-only values go to `message_date`, and timestamps with a time zone convert to `created_at_utc`. The `message_symbols` table retains every symbol associated with a message. The `stocktwits_records` table retains source rows and fields for selected IDs, and `stocktwits_orphans` identifies groups missing a match for the same IDs. Missing matches in the optional sentiment group may reflect unlabeled messages. The authors' published code confirms that 1 means bullish and −1 means bearish. The original value remains in `sentiment_raw`. [Historical dataset processing code](https://github.com/Jaxingjili/StockTwits-from-2008-to-2022/blob/main/A_data_process.ipynb)
 
-## SEC و بازار
+## SEC and market data
 
-ماژول SEC نام نماد را در فهرست رسمی به CIK تبدیل می‌کند. علاوه بر پرونده‌های اخیر، فایل‌های تاریخی submissions را در صورت هم‌پوشانی تاریخ می‌خواند، فرم و تاریخ ثبت را فیلتر می‌کند و سند اصلی را با شمارهٔ accession ذخیره می‌کند. اجرای دوباره، اصل سند دریافت‌شده را با SHA-256 بررسی می‌کند. جداسازی Item 1A و بخش‌های رویداد 8-K بر اساس عنوان و متن انجام می‌شود. این بخش‌ها برای استفادهٔ پژوهشی نیاز به بررسی متن اصلی دارند. [مستندات EDGAR](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)
+The SEC module resolves tickers to CIKs using the official list. It reads recent filings and historical submissions files that overlap the requested dates, filters by form and filing date, and stores each primary document by accession number. A rerun verifies the downloaded original against SHA-256. Section extraction locates Item 1A and 8-K event sections by heading and text. Review the original document before using an extracted section as research evidence. [EDGAR documentation](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)
 
-ماژول بازار پاسخ اصلی JSON را پیش از تبدیل نگه می‌دارد. در Yahoo، دادهٔ روزانه بر اساس تاریخ محلی بورس فیلتر می‌شود. قیمت پایانی ارائه‌دهنده و پایانی تعدیل‌شده دو ستون جدا دارند. سود نقدی و نسبت تجزیهٔ سهم فقط از رویدادهای دریافتی استخراج می‌شوند. روز بدون مشاهده به جدول افزوده نمی‌شود. شمار روزهای تقویمی بدون ردیف شامل تعطیلات هم هست. Yahoo منبع نمونه‌سازی است و استفادهٔ دانشگاهی یا بازتوزیع باید مطابق مجوز منبع باشد. منبع جایگزین با انتخاب صریح کاربر فعال می‌شود. سرویس روزانهٔ Alpha Vantage در حالت compact آخرین ۱۰۰ مشاهده را می‌دهد و نمونهٔ عمومی IBM با گذر زمان تغییر می‌کند. [مستندات قیمت روزانهٔ Alpha Vantage](https://www.alphavantage.co/documentation/#daily)
+The market module preserves the original JSON before conversion. Yahoo daily observations are filtered in the exchange's local time zone. The provider's closing price and its adjusted close occupy separate columns. Dividend and split fields come only from the provider's event data. The table contains observed trading rows, and the calendar-day gap count includes holidays. Check Yahoo's licensing for academic use or redistribution. The alternative provider requires an explicit selection. Alpha Vantage's compact daily endpoint returns the latest 100 observations, so the public IBM demo changes over time. [Alpha Vantage daily prices](https://www.alphavantage.co/documentation/#daily)
 
-## محل خروجی و بازبینی
+## Outputs and review
 
-- اصل پاسخ‌ها زیر `data/raw/` با هش محتوا ذخیره می‌شوند. مانیفست دریافت‌کننده‌های جدید در `data/manifests/provider_downloads.sqlite` و مانیفست نمونهٔ تحویل اول در فایل JSON قبلی است.
-- هر اجرای موفق یک پوشهٔ نسخه‌دار زیر `data/processed/companies/TICKER/PROVIDER/` می‌سازد. `processing_manifest.json` دامنه، شمار ردیف‌ها و شاخص‌های کیفیت آن نسخه را ثبت می‌کند. دادهٔ بازار علاوه بر Parquet، خروجی CSV دارد.
-- پایگاه `data/processed/companies/TICKER/research.duckdb` نماهای آخرین اجرای موفق **هر منبع برای همان شرکت** را در یک تراکنش به‌روز می‌کند. اجراهای قبلی در جدول `runs` و پوشه‌های نسخه‌دار قابل بازیابی هستند. نماها مسیر مطلق Parquet دارند. پس از انتقال مخزن، اجرای دوبارهٔ فرمان منبع، نماها را برای محل جدید می‌سازد.
-- برای بازار، تاریخ مبادله را در `trade_date` و برای پیوند با پرونده‌های SEC، تاریخ ثبت را در `filing_date` بررسی کنید. تغییر نوع داده یا تاریخ انتشار در هیچ حالت فایل خام را بازنویسی نمی‌کند.
+- Content hashes identify original responses under `data/raw/`. The newer providers use `data/manifests/provider_downloads.sqlite`. The Milestone 1 sample uses the earlier JSON manifest.
+- Each successful run creates a versioned directory under `data/processed/companies/TICKER/PROVIDER/`. Its `processing_manifest.json` records scope, row counts, and quality metrics. The market provider writes CSV and Parquet.
+- The database at `data/processed/companies/TICKER/research.duckdb` updates views of the latest successful run for each source and company in one transaction. The `runs` table and versioned directories preserve earlier runs. Views use absolute Parquet paths. After moving the checkout, rerun the source command to build views for the new path.
+- Use `trade_date` for market trading dates and `filing_date` for joins on the SEC filing date. Raw files remain unchanged when types or release dates are transformed.
 
 ```python
 import duckdb
@@ -59,11 +59,11 @@ with duckdb.connect("data/processed/companies/DAL/research.duckdb", read_only=Tr
     print(db.sql("SELECT count(*) AS ids, count(message_body) AS bodies FROM messages"))
 ```
 
-آزمون‌های پیش‌فرض بدون نیاز به سرویس بیرونی اجرا می‌شوند. برای آزمون زندهٔ محدود S3، SEC و نمونهٔ عمومی بازار، فرمان دوم را اجرا کنید.
+The default tests work offline. The second command opts into limited live checks of S3, SEC, and the public market demo.
 
 ```bash
 python -m pytest -q
 LIVE_STOCKTWITS_S3=1 LIVE_RESEARCH_DATA=1 python -m pytest -q
 ```
 
-**نتیجهٔ ثبت‌شدهٔ آزمون تحویل دوم:** در اجرای نهایی، هر ۳۳ آزمون با فعال بودن آزمون‌های زنده موفق بود. در اجرای پیش‌فرض، ۲۹ آزمون موفق و چهار آزمون شبکه غیرفعال بودند. بررسی جداگانهٔ خروجی‌های پروژه، SHA-256 هر ۲۵ فایل خام متمایز در مانیفست‌ها و شمار ردیف تک‌تک جدول‌ها در Parquet و نماهای DuckDB را تأیید کرد.
+The final Milestone 2 run passed all 33 tests with live checks enabled. The default run passed 29 tests and skipped four network tests. A separate verification checked the SHA-256 of all 25 distinct raw files listed in the manifests and the row counts of each Parquet table and DuckDB view.
