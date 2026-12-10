@@ -240,6 +240,8 @@ class SECProvider:
                 sections,
             )
             quality = {
+                "cik": cik,
+                "company_name": data["name"],
                 "start": start_date,
                 "end": end_date,
                 "forms": list(forms),

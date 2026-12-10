@@ -13,7 +13,7 @@ from .storage import now, publish, save_json
 
 def inventory(root: Path) -> dict:
     root = root.resolve()
-    folder = root / "outputs/reports/milestone2"
+    folder = root / "outputs/reports/inventory"
     summaries, filings, markets = [], [], []
     for path in sorted((root / "data/processed/companies").glob("*/research.duckdb")):
         with duckdb.connect(str(path), read_only=True) as db:

@@ -6,60 +6,33 @@ import tempfile
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-NAME = "stocktwits_research_infrastructure.zip"
-NOTEBOOK = "notebooks/01_single_company_data_pipeline.ipynb"
+NAME = "notebook_research_project.zip"
 
 
 def members(root):
+    """Allowlist the active project and synthetic fixtures for redistribution."""
     names = {
         "README.md",
         ".env.example",
         ".gitignore",
         "requirements.txt",
         "pyproject.toml",
-        NOTEBOOK,
-        "data/manifests/stocktwits_downloads.json",
+        "archive/pilots/README.md",
     }
     for pattern in (
         "config/*.yaml",
+        "notebooks/*.ipynb",
         "src/research_pipeline/**/*.py",
         "scripts/*.py",
         "docs/*.md",
         "tests/test_*.py",
-        "tests/fixtures/single_company/README.md",
-        "tests/fixtures/single_company/stocktwits/*.csv",
-        "tests/fixtures/single_company/sec/*.json",
-        "tests/fixtures/single_company/sec/*.htm",
-        "tests/fixtures/single_company/market.json",
+        "tests/fixtures/single_company/**/*",
     ):
-        names.update(p.relative_to(root).as_posix() for p in root.glob(pattern))
-    for directory in ("outputs/reports", "outputs/reports/audit"):
-        for file in (
-            "stocktwits_feasibility_report.json",
-            "stocktwits_feasibility_report.html",
-            "stocktwits_s3_inventory.csv",
-            "stocktwits_sample_quality.csv",
-        ):
-            names.add(f"{directory}/{file}")
-    for file in ("sec_filing_inventory.csv", "market_inventory.csv", "coverage.json"):
-        names.add("outputs/reports/milestone2/" + file)
-    names.add("outputs/reports/milestone3/live/integration_quality.json")
-    for mode in ("fixture", "cached"):
-        for file in ("integration_quality.json", "integration_quality.html", "quality.csv"):
-            names.add(f"outputs/reports/milestone3/{mode}/{file}")
-        # Author text is distributable only for the invented examples.
-        review = [
-            "coverage.csv",
-            "observed_coverage.png",
-            "sample_filings.csv",
-            "sample_market.csv",
-            "data_sources.md",
-            "data_dictionary.md",
-            "provenance.json",
-        ]
-        if mode == "fixture":
-            review.append("sample_messages.csv")
-        names.update(f"outputs/supervisor_review/delivery/{mode}/{file}" for file in review)
+        names.update(
+            path.relative_to(root).as_posix()
+            for path in root.glob(pattern)
+            if path.is_file()
+        )
     return sorted(names)
 
 
@@ -73,8 +46,12 @@ def build(root, dest):
             for name in members(root):
                 path = root / name
                 if path != path.resolve() or not path.is_file():
-                    raise ValueError(f"Missing or nonregular distribution input: {name}")
-                info = ZipInfo("stocktwits_research/" + name, date_time=(2026, 1, 1, 0, 0, 0))
+                    raise ValueError(
+                        f"Missing or nonregular distribution input: {name}"
+                    )
+                info = ZipInfo(
+                    "stocktwits_research/" + name, date_time=(2026, 1, 1, 0, 0, 0)
+                )
                 info.external_attr = 0o100644 << 16
                 z.writestr(info, path.read_bytes(), compress_type=ZIP_DEFLATED)
         with ZipFile(staged) as z:

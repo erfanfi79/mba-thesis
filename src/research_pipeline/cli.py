@@ -54,7 +54,7 @@ def main():
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     if args.source == "inventory":
         summary = inventory(root)
-        print(f"{len(summary['datasets'])} datasets in outputs/reports/milestone2/coverage.json")
+        print(f"{len(summary['datasets'])} datasets in outputs/reports/inventory/coverage.json")
         return 0
     cfg = yaml.safe_load((args.config or root / "config/research.yaml").read_text())
 
@@ -67,7 +67,9 @@ def main():
             files = s3().download(full=args.full, keys=args.keys or (), groups=args.groups or ())
             print(json.dumps({"files": len(files), "bytes": sum(f["file_size"] for f in files)}))
             return 0
-        ticker = args.ticker or cfg["ticker"]
+        ticker = args.ticker or cfg.get("ticker")
+        if not ticker:
+            raise ValueError("Supply --ticker for source acquisition")
         start, end = args.start or cfg["start"], args.end or cfg["end"]
         if args.source == "stocktwits" and args.s3_scan:
             report = scan_ticker(s3(), ticker, args.start, args.end)

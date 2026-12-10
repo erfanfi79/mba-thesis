@@ -3,4 +3,3 @@ prefix: dataset/v1/data/csv/
 shards_per_group: 3
 bytes_per_shard: 65536
 total_sample_bytes: 2097152
-ticker: DAL

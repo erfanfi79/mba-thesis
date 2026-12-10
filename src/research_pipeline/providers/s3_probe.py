@@ -47,6 +47,12 @@ def landmarks(s3, obj, width):
                 row["message_id"] for row in rows if row.get("message_id", "").isdigit()
             ]
             timestamps = [row["created_at"] for row in rows if row.get("created_at")]
+            by_width = {}
+            for row in rows:
+                identifier = row.get("message_id", "")
+                stamp = row.get("created_at", "")
+                if identifier.isdigit() and re.match(r"^\d{4}-\d{2}-\d{2}", stamp):
+                    by_width.setdefault(str(len(identifier)), []).append(stamp)
             probe.update(
                 rows=len(rows),
                 first_id=ids[0] if ids else None,
@@ -55,6 +61,10 @@ def landmarks(s3, obj, width):
                 max_id=max(ids, key=int, default=None),
                 min_time=min(timestamps, default=None),
                 max_time=max(timestamps, default=None),
+                times_by_id_width={
+                    width: [min(values), max(values)]
+                    for width, values in by_width.items()
+                },
                 numeric_order=all(int(a) <= int(b) for a, b in itertools.pairwise(ids)),
                 lexical_order=all(a <= b for a, b in itertools.pairwise(ids)),
             )

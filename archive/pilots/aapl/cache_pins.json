@@ -1,0 +1,36 @@
+{
+  "AAPL": {
+    "stocktwits": [
+      {
+        "directory": "data/cache/aapl-feasibility/data/processed/companies/AAPL/stocktwits/5fc1ec66484f484d86f319b29dae0c75",
+        "coverage": [
+          [
+            "2021-01-02 00:00:00+00:00",
+            "2021-01-08 00:00:00+00:00"
+          ]
+        ]
+      },
+      {
+        "directory": "data/cache/aapl-feasibility/data/processed/companies/AAPL/stocktwits/66d377d050b349b79bb5d4b969b49192",
+        "coverage": [
+          [
+            "2021-01-20 00:00:00+00:00",
+            "2021-01-31 00:00:00+00:00"
+          ]
+        ]
+      }
+    ],
+    "sec": [
+      {
+        "directory": "data/cache/aapl-feasibility/data/processed/companies/AAPL/sec/1ac3e92b12854ce89134e3360d3a8a08",
+        "coverage": [
+          [
+            "2020-07-02T04:00:00Z",
+            "2022-12-24T05:00:00Z"
+          ]
+        ]
+      }
+    ],
+    "market": []
+  }
+}

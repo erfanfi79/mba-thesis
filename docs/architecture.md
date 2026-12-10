@@ -1,9 +1,7 @@
-# Architecture
+# Research pipeline architecture
 
-The command-line providers and notebook share the same acquisition and storage code. `acquisition.Archive` keeps immutable source bytes by hash and records retrieval attempts in SQLite. The S3 audit records byte-range samples separately. The Stocktwits extractor scans candidate symbol lists and joins exact message IDs. The SEC and market providers normalize their own document or price responses.
-
-`warehouse.release` writes typed Parquet files in a new company/provider generation and then updates the company's DuckDB views in a transaction. The notebook's cached mode reads release manifests from the database, then opens their Parquet files using project-relative paths. Its analytical connection is separate from the published catalog.
-
-`notebook.workflow` selects sources and fixes a company and time window. `notebook.analysis` computes daily integration, coverage, diagnostics and the six-panel figure. `notebook.export` produces research files and a smaller supervisor review. The headless runner starts a fresh kernel. The release builder uses a file allowlist.
-
-The optional structured analysis interface in `llm.py` accepts a caller-defined risk taxonomy and keeps source IDs and model/prompt versions on future annotations. Data acquisition and notebook execution do not call a model.
+- The notebooks own user configuration, execution order and interpretation. The acquisition notebook writes one stable run manifest. The disclosure notebook reopens that manifest and builds a separately versioned study output.
+- Provider modules contain source-specific I/O and parsing. StockTwits selection uses versioned S3 landmarks, bounded transfers and ordinary exact-ID assembly. Raw objects are stored and verified by the shared archive. SEC and market providers publish the same DuckDB-backed, typed Parquet generations used by the earlier pipelines.
+- The notebook workflow pins immutable provider generations. Each issuer has separate source availability and coverage. A cached input is an explicit generation rather than an implicit latest snapshot. Real and synthetic runs carry distinct evidence metadata.
+- Disclosure logic and window calculations consume provider tables. Analysts can change their annotations without re-downloading source data or replacing previous analyses. Feature construction consumes only the timestamp-bounded public inputs, while the labels use separately reviewed filing events.
+- The distribution ZIP is allowlisted. Runtime outputs, historical archives, credentials, local caches and original StockTwits bodies stay outside it.

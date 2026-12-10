@@ -1,289 +1,302 @@
-"""Acquire bounded inputs or reopen immutable company releases for the research notebook."""
+"""Run acquisition from Jupyter and pin the provider generations in one manifest.
 
-from __future__ import annotations
+Use run_data(root, config), then pass its manifest path to the disclosure notebook.
+Each source has its own status. Confirmed cached intervals and observed rows are distinct.
+"""
 
 import json
-import sqlite3
-from contextlib import closing
+from dataclasses import asdict
+from datetime import timedelta
 from pathlib import Path
-from urllib.parse import parse_qs, urlsplit
 from uuid import uuid4
-from zoneinfo import ZoneInfo
 
 import duckdb
 import pandas as pd
 import yaml
+from botocore.exceptions import BotoCoreError, ClientError
 
-from .. import audit
-from ..acquisition import date_window, ticker_name
-from ..providers.market import PRICE_SCHEMA, MarketDataProvider
+from ..config import StudyConfig
+from ..providers.market import MarketDataProvider
 from ..providers.sec import SECProvider
+from ..providers.selection import (
+    BoundedArchive,
+    body_candidates,
+    metadata_candidates,
+    targeted_ids,
+)
 from ..providers.stocktwits import HistoricalStockTwitsProvider
-from ..s3 import PublicS3
-from ..warehouse import literal
-from .fixtures import FixtureSources
+from ..settings import sec_agent
+from ..storage import now, save_json
+from .fixtures import SYMBOLS, FixtureSources
+
+SOURCES = ("stocktwits", "sec", "market")
 
 
-class CompanyStudy:
-    def __init__(
-        self,
-        project: Path,
-        mode: str,
-        ticker: str,
-        start: str,
-        end: str,
-        analysis_timezone: str,
-        market_provider: str,
-        stocktwits_mode: str = "sample",
-        csv_root: str | None = None,
-    ):
-        self.project = project.resolve()
-        self.ticker = ticker_name(ticker)
-        self.start, self.end = date_window(start, end)
-        self.zone = ZoneInfo(analysis_timezone).key
-        if mode not in {"fixture", "cached", "live"}:
-            raise ValueError("Choose fixture, cached or live")
-        if mode == "fixture" and (self.ticker != "DAL" or market_provider != "yahoo"):
-            raise ValueError("The bundled synthetic example uses DAL and the Yahoo response format")
-        if stocktwits_mode not in {"sample", "local", "s3-scan", "s3-full"} or (
-            mode != "live" and stocktwits_mode != "sample"
-        ):
+def read_table(root, receipt, table):
+    """Read an immutable provider table using the path relative to the project."""
+    path = root / receipt["directory"] / (table + ".parquet")
+    with duckdb.connect() as db:
+        db.execute("SET TimeZone='UTC'")
+        return db.read_parquet(str(path)).df()
+
+
+def read_run(root: Path, run: str):
+    """Open the manifest of a previously completed data notebook run."""
+    run_id = run
+    if len(run_id) != 32 or any(ch not in "0123456789abcdef" for ch in run_id):
+        raise ValueError("Supply the run ID printed by the data notebook")
+    path = root / "outputs/runs" / run_id / "manifest.json"
+    return path, json.loads(path.read_text())
+
+
+def _receipt(root, source_root, release, coverage=()):
+    path = source_root / release["directory"]
+    receipt = {
+        "directory": str(path.resolve().relative_to(root)),
+        "run_id": release["run_id"],
+        "counts": release["counts"],
+        "quality": release["quality"],
+        "coverage": list(coverage),
+    }
+    if release["provider"] == "stocktwits":
+        with duckdb.connect() as db:
+            bodies, timestamped, usable = db.execute(
+                """SELECT count(body_source_file), count(created_at_utc),
+                          count(*) FILTER (WHERE created_at_utc IS NOT NULL AND
+                          nullif(trim(message_body), '') IS NOT NULL)
+                   FROM read_parquet(?)""",
+                [str(path / "messages.parquet")],
+            ).fetchone()
+        receipt["checks"] = {
+            "joined_bodies": bodies,
+            "with_exact_timestamp": timestamped,
+            "usable_messages": usable,
+        }
+    return receipt
+
+
+def _pinned(root, config):
+    paths = json.loads((root / config.cache_pins).read_text())
+    output = {}
+    for ticker in config.tickers:
+        output[ticker] = {}
+        for source in SOURCES:
+            receipts = []
+            for pin in paths.get(ticker, {}).get(source, []):
+                path = (root / pin["directory"]).resolve()
+                if not path.is_relative_to(root):
+                    raise ValueError("Provider generation must be within the project")
+                release = json.loads((path / "processing_manifest.json").read_text())
+                if (release["ticker"], release["provider"]) != (ticker, source) or (
+                    path.name != release["run_id"]
+                ):
+                    raise ValueError(
+                        "Pinned generation does not match ticker, source and run ID"
+                    )
+                if source == "sec" and not set(config.forms) <= set(
+                    release["quality"]["forms"]
+                ):
+                    raise ValueError(
+                        "Pinned SEC generation lacks forms required by the study"
+                    )
+                receipts.append(
+                    {
+                        **_receipt(
+                            root,
+                            root,
+                            release | {"directory": str(path.relative_to(root))},
+                            pin.get("coverage", []),
+                        ),
+                    }
+                )
+            output[ticker][source] = {
+                "status": "available" if receipts else "unavailable",
+                "releases": receipts,
+            }
+    return output
+
+
+def _span(start, stop, zone):
+    return [
+        pd.Timestamp(d, tz=zone).tz_convert("UTC").isoformat() for d in (start, stop)
+    ]
+
+
+def _acquire(root, cache, config):
+    first, last = config.dates
+    post_start = first - timedelta(days=config.feature_days)
+    post_stop = last + timedelta(days=1)
+    sec_start = first - timedelta(days=config.baseline_days)
+    sec_stop = last + timedelta(days=config.horizon_days)
+    fixture = FixtureSources(cache) if config.mode == "fixture" else None
+    if fixture and not set(config.tickers) <= set(SYMBOLS):
+        raise ValueError("Fixture mode uses the synthetic SYNTHA and SYNTHB issuers")
+    post_span = _span(post_start, post_stop, config.timezone) if fixture else []
+    output, acquisition = {}, {}
+    objects = None
+    if config.mode == "live":
+        if not config.confirm_live:
             raise ValueError(
-                "Choose sample for fixtures/cached input; live also supports local, s3-scan and s3-full"
+                "Set confirm_live=True in the notebook to use live sources"
             )
-        self.stocktwits_mode, self.csv_root = stocktwits_mode, csv_root
-        self.mode, self.market_provider = mode, market_provider
-        self.run_id = uuid4().hex
-        self.fixture = (
-            FixtureSources(self.project / "tests/fixtures/single_company")
-            if mode == "fixture"
-            else None
+        settings = yaml.safe_load((root / "config/stocktwits.yaml").read_text())
+        archive = BoundedArchive(cache, settings, config.download_budget_bytes)
+        metadata_start, metadata_end = (
+            pd.Timestamp(ts).date()
+            for ts in _span(post_start, post_stop, config.timezone)
         )
-        self.root = (
-            self.project / "data/cache/notebook-fixtures" / self.run_id
-            if self.fixture
-            else self.project
-        )
-        self.output = self.project / "outputs/exports" / mode / self.ticker / self.run_id
-        self.review = self.project / "outputs/supervisor_review" / mode / self.ticker / self.run_id
-        self.s3_settings = yaml.safe_load((self.project / "config/stocktwits.yaml").read_text())
-        self.s3 = self.fixture or PublicS3(self.s3_settings["bucket"], self.s3_settings["prefix"])
-        self.db = duckdb.connect()
-        self.db.execute("SET TimeZone='UTC'")
-        self.releases = {}
-        self.status = {}
-        self.audit_report = {}
-
-    @property
-    def label(self):
-        return "SYNTHETIC FIXTURE" if self.fixture else "REAL · " + self.mode.upper()
-
-    def frame(self, sql: str):
-        return self.db.execute(sql).fetchdf()
-
-    def feasibility(self):
-        path = self.root / "outputs/reports/audit/stocktwits_feasibility_report.json"
-        if self.mode == "cached":
-            self.audit_report = json.loads(path.read_bytes()) if path.is_file() else {}
-        else:
-            self.audit_report = audit.run(
-                self.root, self.s3, {**self.s3_settings, "ticker": self.ticker}, "audit"
-            )
-        r = self.audit_report
-        return pd.DataFrame(
-            [
-                {
-                    "group": g,
-                    "files": info["csv_shards"],
-                    "bytes": info["bytes"],
-                    "sample_rows": info["sample_rows"],
-                    "observed_columns": s["quality"]["columns"],
-                }
-                for g, info in r.get("groups", {}).items()
-                for s in info["samples"][:1]
-            ]
-        )
-
-    def _cached(self, provider):
-        path = self.root / "data/processed/companies" / self.ticker / "research.duckdb"
-        if path.is_file():
-            with duckdb.connect(str(path), read_only=True) as db:
-                row = db.execute(
-                    "SELECT manifest FROM runs WHERE provider=? ORDER BY rowid DESC LIMIT 1",
-                    [provider],
-                ).fetchone()
-                if row:
-                    return json.loads(row[0])
-        return None
-
-    def _acquire(self, provider):
-        if self.mode == "cached":
-            return self._cached(provider)
-        dates = [self.ticker, self.start.isoformat(), self.end.isoformat()]
-        if provider == "stocktwits":
-            client = HistoricalStockTwitsProvider(self.root)
-            if self.stocktwits_mode == "local":
-                if not self.csv_root:
-                    raise ValueError("Set csv_root for local historical input")
-                return client.extract(self.ticker, csv_root=self.csv_root)
-            if self.audit_report.get("status") != "complete":
-                raise OSError("S3 audit unavailable or partial; see feasibility report")
-            if self.stocktwits_mode in {"s3-scan", "s3-full"}:
-                from ..providers.remote_ticker import scan_ticker
-                from ..providers.s3_files import HistoricalS3Provider
-
-                remote = HistoricalS3Provider(self.root, self.s3.bucket, self.s3.prefix)
-                if self.stocktwits_mode == "s3-scan":
-                    return scan_ticker(remote, self.ticker)
-                return client.extract(self.ticker, objects=remote.download(full=True))
-            sample = audit.run(
-                self.root, self.s3, {**self.s3_settings, "ticker": self.ticker}, "sample"
-            )
-            if sample["status"] != "complete":
-                raise OSError(f"Sample unavailable: {sample['errors']}")
-            return HistoricalStockTwitsProvider(self.root).extract(self.ticker)
-        if provider == "sec":
-            client = (
-                SECProvider(self.root, "Synthetic research demo@example.invalid", self.fixture.sec)
-                if self.fixture
-                else SECProvider(self.root)
-            )
-            return client.download(*dates)
-        client = (
-            MarketDataProvider(self.root, "yahoo", self.fixture.market)
-            if self.fixture
-            else MarketDataProvider(self.root, self.market_provider)
-        )
-        return client.download(*dates)
-
-    def _market_failure(self):
-        journal = self.root / "data/manifests/provider_downloads.sqlite"
-        if not journal.is_file():
-            return ""
-        with closing(sqlite3.connect(f"{journal.as_uri()}?mode=ro", uri=True)) as conn:
-            for (record,) in conn.execute(
-                "SELECT entry FROM downloads WHERE status='failed' ORDER BY id DESC"
-            ):
-                entry = json.loads(record)
-                url = urlsplit(entry["source_url"])
-                if entry["source_name"] != self.market_provider:
-                    continue
-                if url.path.rsplit("/", 1)[-1] == self.ticker or parse_qs(url.query).get(
-                    "symbol"
-                ) == [self.ticker]:
-                    return f"; latest recorded {self.ticker} attempt {entry['download_timestamp'][:10]}: {entry['error']}"
-        return ""
-
-    def acquire(self, provider):
-        if provider not in ("stocktwits", "sec", "market"):
-            raise ValueError("Unknown input source")
         try:
-            release = self._acquire(provider)
+            catalog = archive.catalogue(
+                cache / "s3_catalogue.json", config.probe_bytes, config.probe_workers
+            )
+            feature_plan = metadata_candidates(catalog, metadata_start, metadata_end)
+            features = archive.fetch(
+                feature_plan, stage_ceiling=config.download_budget_bytes // 2
+            )
+            identifiers = targeted_ids(
+                cache, features, config.tickers, metadata_start, metadata_end
+            )
+            body_plan = body_candidates(catalog, identifiers)
+            objects = features + archive.fetch(body_plan)
+            acquisition.update(
+                feature_candidates=[row["key"] for row in feature_plan],
+                body_candidates=[row["key"] for row in body_plan],
+                targeted_ids=len(identifiers),
+                inspected_objects=[row["remote_object_key"] for row in objects],
+            )
+        except (OSError, ValueError, BotoCoreError, ClientError) as exc:
+            acquisition["source_error"] = str(exc)
+        acquisition.update(
+            bytes_reserved=archive.bytes_reserved,
+            budget=archive.budget,
+            unresolved=archive.errors,
+        )
+
+    def collect(operation, scope=()):
+        try:
+            release = operation()
         except (OSError, ValueError) as exc:
-            # Expected external availability failures are reportable; parsing/integrity errors stop the run.
-            if self.mode != "live" or not (
-                isinstance(exc, OSError)
-                or any(
-                    t in str(exc)
-                    for t in (
-                        "returned HTTP",
-                        "Set SEC_USER_AGENT",
-                        "did not return daily bars",
-                        "Set ALPHAVANTAGE_API_KEY",
-                        "outside provider response",
+            return {"status": "unavailable", "error": str(exc), "releases": []}
+        return {
+            "status": "available",
+            "releases": [_receipt(root, cache, release, scope)],
+        }
+
+    for ticker in config.tickers:
+        stocktwits = HistoricalStockTwitsProvider(cache)
+        sec = (
+            (
+                lambda: SECProvider(
+                    cache, "Synthetic fixture research@example.invalid", fixture.sec
+                )
+            )
+            if fixture
+            else (lambda: SECProvider(cache, sec_agent(root)))
+        )
+        stocktwits_result = {"status": "unavailable", "releases": []}
+        if fixture or objects:
+            stocktwits_result = collect(
+                lambda stocktwits=stocktwits, ticker=ticker: stocktwits.extract(
+                    ticker,
+                    csv_root=fixture.csv_root if fixture else None,
+                    objects=objects,
+                    start_date=(post_start - timedelta(days=1)).isoformat(),
+                    end_date=post_stop.isoformat(),
+                    scope="synthetic fixture"
+                    if fixture
+                    else "bounded S3 candidate files",
+                    memory_limit="512MB",
+                    normalize_body_records=True,
+                ),
+                [post_span] if fixture else [],
+            )
+            if stocktwits_result["status"] == "available" and not fixture:
+                stocktwits_result["status"] = "partial"
+        elif acquisition:
+            stocktwits_result["error"] = acquisition.get(
+                "source_error", "No usable metadata objects"
+            )
+        output[ticker] = {
+            "stocktwits": stocktwits_result,
+            "sec": collect(
+                lambda sec=sec, ticker=ticker: sec().download(
+                    ticker,
+                    (sec_start - timedelta(days=1)).isoformat(),
+                    (sec_stop + timedelta(days=7)).isoformat(),
+                    config.forms,
+                ),
+                [_span(sec_start, sec_stop, config.timezone)],
+            ),
+            "market": {"status": "disabled", "releases": []},
+        }
+        if config.market_provider:
+            if fixture and config.market_provider != "yahoo":
+                raise ValueError(
+                    "Fixture market transport uses the Yahoo response format"
+                )
+            market = (
+                MarketDataProvider(cache, config.market_provider, fixture.market)
+                if fixture
+                else (MarketDataProvider(cache, config.market_provider))
+            )
+            output[ticker]["market"] = collect(
+                lambda market=market, ticker=ticker: market.download(
+                    ticker, post_start.isoformat(), last.isoformat()
+                )
+            )
+    return output, acquisition
+
+
+def run_data(root: Path, config: StudyConfig):
+    """Acquire fixture/live sources or pin existing releases, then publish a manifest."""
+    root = root.resolve()
+    run_id = uuid4().hex
+    cache = root / (
+        "data/cache/study-fixtures"
+        if config.mode == "fixture"
+        else "data/cache/study-live"
+    )
+    if config.mode == "fixture":
+        cache = cache / run_id
+    if config.mode == "cached":
+        sources, acquisition = _pinned(root, config), {}
+    else:
+        sources, acquisition = _acquire(root, cache, config)
+    manifest = {
+        "version": 1,
+        "run_id": run_id,
+        "created_at": now(),
+        "config": asdict(config),
+        "evidence": "SYNTHETIC FIXTURE" if config.mode == "fixture" else "REAL",
+        "sources": sources,
+        "acquisition": acquisition,
+    }
+    save_json(root / "outputs/runs" / run_id / "manifest.json", manifest)
+    return manifest
+
+
+def source_summary(manifest):
+    """One row per issuer, source and immutable release, with measured coverage bounds."""
+    rows = []
+    table_for = {"stocktwits": "messages", "sec": "filings", "market": "daily_prices"}
+    for ticker, sources in manifest["sources"].items():
+        for source, result in sources.items():
+            for receipt in result["releases"] or [{}]:
+                quality = receipt.get("quality", {})
+                rows.append(
+                    dict(
+                        ticker=ticker,
+                        source=source,
+                        status=result["status"],
+                        generation=receipt.get("run_id"),
+                        start=quality.get("start"),
+                        end=quality.get("end"),
+                        coverage=receipt.get("coverage", []),
+                        records=receipt.get("counts", {}).get(table_for[source]),
+                        detail=result.get("error"),
+                        **receipt.get("checks", {}),
                     )
                 )
-            ):
-                raise
-            self.status[provider] = f"Unavailable: {exc}"
-            return self.status[provider]
-        if release is None:
-            self.status[provider] = "Unavailable: no published snapshot for this ticker"
-            if provider == "market":
-                self.status[provider] += self._market_failure()
-        else:
-            if release["ticker"] != self.ticker or release["provider"] != provider:
-                raise ValueError("Snapshot provenance mismatch")
-            self.releases[provider] = release
-            for name in release["counts"]:
-                if not name.isidentifier():
-                    raise ValueError("Invalid snapshot table")
-                file = self.root / release["directory"] / (name + ".parquet")
-                self.db.execute(
-                    f'CREATE OR REPLACE VIEW "src_{name}" AS SELECT * FROM read_parquet({literal(file)})'
-                )
-            self.status[provider] = (
-                "Bounded S3 sample"
-                if provider == "stocktwits" and "sample" in release["quality"].get("scope", "")
-                else "Published snapshot"
-            )
-            q = release["quality"]
-            if (
-                q.get("start")
-                and q.get("end")
-                and (q["start"] > str(self.start) or q["end"] < str(self.end))
-            ):
-                self.status[provider] += f"; source request {q['start']} to {q['end']}"
-        return self.status[provider]
-
-    def set_views(self, provider):
-        available = provider in self.releases
-        window = f"BETWEEN DATE {literal(self.start)} AND DATE {literal(self.end)}"
-
-        def view(name, query, empty):
-            sql = (
-                query
-                if available
-                else "SELECT "
-                + ", ".join(
-                    f"NULL::{dtype} AS {col}"
-                    for col, dtype in (item.split() for item in empty.split(","))
-                )
-                + " WHERE FALSE"
-            )
-            self.db.execute(f"CREATE OR REPLACE VIEW {name} AS " + sql)
-
-        if provider == "stocktwits":
-            day = f"coalesce(CAST(timezone({literal(self.zone)},m.created_at_utc) AS DATE),m.message_date)"
-            view(
-                "posts",
-                f"""SELECT m.*, {day} AS day FROM src_messages m WHERE {day} {window} AND EXISTS
-                  (SELECT 1 FROM src_message_symbols s WHERE s.message_id=m.message_id AND s.ticker={literal(self.ticker)})""",
-                """message_id VARCHAR,created_at_utc TIMESTAMPTZ,message_date DATE,created_at_raw VARCHAR,
-                   message_body VARCHAR,sentiment_raw VARCHAR,sentiment_label VARCHAR,user_id VARCHAR,
-                   parent_message_id VARCHAR,in_reply_to_message_id VARCHAR,symbol_list VARCHAR,source_dataset VARCHAR,
-                   source_file VARCHAR,body_source_file VARCHAR,sentiment_source_file VARCHAR,ingestion_timestamp TIMESTAMPTZ,day DATE""",
-            )
-            view(
-                "tags",
-                "SELECT s.* FROM src_message_symbols s SEMI JOIN posts USING(message_id)",
-                "message_id VARCHAR,ticker VARCHAR,sym_number BIGINT",
-            )
-        elif provider == "sec":
-            view(
-                "disclosures",
-                f"SELECT * FROM src_filings WHERE ticker={literal(self.ticker)} AND filing_date {window}",
-                """cik VARCHAR,ticker VARCHAR,company_name VARCHAR,accession_number VARCHAR,filing_type VARCHAR,
-                   filing_date DATE,accepted_datetime VARCHAR,report_period DATE,primary_document VARCHAR,
-                   source_url VARCHAR,local_file_path VARCHAR,sha256 VARCHAR,download_timestamp TIMESTAMPTZ,
-                   filing_text VARCHAR,section_status VARCHAR""",
-            )
-            view(
-                "sections",
-                "SELECT s.* FROM src_filing_sections s SEMI JOIN disclosures USING(accession_number)",
-                "accession_number VARCHAR,item VARCHAR,section_text VARCHAR",
-            )
-        elif provider == "market":
-            view(
-                "bars",
-                f"""SELECT *,close/nullif(lag(close) OVER w,0)-1 AS close_return,
-                 adjusted_close/nullif(lag(adjusted_close) OVER w,0)-1 AS adjusted_return
-                 FROM src_daily_prices WHERE ticker={literal(self.ticker)} AND trade_date {window}
-                 WINDOW w AS (ORDER BY trade_date)""",
-                PRICE_SCHEMA + ",close_return DOUBLE,adjusted_return DOUBLE",
-            )
-
-    def load(self, provider):
-        self.acquire(provider)
-        self.set_views(provider)
-        return self.status[provider]
+    table = pd.DataFrame(rows)
+    table["records"] = table.records.astype("Int64")
+    return table

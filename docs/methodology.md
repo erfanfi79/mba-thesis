@@ -1,11 +1,19 @@
-# Collection and alignment methodology
+# Methods and evidence review
 
-S3 filenames and sizes are discovered with paginated listings. The default live notebook audits samples before downloading bounded ranges. It extracts complete CSV records, including quoted multiline bodies, and retains exact bytes. Stocktwits IDs remain strings. Associations use every parsed symbol. Repeated source observations remain traceable through the Stocktwits source tables and generation manifests.
+## Research unit and time
 
-The notebook filters one company's canonical messages by their analysis-zone date. A date-only record retains its supplied date. For a timestamped post the default timezone is America/New_York. SEC uses the official filing date, with the original acceptance timestamp available for later work on information timing. Market prices use the exchange's trading day. Same-date alignment does not establish intraday ordering. Each source is reduced to one row per day before joining the observed-date union. Empty source-day cells are left missing. A gap between observations can span more than one session.
+The target in question one is a new corporate risk disclosure or a material update in a covered SEC filing. A row is an issuer–day observation anchored at midnight in the configured timezone, America/New_York by default. Exact post times and SEC acceptance times are normalized to UTC. The feature window is the seven local calendar days ending before midnight. The forecast horizon is the 30 local calendar days starting at that midnight. Prior reports are checked against the configured historical filing baseline, 365 calendar days by default.
 
-Both price-return series use the preceding bar inside the window. Calculations require a nonzero previous price and a present current price in the same series. The first return is missing. Raw and adjusted prices stay separate. No synthetic observation is inserted for a missing trading day.
+The panel holds counts of observed posts, messages with text, candidate mentions and prior SEC reports. The complete-coverage social counts are null outside verified coverage. Observed counts in a partial interval are lower bounds. The optional news count uses timestamps before the cutoff and remains an observed count. News must be sampled independently of later event labels. Risk category matches are keyword candidates. Market bars can be collected separately for exploratory alignment.
 
-Quality checks cover missing message text and timestamps, sentiment labels, duplicate keys and ticker pairs, unmatched features, ID gaps, filing metadata/sections and market prices/volume. The summary distinguishes an unavailable provider from a usable snapshot containing zero matching rows. A snapshot can cover only part of the selected period. Publication IDs, original scope, requested dates and download provenance are retained in the integration report.
+Filing windows in the notebook are descriptive checks anchored on acceptance, including post-acceptance windows. Their contents are separate from the forecast features.
 
-Large S3 scans and full archive download are explicit live options. The December 2026 sample inventory implies about 176 GB of network reads for the two-pass scan. The default bounded workflow uses 18 prefixes of 64 KiB each with the audited configuration.
+## Review files
+
+Copy the generated templates to a private review directory as `events.csv` and `links.csv`.
+
+- In `events.csv`, set `assessment` to `new`, `material_update`, `repeated`, `no_material_event`, `unresolved` or `pending`. Use the same event ID for the same disclosure across multiple forms. Assign a different ID to a materially different update. A material or repeated event needs the category, description, reviewer identifier, and an exact excerpt from the archived filing. Mark `filing_review_complete` true only after reviewing the whole filing for in-scope exposures. Keep a pending row for any unresolved scope within a filing. Record factual checks on the baseline and precise evidence in the description or local review notes.
+- In `links.csv`, use `same_event`, `different_event`, `uncertain` or `pending` for the event match. Confirmed matches require an exact excerpt of the original message. A lead before the company's filing may reflect a reaction to an earlier public disclosure. Enter the earliest verified publication timestamp, URL, and evidence in the event table when available.
+- A positive label requires a confirmed event and enough archived filings to evaluate novelty over the stated baseline. A zero requires verified SEC coverage and complete filing review within the horizon. An unreviewed filing, uncertain filing time or inadequate coverage leaves unresolved labels blank. Each event contributes at most once to the same issuer–day.
+
+Do not evaluate prediction accuracy on keyword hits or on the demonstration fixtures. A later model phase should preserve temporal splits and test any incremental value against the independent public-information baseline.

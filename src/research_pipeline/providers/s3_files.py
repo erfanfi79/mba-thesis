@@ -20,11 +20,16 @@ from ..storage import digest, save_json
 
 
 class HistoricalS3Provider:
-    def __init__(self, root, bucket, prefix, client=None):
+    def __init__(self, root, bucket, prefix, client=None, *, retry_attempts=3):
         self.root, self.archive = Path(root).resolve(), Archive(root)
         self.s3 = PublicS3(bucket, prefix)
         self.client = client or boto3.client(
-            "s3", region_name="us-west-2", config=Config(signature_version=UNSIGNED)
+            "s3",
+            region_name="us-west-2",
+            config=Config(
+                signature_version=UNSIGNED,
+                retries={"total_max_attempts": retry_attempts},
+            ),
         )
 
     def download(self, *, keys=(), groups=(), full=False, chunk_size=8 << 20):

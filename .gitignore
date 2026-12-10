@@ -21,3 +21,15 @@ outputs/aapl_feasibility/data/aapl_candidate_risk_messages.csv
 outputs/aapl_feasibility/data/aapl_candidate_event_matches.csv
 outputs/aapl_feasibility/reports/reviewed_event_evidence.csv
 outputs/aapl_feasibility/*.zip
+
+# Local research products and private material retained with historical pilots
+outputs/runs/
+archive/pilots/aapl/results/*.zip
+archive/pilots/aapl/results/data/aapl_messages.parquet
+archive/pilots/aapl/results/data/aapl_candidate_risk_messages.csv
+archive/pilots/aapl/results/data/aapl_candidate_event_matches.csv
+archive/pilots/aapl/results/reports/reviewed_event_evidence.csv
+archive/pilots/dal/supervisor_review/fixture/
+archive/pilots/dal/supervisor_review/cached/
+archive/pilots/dal/supervisor_review/live/
+archive/pilots/aapl/local_review/

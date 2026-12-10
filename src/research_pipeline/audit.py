@@ -41,10 +41,10 @@ def run(root: Path, s3: PublicS3, settings: dict, mode: str) -> dict:
     manifests.mkdir(parents=True, exist_ok=True)
     with (manifests / ".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        return _run(root, s3, mode, count, width, budget, settings.get("ticker", "DAL"))
+        return _run(root, s3, mode, count, width, budget, settings.get("ticker"))
 
 
-def _run(root: Path, s3: PublicS3, mode: str, count: int, width: int, budget: int, ticker: str) -> dict:
+def _run(root: Path, s3: PublicS3, mode: str, count: int, width: int, budget: int, ticker: str | None) -> dict:
     folder = root / "outputs/reports"
     if mode == "audit":
         folder /= "audit"
@@ -90,7 +90,7 @@ def _run(root: Path, s3: PublicS3, mode: str, count: int, width: int, budget: in
                 columns, rows, bad_width = complete_rows(raw, whole)
                 q = profile(obj.group, columns, rows, bad_width)
                 sample_ids[obj.group].update(r["message_id"] for r in rows if r.get("message_id"))
-                if obj.group == "symbols":
+                if obj.group == "symbols" and ticker:
                     matching, q["ticker_evidence"] = ticker_evidence(rows, ticker)
                     ticker_ids.update(matching)
                 sample = dict(key=obj.key, object_bytes=obj.size, byte_range=[0, length-1],
@@ -118,7 +118,7 @@ def _run(root: Path, s3: PublicS3, mode: str, count: int, width: int, budget: in
                         absent_from_message_sample=len(ids - bodies),
                         message_ids_absent_from_group_sample=len(bodies - ids))
                 for g, ids in sample_ids.items() if g != "messages"}
-            if "symbols" in sample_ids:
+            if "symbols" in sample_ids and ticker:
                 report["ticker_probe"] = dict(ticker=ticker, sample_symbol_ids=len(ticker_ids),
                                               bodies_in_message_sample=len(ticker_ids & bodies))
         report["status"] = "partial" if report["errors"] else "complete"
@@ -132,10 +132,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=["audit", "sample"], nargs="?", default="audit")
     parser.add_argument("--config", type=Path, default=Path("config/stocktwits.yaml"))
+    parser.add_argument("--ticker", help="Optional ticker probe")
     parser.add_argument("--root", type=Path, default=Path("."))
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     settings = yaml.safe_load(args.config.read_text())
+    if args.ticker:
+        settings["ticker"] = args.ticker
     result = run(args.root, PublicS3(settings["bucket"], settings["prefix"]), settings, args.mode)
     print(json.dumps({k: result[k] for k in ("mode", "status", "inventory", "errors")}, indent=2))
     return int(result["status"] != "complete")
