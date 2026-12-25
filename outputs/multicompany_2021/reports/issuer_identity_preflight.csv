@@ -1,0 +1,10 @@
+ticker,company_name,company_cik,exchange,study_industry,identity_source_url
+AAPL,Apple Inc.,0000320193,Nasdaq,Technology,https://www.sec.gov/Archives/edgar/data/320193/000032019321000105/aapl-20210925.htm
+TSLA,"Tesla, Inc.",0001318605,Nasdaq,Automotive,https://www.sec.gov/Archives/edgar/data/1318605/000095017022000796/tsla-20211231.htm
+NVDA,NVIDIA Corporation,0001045810,Nasdaq,Semiconductors,https://www.sec.gov/Archives/edgar/data/1045810/000104581021000010/nvda-20210131.htm
+BA,The Boeing Company,0000012927,NYSE,Aerospace,https://www.sec.gov/Archives/edgar/data/12927/000001292722000010/ba-20211231.htm
+INTC,Intel Corporation,0000050863,Nasdaq,Semiconductors,https://www.sec.gov/Archives/edgar/data/50863/000005086322000007/intc-20211225.htm
+XOM,Exxon Mobil Corporation,0000034088,NYSE,Energy,https://www.sec.gov/Archives/edgar/data/34088/000003408822000011/xom-20211231.htm
+DAL,"Delta Air Lines, Inc.",0000027904,NYSE,Airlines,https://www.sec.gov/Archives/edgar/data/27904/000002790422000003/dal-20211231.htm
+F,Ford Motor Company,0000037996,NYSE,Automotive,https://www.sec.gov/Archives/edgar/data/37996/000003799622000013/f-20211231.htm
+MSFT,Microsoft Corporation,0000789019,Nasdaq,Technology,https://www.sec.gov/Archives/edgar/data/789019/000156459021039151/msft-10k_20210630.htm

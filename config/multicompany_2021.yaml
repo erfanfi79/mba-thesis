@@ -1,0 +1,12 @@
+start_utc: "2021-01-01"
+stop_utc: "2022-01-01"
+companies:
+  AAPL: {name: Apple Inc., cik: "0000320193", exchange: Nasdaq, industry: Technology}
+  TSLA: {name: "Tesla, Inc.", cik: "0001318605", exchange: Nasdaq, industry: Automotive}
+  NVDA: {name: NVIDIA Corporation, cik: "0001045810", exchange: Nasdaq, industry: Semiconductors}
+  BA: {name: The Boeing Company, cik: "0000012927", exchange: NYSE, industry: Aerospace}
+  INTC: {name: Intel Corporation, cik: "0000050863", exchange: Nasdaq, industry: Semiconductors}
+  XOM: {name: Exxon Mobil Corporation, cik: "0000034088", exchange: NYSE, industry: Energy}
+  DAL: {name: "Delta Air Lines, Inc.", cik: "0000027904", exchange: NYSE, industry: Airlines}
+  F: {name: Ford Motor Company, cik: "0000037996", exchange: NYSE, industry: Automotive}
+  MSFT: {name: Microsoft Corporation, cik: "0000789019", exchange: Nasdaq, industry: Technology}

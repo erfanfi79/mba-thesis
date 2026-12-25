@@ -21,6 +21,7 @@ def members(root):
         "archive/pilots/README.md",
     }
     for pattern in (
+        "outputs/multicompany_2021/reports/source_object_manifest.csv",
         "config/*.yaml",
         "notebooks/*.ipynb",
         "src/research_pipeline/**/*.py",
