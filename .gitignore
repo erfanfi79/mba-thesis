@@ -33,3 +33,8 @@ archive/pilots/dal/supervisor_review/fixture/
 archive/pilots/dal/supervisor_review/cached/
 archive/pilots/dal/supervisor_review/live/
 archive/pilots/aapl/local_review/
+
+outputs/apple_review/
+
+outputs/non_apple_2021/
+outputs/non_apple_rehearsal/
