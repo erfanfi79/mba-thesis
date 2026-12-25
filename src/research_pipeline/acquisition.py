@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import errno
 import hashlib
 import json
 import os
@@ -127,12 +128,27 @@ class Archive:
             sha = checksum.hexdigest()
             path = target / sha / filename
             path.parent.mkdir(exist_ok=True)
-            tmp.chmod(0o400)
+            try:
+                tmp.chmod(0o400)
+            except PermissionError:
+                # exFAT exposes mount-wide permissions.
+                pass
             try:
                 os.link(tmp, path)
             except FileExistsError:
                 if file_hash(path) != sha:
                     raise ValueError("Existing raw version has different bytes")
+            except OSError as exc:
+                if exc.errno not in (errno.EPERM, errno.EOPNOTSUPP, errno.ENOSYS):
+                    raise
+                # Linux exFAT has no hard links. Publish without replacing a raw file.
+                import ctypes
+
+                rename = ctypes.CDLL(None, use_errno=True).renameat2
+                if rename(-100, os.fsencode(tmp), -100, os.fsencode(path), 1):
+                    error = ctypes.get_errno()
+                    if error != errno.EEXIST or file_hash(path) != sha:
+                        raise OSError(error, os.strerror(error), str(path)) from exc
             entry.update(
                 local_path=str(path.relative_to(self.root)),
                 sha256=sha,
