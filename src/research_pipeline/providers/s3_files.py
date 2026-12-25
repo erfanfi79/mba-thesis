@@ -14,7 +14,7 @@ import boto3
 from botocore import UNSIGNED
 from botocore.config import Config
 
-from ..acquisition import Archive
+from ..storage.raw import Archive
 from ..s3 import PublicS3
 from ..storage import digest, save_json
 

@@ -5,9 +5,9 @@ import json
 from datetime import timedelta
 from pathlib import Path
 
-from ..acquisition import Archive, date_window, http_chunks, ticker_name
+from ..storage.raw import Archive, date_window, http_chunks, ticker_name
 from ..settings import setting
-from ..warehouse import release, rows_table, staging
+from ..storage.warehouse import release, rows_table, staging
 
 
 class StockTwitsAPIProvider:

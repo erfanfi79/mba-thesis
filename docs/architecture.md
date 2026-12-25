@@ -1,7 +1,14 @@
 # Research pipeline architecture
 
-- The notebooks own user configuration, execution order and interpretation. The acquisition notebook writes one stable run manifest. The disclosure notebook reopens that manifest and builds a separately versioned study output.
-- Provider modules contain source-specific I/O and parsing. StockTwits selection uses versioned S3 landmarks, bounded transfers and ordinary exact-ID assembly. Raw objects are stored and verified by the shared archive. SEC and market providers publish the same DuckDB-backed, typed Parquet generations used by the earlier pipelines.
-- The notebook workflow pins immutable provider generations. Each issuer has separate source availability and coverage. A cached input is an explicit generation rather than an implicit latest snapshot. Real and synthetic runs carry distinct evidence metadata.
-- Disclosure logic and window calculations consume provider tables. Analysts can change their annotations without re-downloading source data or replacing previous analyses. Feature construction consumes only the timestamp-bounded public inputs, while the labels use separately reviewed filing events.
-- The distribution ZIP is allowlisted. Runtime outputs, historical archives, credentials, local caches and original StockTwits bodies stay outside it.
+| Component | Responsibility |
+|---|---|
+| `research_pipeline.providers` | Source-specific StockTwits, SEC, and market access and parsing. The shared StockTwits CSV loader serves the census and issuer pilot. |
+| `research_pipeline.storage` | Verified raw objects, hashes and receipts, transaction boundaries, and immutable DuckDB-backed Parquet generations. |
+| `research_pipeline.study` | Acquisition and saved run manifests, pinned inputs, filing and message review, cutoff-safe features, and versioned study exports. |
+| `research_pipeline.census` | Pinned inventory, byte reservations, scan checkpoints, exact-ID joins, UTC company-day coverage, and release verification. |
+| `research_pipeline.pilots` | Apple screening, evidence and reporting, plus issuer ranking, deterministic review cohort selection, and saved case-study artifacts. |
+| `research_pipeline.notebook` | Display, plotting, and execution helpers. The notebooks specify the order of work and interpret its results. |
+
+Notebook 01 pins the provider generations in one manifest. Notebook 02 reopens that manifest and publishes a separately versioned study. Analysts can change their annotations and reuse the original data. Feature windows use timestamp-bounded observations. Labels use separately reviewed filing events.
+
+The census and issuer pilot share CSV validation and exact-ID text loading. Each workflow keeps its own sampling, coverage rules, and checkpoint schema. The portable ZIP includes the active source, source pin, shell launcher, and synthetic fixtures. Notebook outputs are cleared in the archive. Private data, review artifacts, historical pilots, and runtime outputs remain local.

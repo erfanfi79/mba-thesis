@@ -5,8 +5,8 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from research_pipeline.census_tables import verify_release
-from research_pipeline.cloud_census import (
+from research_pipeline.census.tables import verify_release
+from research_pipeline.census.workflow import (
     REGION,
     cloud_run,
     fixture_run,

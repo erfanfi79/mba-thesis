@@ -1,4 +1,4 @@
-"""Fresh-kernel and research contract tests for the two notebook entry points."""
+"""Fresh-kernel and research contract tests for the notebook entry points."""
 
 import json
 import shutil
@@ -20,6 +20,7 @@ from research_pipeline.disclosure import (
     LINK_FIELDS,
     prepare_disclosure_study,
 )
+from research_pipeline.notebook.diagnostics import disclosure_leads
 from research_pipeline.notebook.workflow import read_table, run_data, source_summary
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -29,6 +30,14 @@ def installation(root):
     for folder in ("notebooks", "config"):
         shutil.copytree(PROJECT / folder, root / folder)
     return root
+
+
+def has_plot(notebook):
+    return any(
+        "image/png" in output.get("data", {})
+        for cell in notebook.cells
+        for output in cell.get("outputs", [])
+    )
 
 
 def test_fresh_notebooks_execute_for_two_synthetic_issuers(tmp_path):
@@ -49,6 +58,7 @@ def test_fresh_notebooks_execute_for_two_synthetic_issuers(tmp_path):
             cell.execution_count for cell in notebook.cells if cell.cell_type == "code"
         ]
         assert counts == list(range(1, len(counts) + 1))
+        assert has_plot(notebook)
     (run_path,) = (tmp_path / "outputs/runs").iterdir()
     manifest = json.loads((run_path / "manifest.json").read_text())
     assert manifest["evidence"] == "SYNTHETIC FIXTURE"
@@ -86,6 +96,52 @@ def test_missing_sources_remain_unknown(tmp_path):
     assert data.stocktwits_coverage.eq("unknown").all()
     assert data.target_disclosure.isna().all()
     assert data.observed_messages.isna().all()
+
+
+def test_census_fixture_notebook_displays_synthetic_plots(tmp_path):
+    installation(tmp_path)
+    fixture_path = Path("tests/fixtures/single_company/stocktwits")
+    shutil.copytree(PROJECT / fixture_path, tmp_path / fixture_path)
+    subprocess.run(
+        [
+            sys.executable,
+            str(PROJECT / "scripts/run_notebook.py"),
+            "--root",
+            str(tmp_path),
+            "--stage",
+            "census",
+        ],
+        check=True,
+        timeout=180,
+    )
+    notebook = nbformat.read(
+        tmp_path / "outputs/notebooks/03_multicompany_2021_dataset.ipynb", as_version=4
+    )
+    assert has_plot(notebook)
+    assert any(
+        "SYNTHETIC FIXTURE" in output.get("text", "")
+        for cell in notebook.cells
+        for output in cell.get("outputs", [])
+    )
+
+
+def test_disclosure_plot_preserves_missing_public_lead():
+    rows = pd.DataFrame(
+        [
+            {
+                "ticker": "AAA",
+                "event_id": "event",
+                "message_id": "9007199254740993",
+                "assessment": "same_event",
+                "lead_days": 2.0,
+                "message_at_utc": "2021-01-02T00:00:00Z",
+                "first_public_at_utc": None,
+            }
+        ]
+    )
+    leads = disclosure_leads(rows)
+    assert leads["Before SEC acceptance"].tolist() == [2.0]
+    assert leads["Before public release"].isna().all()
 
 
 def test_review_deduplicates_an_event_and_keeps_features_before_cutoff(tmp_path):

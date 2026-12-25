@@ -1,6 +1,7 @@
 """Create the portable research ZIP from source, synthetic fixtures and curated reports."""
 
 import argparse
+import json
 import os
 import tempfile
 from pathlib import Path
@@ -26,6 +27,7 @@ def members(root):
         "notebooks/*.ipynb",
         "src/research_pipeline/**/*.py",
         "scripts/*.py",
+        "scripts/download_stocktwits_pilot.sh",
         "docs/*.md",
         "tests/test_*.py",
         "tests/fixtures/single_company/**/*",
@@ -54,8 +56,19 @@ def build(root, dest):
                 info = ZipInfo(
                     "stocktwits_research/" + name, date_time=(2026, 1, 1, 0, 0, 0)
                 )
-                info.external_attr = 0o100644 << 16
-                z.writestr(info, path.read_bytes(), compress_type=ZIP_DEFLATED)
+                mode = 0o100755 if path.stat().st_mode & 0o111 else 0o100644
+                info.external_attr = mode << 16
+                content = path.read_bytes()
+                if path.suffix == ".ipynb":
+                    notebook = json.loads(content)
+                    for cell in notebook["cells"]:
+                        if cell["cell_type"] == "code":
+                            cell["outputs"] = []
+                            cell["execution_count"] = None
+                    content = (
+                        json.dumps(notebook, ensure_ascii=False, indent=1) + "\n"
+                    ).encode()
+                z.writestr(info, content, compress_type=ZIP_DEFLATED)
         with ZipFile(staged) as z:
             if z.testzip() is not None:
                 raise ValueError("ZIP checksum failure")

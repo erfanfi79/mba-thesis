@@ -97,9 +97,10 @@ def test_notebook_live_workflow_uses_one_bounded_fetch_for_both_issuers(
 
     from research_pipeline.acquisition import Archive
     from research_pipeline.config import StudyConfig
-    from research_pipeline.notebook import workflow
-    from research_pipeline.notebook.fixtures import FixtureSources
     from research_pipeline.providers.sec import SECProvider
+    from research_pipeline.study import data as workflow
+    from research_pipeline.study.fixtures import FixtureSources
+    from research_pipeline.study.manifests import source_summary
 
     shutil.copytree(Path(__file__).resolve().parents[1] / "config", tmp_path / "config")
     fixture = FixtureSources(tmp_path / "fixture")
@@ -158,7 +159,7 @@ def test_notebook_live_workflow_uses_one_bounded_fetch_for_both_issuers(
     )
     run = workflow.run_data(tmp_path, settings)
     assert stages == [(["feature_wo_messages"], 256), (["messages"], None)]
-    summary = workflow.source_summary(run).query("source=='stocktwits'")
+    summary = source_summary(run).query("source=='stocktwits'")
     assert summary.usable_messages.tolist() == [3, 2]
     assert summary.status.eq("partial").all() and all(
         not span for span in summary.coverage

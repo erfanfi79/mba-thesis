@@ -1,6 +1,16 @@
 # Corporate risk disclosure research
 
-The main workflow runs in two Jupyter notebooks. Start with [Data acquisition and coverage](notebooks/01_data_and_coverage.ipynb), then enter the printed run ID in [Risk disclosure study](notebooks/02_disclosure_study.ipynb). The [project handoff](PROJECT_HANDOFF.md) is a standalone briefing for another AI or researcher.
+The core workflow starts with data acquisition and continues to the risk disclosure study. The census and pilot notebooks can be inspected independently. [Project handoff](PROJECT_HANDOFF.md) · [Architecture](docs/architecture.md)
+
+| Notebook | What to inspect |
+|---|---|
+| [01 Data acquisition](notebooks/01_data_and_coverage.ipynb) | Source receipts, usable post counts, verified intervals, and live byte reservations |
+| [02 Disclosure study](notebooks/02_disclosure_study.ipynb) | Filing windows, review templates, cutoff-safe features, labels, and event leads |
+| [03 Multi-company census](notebooks/03_multicompany_2021_dataset.ipynb) | Source scans, exact-ID joins, and UTC issuer-day coverage |
+| [04 Apple coverage](notebooks/04_exploratory_analysis.ipynb) · [05 Apple screening](notebooks/05_ai_risk_extraction.ipynb) | Extraction coverage, sentiment, model proposals, and sampled review |
+| [06 Apple SEC filings](notebooks/06_sec_risk_analysis.ipynb) · [07 Apple event matching](notebooks/07_event_matching.ipynb) | Filing baseline, Item 1A comparison, and public chronology |
+| [08 Apple supervisor presentation](notebooks/08_supervisor_presentation.ipynb) | Forecast data readiness and the VirnetX finding |
+| [09 February–March issuer study](notebooks/09_issuer_study_2021.ipynb) | Ticker ranking, partial coverage, saved reviews, and event timing |
 
 ## Getting started
 
@@ -37,6 +47,10 @@ python -m research_pipeline.manual_review --batch outputs/apple_review/upload/ba
 ```
 
 Validated responses are stored under `outputs/apple_review/imports/` with the batch hash, model and import time. The 20-post demonstration is a purposive subset of the 500. Its answer file records the assistant's reading. The manual route needs only the archived post and candidate tables. The local comparison uses saved Ollama outputs. To reproduce it with the installed models, run `python -m research_pipeline.pilot` then `python -m research_pipeline.pilot_evidence`. Keep the original example.json and model outputs with the project. Run `python scripts/apple_presentation.py` to rebuild the executed notebooks and standalone Persian report from these local artifacts.
+
+## February–March 2021 issuer study
+
+Notebook 09 reads results under `outputs/non_apple_2021/`. The ranking, coverage, and sampled reviews can be inspected offline as the corresponding files become available. Local feasibility artifacts in `feasibility/` provide the detailed review, SEC inventory, and dated event evidence. The January rehearsal has a separate presentation command, `python scripts/non_apple_presentation.py`.
 
 ## External storage
 

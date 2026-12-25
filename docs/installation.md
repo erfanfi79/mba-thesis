@@ -32,7 +32,14 @@ In notebook 02, set `RUN_ID` to the identifier printed in notebook 01. Set `REVI
 python scripts/run_notebook.py
 python scripts/run_notebook.py --settings local-settings.yaml --output-dir outputs/notebooks
 python scripts/run_notebook.py --stage disclosure --run-id RUN_ID --review-dir path/to/review
+python scripts/run_notebook.py --stage census
+python scripts/run_notebook.py --stage census --release-dir /path/to/verified-release
+python scripts/run_notebook.py --stage apple
+python scripts/run_notebook.py --stage issuer
 python -m pytest -q
 ```
 
 The runner executes each notebook in a fresh kernel. Offline runs use an in-process Jupyter kernel on systems with restricted local sockets. Live acquisition needs network access and a standard Jupyter kernel.
+
+
+The default runner executes notebooks 01 and 02 and passes the acquisition ID between them. The census defaults to a synthetic release. The Apple notebooks read the archived tables and local review directory. Set `--apple-data-dir` and `--apple-review-dir` to use copies in another location. Set `--issuer-study-dir` to point notebook 09 at saved February–March results. Each notebook reports missing local artifacts at the affected stage. Executed copies go under `outputs/notebooks/` by default.

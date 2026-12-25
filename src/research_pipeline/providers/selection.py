@@ -9,7 +9,7 @@ from pathlib import Path
 import duckdb
 from botocore.exceptions import BotoCoreError, ClientError
 
-from ..acquisition import file_hash
+from ..storage.raw import file_hash
 from ..storage import save_json
 from .s3_files import HistoricalS3Provider
 from .s3_probe import probe_inventory

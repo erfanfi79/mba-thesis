@@ -9,9 +9,9 @@ from pathlib import Path
 from urllib.parse import quote, urlencode
 from zoneinfo import ZoneInfo
 
-from ..acquisition import Archive, date_window, http_chunks, ticker_name
+from ..storage.raw import Archive, date_window, http_chunks, ticker_name
 from ..settings import setting
-from ..warehouse import release, rows_table, staging
+from ..storage.warehouse import release, rows_table, staging
 
 PRICE_SCHEMA = """ticker VARCHAR,trade_date DATE,observed_at_utc TIMESTAMPTZ,open DOUBLE,high DOUBLE,
  low DOUBLE,close DOUBLE,adjusted_close DOUBLE,volume BIGINT,dividends DOUBLE,stock_splits DOUBLE,

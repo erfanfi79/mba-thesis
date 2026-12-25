@@ -7,7 +7,7 @@ from zoneinfo import ZoneInfo
 
 import yaml
 
-from .acquisition import date_window, ticker_name
+from .storage.raw import date_window, ticker_name
 from .providers.sec import FORMS
 
 

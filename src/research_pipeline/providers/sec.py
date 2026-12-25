@@ -10,9 +10,9 @@ from urllib.parse import quote, urljoin
 
 from bs4 import BeautifulSoup
 
-from ..acquisition import Archive, date_window, http_chunks, ticker_name
+from ..storage.raw import Archive, date_window, http_chunks, ticker_name
 from ..settings import sec_agent
-from ..warehouse import release, rows_table, staging
+from ..storage.warehouse import release, rows_table, staging
 
 FORMS = ("10-K", "10-Q", "8-K", "10-K/A", "10-Q/A", "8-K/A")
 SUBMISSIONS = "https://data.sec.gov/submissions/"

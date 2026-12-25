@@ -3,10 +3,10 @@
 from pathlib import Path
 
 import nbformat
-from apple_presentation import STYLE
-from run_notebook import execute_offline
 
-from research_pipeline.non_apple_report import JAN, january_sections
+from research_pipeline.notebook.execution import execute_offline
+from research_pipeline.pilots.issuer.january import JAN, january_sections
+from research_pipeline.pilots.presentation import STYLE
 
 TITLE = "آزمون مقدماتی ریسک بنیادی در پیام‌های AMC"
 

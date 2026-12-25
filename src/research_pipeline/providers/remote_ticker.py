@@ -8,7 +8,7 @@ import logging
 import tempfile
 from pathlib import Path
 
-from ..acquisition import date_window, ticker_name
+from ..storage.raw import date_window, ticker_name
 from ..storage import digest
 from .stocktwits import EXPECTED, TAGGED, HistoricalStockTwitsProvider, symbols_in
 

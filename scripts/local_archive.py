@@ -1,67 +1,25 @@
 """Plan, download and index the pinned archive on an explicitly selected volume."""
 
 import argparse
-import csv
 import shutil
 from pathlib import Path
 
 import yaml
 
-from research_pipeline.acquisition import file_hash
-from research_pipeline.cloud_census import (
+from research_pipeline.census.workflow import (
     BUCKET,
     EVIDENCE,
     PREFIX,
-    _run,
     read_inventory,
+    run_census,
 )
+from research_pipeline.pilots.apple.archive import reuse_pilot
 from research_pipeline.providers.s3_files import HistoricalS3Provider
 from research_pipeline.settings import setting
-from research_pipeline.storage import digest
+from research_pipeline.storage.raw import file_hash
 
 PROJECT = Path(__file__).resolve().parents[1]
 PIN = PROJECT / "outputs/multicompany_2021/reports/source_object_manifest.csv"
-
-
-def reuse_pilot(provider, objects):
-    manifest = PROJECT / "archive/pilots/aapl/results/reports/download_manifest.csv"
-    if not manifest.exists():
-        return
-    by_key = {obj.key: obj for obj in objects}
-    with manifest.open() as stream:
-        for row in csv.DictReader(stream):
-            obj = by_key.get(row["remote_object_key"])
-            if not obj or obj.etag != row["etag"] or str(obj.size) != row["file_size"]:
-                continue
-            url = f"s3://{BUCKET}/{obj.key}"
-            existing = provider.archive.previous(url, obj.etag)
-            if existing and (provider.root / existing["local_path"]).is_file():
-                by_key.pop(obj.key)
-                continue
-            path = (PROJECT / row["local_file_path_from_project"]).resolve()
-            if not path.is_relative_to(PROJECT / "data") or not path.is_file():
-                continue
-            if file_hash(path) != row["sha256"]:
-                raise ValueError(f"Pilot checksum mismatch: {obj.key}")
-            identity = digest((url + obj.etag).encode())
-
-            def parts():
-                with path.open("rb") as source:
-                    yield from iter(lambda: source.read(1 << 20), b"")
-
-            provider.archive.capture(
-                "Stocktwits S3",
-                url,
-                Path("stocktwits/objects") / identity,
-                path.name,
-                parts,
-                version=obj.etag,
-                key=obj.key,
-                etag=obj.etag,
-                reuse=True,
-                expected_size=obj.size,
-            )
-            by_key.pop(obj.key)
 
 
 def main():
@@ -101,7 +59,7 @@ def main():
                 pending.append(obj.size)
         if free < sum(pending) + max(pending, default=0):
             parser.error("Insufficient free space for raw files and staging")
-        reuse_pilot(provider, objects)
+        reuse_pilot(PROJECT, provider, objects)
         provider.download_objects(objects)
     if args.index:
 
@@ -120,7 +78,7 @@ def main():
 
         config = yaml.safe_load((PROJECT / "config/multicompany_2021.yaml").read_text())
         print(
-            _run(
+            run_census(
                 root / "data/processed/multicompany_2021",
                 config,
                 objects,

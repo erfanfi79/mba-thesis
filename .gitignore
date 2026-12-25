@@ -5,6 +5,7 @@ __pycache__/
 build/
 dist/
 .env
+data/Stocktwits_2021_Feb_Mar/
 data/raw/
 data/processed/
 data/cache/

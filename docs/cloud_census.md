@@ -12,7 +12,7 @@ python scripts/run_cloud_census.py fixture --work-dir /tmp/stocktwits-census-fix
 
 The plan reads the pinned preflight inventory without a network request. It lists 749 objects totaling 122,521,524,017 bytes (114.11 GiB). The worker has no local pilot-cache credit. One source read from S3 to the worker is still required. The cap applies to source payload on the worker, including reserved bytes for failed attempts. It is separate from the workstation's 2 GiB limit and from cloud billing. A 125 GiB worker cap leaves about 10.89 GiB for retry reservations with the current inventory.
 
-Open `notebooks/03_multicompany_2021_dataset.ipynb` and choose **Run All** with `RELEASE_DIR = None` to exercise the offline fixture. The fixture tests all six source layouts without generating empirical charts or counts.
+Open `notebooks/03_multicompany_2021_dataset.ipynb` and choose **Run All** with `RELEASE_DIR = None` to exercise the offline fixture. The fixture tests all six source layouts. Its charts and counts are labeled synthetic.
 
 ## Execute on an authorized worker
 

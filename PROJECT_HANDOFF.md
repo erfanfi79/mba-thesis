@@ -55,19 +55,19 @@ The active pipeline is ticker-agnostic for issuers that resolve to an SEC CIK. I
 5. **Complete the review files and rerun notebook 02.** Copy the templates to a local review folder as `events.csv` and `links.csv`, then set `REVIEW_DIR`. For an independent news feed, set `NEWS_FILE` to a CSV with `ticker,published_at_utc,source_url`. It must have explicit time offsets and a sampling rule independent of the later outcome labels. Reuse the same acquisition ID to revise annotations without downloading again.
 6. **Inspect the versioned study output.** Each run writes to `outputs/runs/<run_id>/disclosure/<version>/`. `company_days.parquet` holds the prospective panel. `risk_candidates.csv` holds proposed risk mentions. `filing_windows.csv` describes pre- and post-acceptance coverage. `event_evidence.csv` holds reviewed post-to-event joins and timestamps. `filing_inventory.csv`, `reviewed_events.csv`, `events_template.csv`, and `links_template.csv` support review. The study manifest fingerprints the supplied review and news inputs. Local candidate and evidence files may contain source text.
 
-For repeatable execution, `python scripts/run_notebook.py` runs both notebooks in fresh kernels. Use `--settings local-settings.yaml` for notebook 01 settings or `--stage disclosure --run-id RUN_ID --review-dir PATH` to rerun notebook 02 alone. The verification run of `python -m pytest -q` passed 40 tests, including fresh-kernel execution for both notebooks, and skipped four opt-in live tests. Build the allowlisted portable ZIP with `python scripts/package_project.py`. Pilot links in this handoff refer to the full repository. [Installation guide](docs/installation.md) · [Architecture](docs/architecture.md)
+For repeatable execution, `python scripts/run_notebook.py` runs both notebooks in fresh kernels. Use `--settings local-settings.yaml` for notebook 01 settings or `--stage disclosure --run-id RUN_ID --review-dir PATH` to rerun notebook 02 alone. Use `python -m pytest -q` for fresh-kernel and data contract checks. The runner also has `census`, `apple`, and `issuer` stages. Build the allowlisted portable ZIP with `python scripts/package_project.py`. Pilot links in this handoff refer to the full repository. [Installation guide](docs/installation.md) · [Architecture](docs/architecture.md)
 
 ### Where to make changes
 
 | Path | Responsibility |
 |---|---|
 | `config/research.yaml`, `src/research_pipeline/config.py` | Study settings and validation |
-| `src/research_pipeline/notebook/workflow.py` | Shared source acquisition, cache pins, and run receipts |
+| `src/research_pipeline/study/` | Shared acquisition, cache pins, filing and link review, and cutoff-safe disclosure panels |
 | `src/research_pipeline/providers/` | StockTwits archive selection and ingestion, SEC EDGAR, optional market and authenticated StockTwits interfaces |
-| `src/research_pipeline/storage.py`, `src/research_pipeline/warehouse.py` | Content verification and versioned Parquet/DuckDB storage |
-| `src/research_pipeline/notebook/analysis.py` | Filing windows, coverage, keyword taxonomy and candidate screening |
-| `src/research_pipeline/disclosure.py` | Evidence review, window alignment, cutoff-safe features, and versioned panel construction |
-| `src/research_pipeline/llm.py` | Provider-neutral `RiskAnnotator` protocol and `RiskAnnotation` record. Integration is pending. |
+| `src/research_pipeline/storage/` | Content verification and versioned Parquet/DuckDB storage |
+| `src/research_pipeline/census/` | StockTwits scan checkpoints, exact-ID joins, and verified releases |
+| `src/research_pipeline/pilots/` | Apple and February–March issuer studies, saved evidence, and reports |
+| `src/research_pipeline/notebook/` | Diagnostic plots and notebook execution |
 | `tests/test_notebook.py`, `tests/test_selection.py`, `tests/test_research_evidence.py` | Notebook execution, issuer and budget handling, coverage, chronology, and review behavior |
 
 ### Acquisition rules that protect the evidence
@@ -86,7 +86,7 @@ Use an issuer-day as the forecasting unit. The cutoff is midnight in the configu
 
 ## 5. How AI or TypeSafe can help
 
-The notebook currently screens bodies with regex patterns and produces candidates. The `RiskAnnotator` contract is a starting point for an optional classifier. There is no configured AI provider or annotation benchmark. Preserve the existing regex as the baseline and a fast offline option. Implement additions in Python modules and expose their settings in notebook 02.
+The notebook currently screens bodies with regex patterns and produces candidates. A future provider-neutral adapter can add a classifier to the general disclosure study. Preserve the existing regex as the baseline and a fast offline option. Implement additions in Python modules and expose their settings in notebook 02.
 
 1. **Start with one narrow annotation task.** Show the model the original body and issuer, using only context available when the post appeared. Ask whether it describes a specific fundamental exposure for that issuer and which category applies. Support `none` and `uncertain`. Use examples of trading noise, ticker lists, competitor events, rumor, and vague pessimism, plus risks expressed without standard keywords. Ask for the supporting text span or a span ID from locally generated options. Check exact evidence against the archived input. Keep separate scores or statuses for company attribution and risk classification.
 2. **Use a provider-neutral adapter.** Extend the annotation schema as needed for evidence, score, status, model/version, taxonomy and prompt versions, and input identifiers. Keep source time and inference time distinct. Store results and annotation errors locally with hashes, and reuse results for unchanged inputs and configuration. Feed annotation features into cutoff-safe aggregation only after deciding how to handle rejected, abstained, and unprocessed records. Candidate annotations can help reviewers prioritize. The independent event and link reviews still determine the research labels.
